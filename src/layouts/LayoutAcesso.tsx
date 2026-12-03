@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { MarcaOrynt } from '@/componentes/comum/MarcaOrynt';
-import { NomeOrynt } from '@/componentes/comum/NomeOrynt';
+import { MarcaQuorum } from '@/componentes/comum/MarcaQuorum';
+import { NomeQuorum } from '@/componentes/comum/NomeQuorum';
 import { BotaoTema } from '@/componentes/layout/BotaoTema';
 import { PainelMonitoramento } from '@/componentes/login/PainelMonitoramento';
 import { ID_CONTEUDO_PRINCIPAL } from '@/configuracoes/aplicacao';
@@ -63,8 +63,8 @@ export default function LayoutAcesso() {
       >
         <div className={estilos.coluna}>
           <div className={estilos.marca} data-pousando={marcaPousando || undefined}>
-            <MarcaOrynt tamanho={32} animada />
-            <NomeOrynt className={estilos.nome} />
+            <MarcaQuorum tamanho={32} animada />
+            <NomeQuorum className={estilos.nome} />
           </div>
 
           <Outlet context={contexto} />

@@ -73,7 +73,7 @@ const textosDosAtalhos: Record<SituacaoPapel, [singular: string, plural: string]
 
 function descreverSemConexao(situacao: SituacaoConexao): string {
   if (situacao === 'DESCONECTADA') return 'Conecte um banco para ver os papéis que ele tem.';
-  if (situacao === 'INDISPONIVEL') return 'O Orynt não conseguiu confirmar a conexão com o banco.';
+  if (situacao === 'INDISPONIVEL') return 'O Quorum não conseguiu confirmar a conexão com o banco.';
   return 'Preparando a conexão com o banco.';
 }
 

@@ -14,7 +14,7 @@ const DIAS_DESDE_O_INICIO_DO_SERVIDOR = 12;
 const MINUTOS_DO_EPISODIO_DE_BLOQUEIO = 20;
 const MINUTOS_DA_CONSULTA_LONGA = 10;
 const MINUTOS_DA_TRANSACAO_ESQUECIDA = 60;
-const ENDERECO_DO_ORYNT = '10.0.0.5';
+const ENDERECO_DO_QUORUM = '10.0.0.5';
 
 const consultasDaLoja = [
   'q-usuarios-email',
@@ -71,7 +71,7 @@ interface SessaoEsbocada {
   consultaId?: string | null;
   bloqueadaPor?: string[];
   bloqueios?: BloqueioDTO[];
-  doOrynt?: boolean;
+  doQuorum?: boolean;
 }
 
 function inicioDaJanela(agora: Date, minutos: number): Date {
@@ -350,22 +350,22 @@ function sessaoDoPool(indice: number, agora: Date): SessaoEsbocada {
   };
 }
 
-function sessaoDoOrynt(papel: string, conexao: ConexaoSimulada, agora: Date): SessaoEsbocada {
+function sessaoDoQuorum(papel: string, conexao: ConexaoSimulada, agora: Date): SessaoEsbocada {
   const conectada = new Date(conexao.conectadaEm);
   const inicio = Number.isNaN(conectada.getTime()) || conectada > agora ? antes(agora, 2 * MS_POR_MINUTO) : conectada;
   const consulta = antes(agora, 4);
   return {
-    chave: 'orynt',
+    chave: 'quorum',
     papel,
-    aplicacao: 'Orynt',
-    endereco: ENDERECO_DO_ORYNT,
+    aplicacao: 'Quorum',
+    endereco: ENDERECO_DO_QUORUM,
     iniciadaEm: inicio,
     transacaoDesde: consulta,
     consultaDesde: consulta,
     estadoDesde: consulta,
     estado: 'ATIVA',
     consulta: 'SELECT pid, usename, datname, application_name, client_addr, state, wait_event_type, wait_event, query FROM pg_stat_activity',
-    doOrynt: true,
+    doQuorum: true,
   };
 }
 
@@ -428,8 +428,8 @@ function sessoesFixas(papel: string, agora: Date): SessaoEsbocada[] {
 
 function sessoesDoPapel(papel: string, quantidade: number, papelDaConexao: string, conexao: ConexaoSimulada, agora: Date): SessaoEsbocada[] {
   const fixas = sessoesFixas(papel, agora);
-  const doOrynt = papel === papelDaConexao ? [sessaoDoOrynt(papel, conexao, agora)] : [];
-  const ordenadas = papel === PAPEL_DO_RESTO_DAS_SESSOES ? [...fixas, ...doOrynt] : [...doOrynt, ...fixas];
+  const doQuorum = papel === papelDaConexao ? [sessaoDoQuorum(papel, conexao, agora)] : [];
+  const ordenadas = papel === PAPEL_DO_RESTO_DAS_SESSOES ? [...fixas, ...doQuorum] : [...doQuorum, ...fixas];
   const doPool =
     papel === PAPEL_DO_RESTO_DAS_SESSOES
       ? Array.from({ length: Math.max(0, quantidade - ordenadas.length) }, (_, indice) => sessaoDoPool(indice, agora))
@@ -471,7 +471,7 @@ function materializar(esboco: SessaoEsbocada, pids: Map<string, number>, bancoDa
     consultaId: esboco.consultaId ?? null,
     bloqueadaPor: (esboco.bloqueadaPor ?? []).flatMap((chave) => pids.get(chave) ?? []),
     bloqueios: esboco.bloqueios ?? [],
-    doOrynt: esboco.doOrynt ?? false,
+    doQuorum: esboco.doQuorum ?? false,
   };
 }
 

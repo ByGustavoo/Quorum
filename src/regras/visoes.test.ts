@@ -299,12 +299,12 @@ describe('avisosDaVisao', () => {
     ]);
   });
 
-  it('diz quando o Orynt não viu atualização e quando a view está sem dados', () => {
+  it('diz quando o Quorum não viu atualização e quando a view está sem dados', () => {
     const semRegistro = visao('r.a', { materializacao: materializacao({ ultimaAtualizacao: null }) });
     const semDados = visao('r.b', { materializacao: materializacao({ populada: false }) });
 
     expect(avisosDaVisao(semRegistro, { geradoEm, semLeitura: new Set() })[0]?.texto).toBe(
-      'O Orynt não registrou nenhuma atualização nos últimos 30 dias. Quem lê a view recebe dados de antes disso.',
+      'O Quorum não registrou nenhuma atualização nos últimos 30 dias. Quem lê a view recebe dados de antes disso.',
     );
     expect(avisosDaVisao(semDados, { geradoEm, semLeitura: new Set() })).toEqual([
       {

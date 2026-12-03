@@ -5,7 +5,7 @@ describe('motivoDaFalhaDeTela', () => {
   it('reconhece um módulo que não chegou ao navegador no Chrome, no Firefox e no Safari', () => {
     const mensagens = [
       'Failed to fetch dynamically imported module: http://localhost:5176/src/paginas/PaginaRecuperacaoSenha.tsx',
-      'error loading dynamically imported module: https://orynt.app/assets/PaginaPapeis-CZXB.js',
+      'error loading dynamically imported module: https://quorum.app/assets/PaginaPapeis-CZXB.js',
       'Importing a module script failed.',
       'Unable to preload CSS for /assets/PaginaTabelas-Cfrh.css',
     ];
@@ -28,14 +28,14 @@ describe('motivoDaFalhaDeTela', () => {
 });
 
 describe('interpretarFalhaDeTela', () => {
-  it('fala da tela dentro da aplicação e do Orynt na tela inteira', () => {
+  it('fala da tela dentro da aplicação e do Quorum na tela inteira', () => {
     const erro = new TypeError('Failed to fetch dynamically imported module: /x.js');
     expect(interpretarFalhaDeTela(erro, 'TELA').titulo).toBe('Esta tela não carregou');
-    expect(interpretarFalhaDeTela(erro, 'APLICACAO').titulo).toBe('O Orynt não carregou');
+    expect(interpretarFalhaDeTela(erro, 'APLICACAO').titulo).toBe('O Quorum não carregou');
     expect(interpretarFalhaDeTela(new Error('x'), 'TELA').titulo).toBe('Esta tela parou de funcionar');
   });
 
-  it('não repete o nome do Orynt no título da aba da tela inteira', () => {
+  it('não repete o nome do Quorum no título da aba da tela inteira', () => {
     const erro = new TypeError('Failed to fetch dynamically imported module: /x.js');
     expect(interpretarFalhaDeTela(erro, 'APLICACAO').tituloDaAba).toBe('Não carregou');
     expect(interpretarFalhaDeTela(new Error('x'), 'APLICACAO').tituloDaAba).toBe('Parou de funcionar');

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { useConsultaMidia } from '@/ganchos/useConsultaMidia';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
 import estilos from './TerminalPsql.module.css';
@@ -12,7 +13,14 @@ export interface TrechoDoTerminal {
 
 export type LinhaDoTerminal =
   | { tipo: 'COMANDO'; prompt: string; trechos: TrechoDoTerminal[] }
-  | { tipo: 'SAIDA'; trechos: TrechoDoTerminal[]; espera?: number; recuo?: string; espacoAntes?: boolean };
+  | {
+      tipo: 'SAIDA';
+      trechos: TrechoDoTerminal[];
+      espera?: number;
+      espacoAntes?: boolean;
+      comRotulo?: boolean;
+      recuo?: string;
+    };
 
 interface TerminalPsqlProps {
   linhas: LinhaDoTerminal[];
@@ -30,6 +38,23 @@ const TEMPO_TOTAL_DE_DIGITACAO_MS = 1900;
 
 function tamanhoDe(trechos: TrechoDoTerminal[]): number {
   return trechos.reduce((soma, trecho) => soma + trecho.texto.length, 0);
+}
+
+const ESPACO_DEPOIS_DO_ROTULO = ' ';
+
+function separarDoRotulo(trechos: TrechoDoTerminal[]): TrechoDoTerminal[] {
+  const [rotulo, primeiro, ...resto] = trechos;
+  if (!rotulo || !primeiro) return trechos;
+  return [
+    { ...rotulo, texto: `${rotulo.texto}${ESPACO_DEPOIS_DO_ROTULO}` },
+    { ...primeiro, texto: primeiro.texto.trimStart() },
+    ...resto,
+  ];
+}
+
+function recuoDoRotulo(trechos: TrechoDoTerminal[]): string | undefined {
+  const [rotulo] = trechos;
+  return rotulo ? `${rotulo.texto.length + ESPACO_DEPOIS_DO_ROTULO.length}ch` : undefined;
 }
 
 function ruido(semente: number): number {
@@ -93,6 +118,12 @@ function useRoteiro(esperas: number[], instantaneo: boolean): number {
   return passo;
 }
 
+function estiloDaSaida(linha: Extract<LinhaDoTerminal, { tipo: 'SAIDA' }>): CSSProperties | undefined {
+  const pendurado = linha.comRotulo ? recuoDoRotulo(linha.trechos) : undefined;
+  if (pendurado) return { paddingLeft: pendurado, textIndent: `-${pendurado}` };
+  return linha.recuo ? { paddingLeft: linha.recuo } : undefined;
+}
+
 function Cursor({ piscando = false }: { piscando?: boolean }) {
   return <span className={juntarClasses(estilos.cursor, piscando && estilos.piscando)} />;
 }
@@ -131,7 +162,7 @@ function Digitada({ trechos, digitados, cursor }: { trechos: TrechoDoTerminal[];
   );
 }
 
-export function TerminalPsql({ linhas, codigo, tom = 'destaque', titulo = 'psql · orynt', prompt = 'orynt=>' }: TerminalPsqlProps) {
+export function TerminalPsql({ linhas, codigo, tom = 'destaque', titulo = 'psql (quorum)', prompt = 'quorum=>' }: TerminalPsqlProps) {
   const semMovimento = useConsultaMidia(CONSULTA_SEM_MOVIMENTO);
   const roteiro = useMemo(() => montarRoteiro(linhas), [linhas]);
   const passo = useRoteiro(roteiro.esperas, semMovimento);
@@ -169,9 +200,9 @@ export function TerminalPsql({ linhas, codigo, tom = 'destaque', titulo = 'psql 
             <p
               key={indice}
               className={juntarClasses(linha.espacoAntes && estilos.espacoAntes, apareceu ? estilos.surgiu : estilos.oculta)}
-              style={linha.recuo ? { paddingLeft: linha.recuo } : undefined}
+              style={estiloDaSaida(linha)}
             >
-              <Trechos trechos={linha.trechos} />
+              <Trechos trechos={linha.comRotulo ? separarDoRotulo(linha.trechos) : linha.trechos} />
             </p>
           );
         })}

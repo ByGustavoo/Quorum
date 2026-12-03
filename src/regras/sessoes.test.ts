@@ -53,7 +53,7 @@ function criarSessao(pid: number, campos: Partial<SessaoDTO> = {}): SessaoDTO {
     consultaId: 'q-pedidos-id',
     bloqueadaPor: [],
     bloqueios: [],
-    doOrynt: false,
+    doQuorum: false,
     ...campos,
   };
 }
@@ -92,15 +92,15 @@ const longa = criarSessao(400, {
   consultaDesde: segundosAntes(400),
   estadoDesde: segundosAntes(400),
 });
-const doOrynt = criarSessao(500, {
+const doQuorum = criarSessao(500, {
   papel: 'postgres',
-  aplicacao: 'Orynt',
+  aplicacao: 'Quorum',
   estado: 'ATIVA',
   espera: null,
   transacaoDesde: segundosAntes(4000),
   consultaDesde: segundosAntes(4000),
   estadoDesde: segundosAntes(4000),
-  doOrynt: true,
+  doQuorum: true,
 });
 const ociosa = criarSessao(600, { endereco: null, aplicacao: null });
 const daManutencao = criarSessao(700, { papel: 'suporte_dba', banco: 'postgres', aplicacao: 'psql' });
@@ -115,7 +115,7 @@ const checkpointer = criarSessao(800, {
   consulta: null,
   consultaId: null,
 });
-const sessoes = [raiz, primeira, segunda, longa, doOrynt, ociosa, daManutencao, checkpointer];
+const sessoes = [raiz, primeira, segunda, longa, doQuorum, ociosa, daManutencao, checkpointer];
 
 function filtros(campos: Partial<FiltrosSessoes> = {}): FiltrosSessoes {
   return { ...filtrosSessoesIniciais, ...campos };
@@ -185,10 +185,10 @@ describe('situações das sessões', () => {
     expect(situacoesDaSessao(longa, sessoes, contexto)).toEqual(['CONSULTA_LONGA', 'TRANSACAO_LONGA']);
   });
 
-  it('nunca aponta a sessão do Orynt nem um processo do servidor', () => {
-    expect(situacoesDaSessao(doOrynt, sessoes, contexto)).toEqual([]);
+  it('nunca aponta a sessão do Quorum nem um processo do servidor', () => {
+    expect(situacoesDaSessao(doQuorum, sessoes, contexto)).toEqual([]);
     expect(situacoesDaSessao(checkpointer, sessoes, contexto)).toEqual([]);
-    expect(comandosDaSessao(doOrynt, sessoes)).toEqual([]);
+    expect(comandosDaSessao(doQuorum, sessoes)).toEqual([]);
   });
 
   it('separa a espera por bloqueio do estado ativo', () => {
@@ -296,8 +296,8 @@ describe('apresentação das sessões', () => {
     expect(distribuirSessoes(sessoes, 'APLICACAO').map((fatia) => [fatia.rotulo, fatia.quantidade])).toEqual([
       ['loja-api', 3],
       ['Metabase', 1],
-      ['Orynt', 1],
       ['psql', 1],
+      ['Quorum', 1],
       ['Sem nome de aplicação', 1],
     ]);
     expect(distribuirSessoes(sessoes, 'ORIGEM').find((fatia) => fatia.vazia)?.rotulo).toBe('Socket local');

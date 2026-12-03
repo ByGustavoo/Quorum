@@ -19,7 +19,7 @@ export function DialogoExcluirConexao({ conexao, aberto, emUso, excluindo, aoCon
   const impactos = useDadosAssincronos((signal) => (veBackup && aberto ? servicoBackup.listarImpactos(signal) : Promise.resolve([])), [veBackup, aberto]);
   const impacto = descreverImpactoDaExclusao(impactos.dados?.find((item) => item.conexaoId === conexao.id) ?? null);
   const base = emUso
-    ? 'Esta conexão está em uso: o Orynt fica sem banco conectado até você escolher outra. Nada é alterado no banco de dados.'
+    ? 'Esta conexão está em uso: o Quorum fica sem banco conectado até você escolher outra. Nada é alterado no banco de dados.'
     : 'A conexão sai da sua lista. Nada é alterado no banco de dados.';
 
   return (

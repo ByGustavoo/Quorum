@@ -74,7 +74,7 @@ export function interpretarFalhaRecuperacao(erro: unknown, etapa: EtapaRecuperac
     case 'SEM_RESPOSTA':
       return {
         motivo,
-        titulo: 'O Orynt não respondeu',
+        titulo: 'O Quorum não respondeu',
         descricao: 'Confira a sua conexão com a internet e tente de novo.',
       };
     case 'TEMPO_ESGOTADO':

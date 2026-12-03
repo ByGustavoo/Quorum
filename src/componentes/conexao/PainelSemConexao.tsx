@@ -19,7 +19,7 @@ export function PainelSemConexao() {
         <EstadoVazio
           icone={Lock}
           titulo="Sua conta não conecta bancos"
-          descricao="A permissão “Conectar a bancos” não foi concedida à sua conta. Fale com quem administra o Orynt na sua equipe."
+          descricao="A permissão “Conectar a bancos” não foi concedida à sua conta. Fale com quem administra o Quorum na sua equipe."
         />
       </Painel>
     );

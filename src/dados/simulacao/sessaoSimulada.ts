@@ -1,6 +1,6 @@
 import type { ConexaoDTO } from '@/modelos/conexao';
 
-const NOME_COOKIE = 'orynt_sessao_simulada';
+const NOME_COOKIE = 'quorum_sessao_simulada';
 const ATRIBUTOS_COOKIE = 'path=/; SameSite=Strict';
 
 function temFormatoDeConexao(valor: unknown): valor is ConexaoDTO {

@@ -122,8 +122,8 @@ export default function PaginaAdministracaoAuditoria() {
     aberto === null ? null : (regiao.current?.querySelector<HTMLElement>(`[data-evento="${CSS.escape(aberto.id)}"] button`) ?? null);
 
   const descricaoDaPagina = dados?.registradosDesde
-    ? `O que cada conta acessou e fez no Orynt, registrado pelo servidor desde ${formatarInstante(dados.registradosDesde)}. Nada aqui pode ser editado ou apagado.`
-    : 'O que cada conta acessou e fez no Orynt, registrado pelo servidor. Nada aqui pode ser editado ou apagado.';
+    ? `O que cada conta acessou e fez no Quorum, registrado pelo servidor desde ${formatarInstante(dados.registradosDesde)}. Nada aqui pode ser editado ou apagado.`
+    : 'O que cada conta acessou e fez no Quorum, registrado pelo servidor. Nada aqui pode ser editado ou apagado.';
 
   return (
     <>

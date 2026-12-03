@@ -105,7 +105,7 @@ beforeEach(() => {
   relogio = new Date('2026-10-20T12:00:00.000Z');
 });
 
-describe('contas do Orynt no simulador', () => {
+describe('contas do Quorum no simulador', () => {
   it('começa só com a conta de demonstração, administradora', async () => {
     await entrarComoDemonstracao();
     const lista = await contas();
@@ -197,18 +197,18 @@ describe('contas do Orynt no simulador', () => {
     await aceitarConvite(ana);
     await sair();
     await entrar('ana@empresa.com', SENHA_NOVA);
-    const sessaoDaAna = biscoitos.get('orynt_acesso_simulado');
+    const sessaoDaAna = biscoitos.get('quorum_acesso_simulado');
     await sair();
 
     await entrarComoDemonstracao();
-    const sessaoDaDemonstracao = biscoitos.get('orynt_acesso_simulado');
+    const sessaoDaDemonstracao = biscoitos.get('quorum_acesso_simulado');
     expect((await pedir('PATCH', rotasApi.administracao.conta(ana.id), { ativa: false })).status).toBe(200);
 
-    biscoitos.set('orynt_acesso_simulado', sessaoDaAna ?? '');
+    biscoitos.set('quorum_acesso_simulado', sessaoDaAna ?? '');
     expect((await pedir('GET', rotasApi.autenticacao.sessao)).status).toBe(401);
     expect((await entrar('ana@empresa.com', SENHA_NOVA)).status).toBe(403);
 
-    biscoitos.set('orynt_acesso_simulado', sessaoDaDemonstracao ?? '');
+    biscoitos.set('quorum_acesso_simulado', sessaoDaDemonstracao ?? '');
     expect((await pedir('DELETE', rotasApi.administracao.conta(ana.id))).status).toBe(204);
     expect((await contas()).some((conta) => conta.id === ana.id)).toBe(false);
     const daAna = await auditoria({ conta: ana.id });

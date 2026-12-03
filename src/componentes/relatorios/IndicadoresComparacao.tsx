@@ -4,13 +4,8 @@ import { GradeIndicadores } from '@/componentes/dashboard/GradeIndicadores';
 import { IndicadorNumerico } from '@/componentes/dashboard/IndicadorNumerico';
 import type { SentidoFavoravel } from '@/componentes/dashboard/VariacaoIndicador';
 import type { IndicadoresComparados, ValorComparado } from '@/regras/comparacaoRelatorio';
-import {
-  formatarComSinal,
-  formatarDecimal,
-  formatarNumero,
-  formatarQuantidade,
-  formatarVariacao,
-} from '@/utilitarios/formatacao';
+import { ValorComSinal } from '@/componentes/ui/ValorComSinal';
+import { formatarDecimal, formatarNumero, formatarPercentual, formatarQuantidade } from '@/utilitarios/formatacao';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
 import estilos from './IndicadoresComparacao.module.css';
 
@@ -28,9 +23,9 @@ interface MudancaProps {
   children?: ReactNode;
 }
 
-function descreverMudanca({ diferenca, variacao }: ValorComparado, medida: MudancaProps['medida']): string {
-  if (medida === 'ABSOLUTA') return diferenca === 0 ? 'Sem mudança' : formatarComSinal(diferenca, formatarNumero);
-  return variacao === null ? 'Sem comparação' : formatarVariacao(variacao);
+function descreverMudanca({ diferenca, variacao }: ValorComparado, medida: MudancaProps['medida']): ReactNode {
+  if (medida === 'ABSOLUTA') return diferenca === 0 ? 'Sem mudança' : <ValorComSinal valor={diferenca} formatar={formatarNumero} />;
+  return variacao === null ? 'Sem comparação' : <ValorComSinal valor={variacao} formatar={formatarPercentual} />;
 }
 
 function Mudanca({ valor, medida, formatarBase, rotuloBase, favoravel, children }: MudancaProps) {
@@ -81,7 +76,7 @@ export function IndicadoresComparacao({ indicadores, rotuloBase }: IndicadoresCo
             >
               {consultasPorDia && consultasPorDia.variacao !== null ? (
                 <span>
-                  Por dia: <span className="numeros">{formatarVariacao(consultasPorDia.variacao)}</span>
+                  Por dia: <span className="numeros"><ValorComSinal valor={consultasPorDia.variacao} formatar={formatarPercentual} /></span>
                 </span>
               ) : null}
             </Mudanca>

@@ -33,7 +33,7 @@ export default function PaginaFuncionalidadePlanejada({ funcionalidade, tela }: 
           </Selo>
           <h2 className={estilos.titulo}>Esta tela ainda não foi construída</h2>
           <p className={estilos.descricao}>
-            Ela faz parte das próximas fases do Orynt. Nada aqui é simulado: quando existir, vai mostrar dados do seu
+            Ela faz parte das próximas fases do Quorum. Nada aqui é simulado: quando existir, vai mostrar dados do seu
             banco.
           </p>
         </div>

@@ -40,7 +40,7 @@ const textosDoResumo: TextosDosDestaques = {
   titulo: 'Destaques',
   descricao: 'O que marcou o período, em poucas frases',
   copiado: 'Destaques copiados para a área de transferência.',
-  falhaAoCopiar: 'Não foi possível copiar os destaques',
+  falhaAoCopiar: 'Não foi possível copiar os destaques!',
 };
 
 const DURACAO_CONFIRMACAO_MS = 2400;

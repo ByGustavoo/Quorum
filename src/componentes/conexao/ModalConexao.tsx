@@ -75,7 +75,7 @@ export default function ModalConexao({ aberto, aoFechar, aoConectar }: ModalCone
         {conexaoSubstituida ? (
           <div className={estilos.avisos}>
             <Nota tom="info">
-              Você está conectado a <strong>{conexaoSubstituida.nome}</strong>. Ao conectar, o Orynt passa a mostrar o novo
+              Você está conectado a <strong>{conexaoSubstituida.nome}</strong>. Ao conectar, o Quorum passa a mostrar o novo
               banco, e a conexão atual continua salva.
             </Nota>
           </div>

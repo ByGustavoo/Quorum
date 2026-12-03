@@ -388,14 +388,14 @@ export function textoDaColeta(contexto: Pick<ContextoDosIndices, 'geradoEm' | 'c
   if (dias >= DIAS_DE_OBSERVACAO) {
     return {
       curto: `Uso medido desde ${data}`,
-      completo: `O Orynt coleta o uso dos índices deste banco desde ${data}. As leituras da lista são as dos últimos ${DIAS_DE_OBSERVACAO} dias.`,
+      completo: `O Quorum coleta o uso dos índices deste banco desde ${data}. As leituras da lista são as dos últimos ${DIAS_DE_OBSERVACAO} dias.`,
       incompleta: false,
     };
   }
   const desde = dias < 1 ? 'hoje' : `há ${formatarNumero(dias)} ${pluralizar(dias, 'dia', 'dias')}`;
   return {
     curto: `Uso medido desde ${data}`,
-    completo: `O Orynt começou a coletar o uso dos índices deste banco ${desde}. Um índice só é marcado sem uso depois de ${DIAS_DE_OBSERVACAO} dias de coleta.`,
+    completo: `O Quorum começou a coletar o uso dos índices deste banco ${desde}. Um índice só é marcado sem uso depois de ${DIAS_DE_OBSERVACAO} dias de coleta.`,
     incompleta: true,
   };
 }
@@ -565,7 +565,7 @@ export function avisosDoIndice(indice: IndiceDTO, contexto: ContextoDosIndices):
     return [
       {
         tom: 'aviso',
-        texto: `O Orynt começou a ver este índice ${desde} e ainda não o viu ser lido. Um índice só é marcado sem uso depois de ${DIAS_DE_OBSERVACAO} dias de coleta, para um índice novo não ser tomado por esquecido.`,
+        texto: `O Quorum começou a ver este índice ${desde} e ainda não o viu ser lido. Um índice só é marcado sem uso depois de ${DIAS_DE_OBSERVACAO} dias de coleta, para um índice novo não ser tomado por esquecido.`,
       },
     ];
   }
@@ -579,7 +579,7 @@ export function comandoDoIndice(indice: IndiceDTO, contexto: ContextoDosIndices)
       rotulo: 'Comando que refaz o índice',
       comando: `REINDEX INDEX CONCURRENTLY ${indice.id};`,
       explicacao:
-        'Refaz o índice sem bloquear as gravações na tabela. Se ele não for mais necessário, DROP INDEX CONCURRENTLY o remove. O Orynt não executa nada no banco.',
+        'Refaz o índice sem bloquear as gravações na tabela. Se ele não for mais necessário, DROP INDEX CONCURRENTLY o remove. O Quorum não executa nada no banco.',
     };
   }
   if (situacao === 'DUPLICADO' || situacao === 'REDUNDANTE' || situacao === 'SEM_USO') {
@@ -588,8 +588,8 @@ export function comandoDoIndice(indice: IndiceDTO, contexto: ContextoDosIndices)
       comando: `DROP INDEX CONCURRENTLY ${indice.id};`,
       explicacao:
         situacao === 'SEM_USO'
-          ? 'Antes de remover, confira se algum processo que roda com menos frequência ainda o usa, como um relatório mensal. CONCURRENTLY não bloqueia a tabela, mas não roda dentro de uma transação. O Orynt não executa nada no banco.'
-          : 'CONCURRENTLY remove o índice sem bloquear a tabela, mas não roda dentro de uma transação. O Orynt não executa nada no banco.',
+          ? 'Antes de remover, confira se algum processo que roda com menos frequência ainda o usa, como um relatório mensal. CONCURRENTLY não bloqueia a tabela, mas não roda dentro de uma transação. O Quorum não executa nada no banco.'
+          : 'CONCURRENTLY remove o índice sem bloquear a tabela, mas não roda dentro de uma transação. O Quorum não executa nada no banco.',
     };
   }
   return null;

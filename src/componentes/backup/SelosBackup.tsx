@@ -13,7 +13,7 @@ const aparenciaDaExecucao: Record<SituacaoExecucao, { tom: TomSelo; icone: Lucid
 };
 
 const aparenciaDoAgendamento: Record<SituacaoAgendamento, { tom: TomSelo; icone: LucideIcon; titulo: string }> = {
-  ATIVO: { tom: 'sucesso', icone: CircleCheck, titulo: 'Avisa na frequência configurada, com o Orynt aberto.' },
+  ATIVO: { tom: 'sucesso', icone: CircleCheck, titulo: 'Avisa na frequência configurada, com o Quorum aberto.' },
   INATIVO: { tom: 'neutro', icone: CirclePause, titulo: 'Desativado: não avisa até ser ativado de novo.' },
   ATRASADO: { tom: 'aviso', icone: AlarmClock, titulo: 'A hora passou e o backup não foi feito.' },
   SEM_CONEXAO: { tom: 'erro', icone: CircleSlash2, titulo: 'A conexão foi excluída. Edite o agendamento e escolha outra.' },

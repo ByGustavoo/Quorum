@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { CabecalhoPainel, Esqueleto, Painel } from '@/componentes/ui';
+import { CabecalhoPainel, Esqueleto, EsqueletoGrafico, Painel } from '@/componentes/ui';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
 import estilos from './EsqueletoRelatorio.module.css';
 
@@ -85,10 +85,11 @@ export function PainelEmEspera({
 
 interface GraficosEmEsperaProps {
   alturas: number[];
+  formas?: ('area' | 'barras')[];
   comLegenda?: boolean;
 }
 
-export function GraficosEmEspera({ alturas, comLegenda = false }: GraficosEmEsperaProps) {
+export function GraficosEmEspera({ alturas, formas, comLegenda = false }: GraficosEmEsperaProps) {
   return (
     <div className={estilos.graficos}>
       {comLegenda ? (
@@ -100,7 +101,11 @@ export function GraficosEmEspera({ alturas, comLegenda = false }: GraficosEmEspe
       {alturas.map((altura, indice) => (
         <div key={indice}>
           <LinhaEmEspera largura={indice % 2 === 0 ? 132 : 168} className={estilos.tituloDoGrafico} />
-          <Esqueleto altura={altura} raio="var(--raio-md)" />
+          <EsqueletoGrafico
+            altura={altura}
+            forma={formas?.[indice] ?? (indice === 0 && alturas.length > 1 ? 'barras' : 'area')}
+            alturaDoEixo={indice === alturas.length - 1 ? 30 : 0}
+          />
         </div>
       ))}
     </div>

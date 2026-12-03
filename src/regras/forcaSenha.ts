@@ -33,7 +33,7 @@ const TERMOS_COMUNS = [
   'brasil',
   'senha',
   'admin',
-  'orynt',
+  'quorum',
   'teste',
   'mudar',
   'root',

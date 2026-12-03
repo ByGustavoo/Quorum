@@ -1,8 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
-import { MarcaOrynt } from '@/componentes/comum/MarcaOrynt';
-import { NomeOrynt } from '@/componentes/comum/NomeOrynt';
+import { MarcaQuorum } from '@/componentes/comum/MarcaQuorum';
+import { NomeQuorum } from '@/componentes/comum/NomeQuorum';
 import { Dica } from '@/componentes/ui';
 import { DESCRICAO_DA_MARCA, NOME_APLICACAO } from '@/configuracoes/aplicacao';
 import {
@@ -85,10 +85,10 @@ export function MenuLateral({ recolhido, emGaveta, abertoEmGaveta, aoAlternarRec
         <div className={estilos.marca}>
           <Link to={caminhos.dashboard} className={estilos.linkMarca} aria-label={`${NOME_APLICACAO}, ir para o Dashboard`}>
             <span className={estilos.simbolo}>
-              <MarcaOrynt tamanho={26} />
+              <MarcaQuorum tamanho={26} />
             </span>
             <span className={estilos.textosMarca}>
-              <NomeOrynt className={estilos.nome} />
+              <NomeQuorum className={estilos.nome} />
               <span className={estilos.descricaoMarca}>{DESCRICAO_DA_MARCA}</span>
             </span>
           </Link>

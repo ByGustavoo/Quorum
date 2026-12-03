@@ -6,7 +6,8 @@ import { BotaoIcone, CabecalhoPainel, CampoSelecao, Dica, GrupoOpcoes, Painel } 
 import { rotuloDesempenho } from '@/modelos/rotulos';
 import { filtrarConsultas, resumirTendencias } from '@/regras/comparacaoRelatorio';
 import type { ConsultaComparada, FiltroConsultas, RotulosDaComparacao } from '@/regras/comparacaoRelatorio';
-import { formatarComSinal, formatarDuracaoMs, formatarNumero, formatarVariacao } from '@/utilitarios/formatacao';
+import { ValorComSinal } from '@/componentes/ui/ValorComSinal';
+import { formatarDuracaoMs, formatarNumero, formatarPercentual } from '@/utilitarios/formatacao';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
 import { PainelEmEspera, TabelaEmEspera } from './EsqueletoRelatorio';
 import estilos from './ConsultasComparadas.module.css';
@@ -91,7 +92,7 @@ function Variacao({ consulta, maiorVariacao }: { consulta: ConsultaComparada; ma
     <span className={estilos.variacao}>
       <span className={juntarClasses(estilos.percentual, tom)}>
         <Icone size={13} strokeWidth={2.25} aria-hidden="true" />
-        {formatarVariacao(variacao)}
+        <ValorComSinal valor={variacao} formatar={formatarPercentual} />
       </span>
       <span className={estilos.trilho} aria-hidden="true">
         <span
@@ -99,7 +100,7 @@ function Variacao({ consulta, maiorVariacao }: { consulta: ConsultaComparada; ma
           style={variacao >= 0 ? { left: '50%', width: `${alcance}%` } : { right: '50%', width: `${alcance}%` }}
         />
       </span>
-      <span className={estilos.detalhe}>{formatarComSinal(diferenca, formatarDuracaoMs)}</span>
+      <span className={estilos.detalhe}><ValorComSinal valor={diferenca} formatar={formatarDuracaoMs} /></span>
     </span>
   );
 }
@@ -256,7 +257,7 @@ export function ConsultasComparadas({
                         {principal ? formatarNumero(principal.quantidadeExecucoes) : <Ausente rotulo={rotulos.principal} />}
                         {consulta.variacaoExecucoes === null ? null : (
                           <span className={estilos.detalhe}>
-                            {formatarVariacao(consulta.variacaoExecucoes)}
+                            <ValorComSinal valor={consulta.variacaoExecucoes} formatar={formatarPercentual} />
                             <span className="visualmente-oculto"> em relação a {rotulos.base}</span>
                           </span>
                         )}

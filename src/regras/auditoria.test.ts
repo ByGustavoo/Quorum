@@ -35,7 +35,7 @@ describe('filtrarEventos', () => {
       categoria: 'CONSULTA',
       modulo: 'ADMINISTRACAO',
       resultado: 'NEGADO',
-      alvo: { tipo: 'ROTA', id: '/administracao/contas', rotulo: 'listar as contas do Orynt' },
+      alvo: { tipo: 'ROTA', id: '/administracao/contas', rotulo: 'listar as contas do Quorum' },
     }),
     evento({
       id: '3',
@@ -66,7 +66,7 @@ describe('filtrarEventos', () => {
   });
 
   it('descreve cada evento numa frase', () => {
-    expect(descreverEvento(eventos[1] as EventoAuditoriaDTO)).toBe('Tentou listar as contas do Orynt sem permissão');
+    expect(descreverEvento(eventos[1] as EventoAuditoriaDTO)).toBe('Tentou listar as contas do Quorum sem permissão');
     expect(descreverEvento(eventos[2] as EventoAuditoriaDTO)).toBe('Mudou as permissões de Ana Souza (ana@empresa.com)');
   });
 

@@ -1,34 +1,37 @@
 .marca {
-  --fatia-encaixada: translate(-2px, 2px);
+  --destaque-recolhido: scale(0.75);
+  --destaque-realcado: scale(1.15);
 
   flex-shrink: 0;
 }
 
-.corpo {
+.ponto {
   fill: var(--marca-corpo);
 }
 
-.fatia {
+.destaque {
   fill: var(--marca-destaque);
+  transform-box: fill-box;
+  transform-origin: center;
   transition: transform var(--duracao-lenta) var(--curva-mola);
 }
 
-.animada .fatia {
+.animada .destaque {
   animation: destacar var(--duracao-tema) var(--curva-mola) 420ms backwards;
 }
 
-:global([data-travessia]) .fatia {
+:global([data-travessia]) .destaque {
   animation: destacar var(--duracao-tema) var(--curva-mola) calc(var(--duracao-chegada) - var(--duracao-rapida)) backwards;
 }
 
 @keyframes destacar {
   from {
-    transform: var(--fatia-encaixada);
+    transform: var(--destaque-recolhido);
   }
 }
 
 @media (hover: hover) {
-  a:hover .fatia {
-    transform: var(--fatia-encaixada);
+  a:hover .destaque {
+    transform: var(--destaque-realcado);
   }
 }

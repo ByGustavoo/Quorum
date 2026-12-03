@@ -10,14 +10,14 @@ interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
 
-interface ConfiguracaoExecucaoOrynt {
+interface ConfiguracaoExecucaoQuorum {
   readonly urlApi?: string;
   readonly versao?: string;
   readonly dataLancamento?: string;
 }
 
 interface Window {
-  __ORYNT_CONFIG__?: ConfiguracaoExecucaoOrynt;
+  __QUORUM_CONFIG__?: ConfiguracaoExecucaoQuorum;
 }
 
 declare module '*.module.css' {

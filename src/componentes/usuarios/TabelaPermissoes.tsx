@@ -162,7 +162,7 @@ function CelulaPapel({
           </span>
         </Dica>
         {sujeito === papelDaConexao ? (
-          <Selo tom="destaque" className={proprios.voce} titulo="O papel com que o Orynt está conectado">
+          <Selo tom="destaque" className={proprios.voce} titulo="O papel com que o Quorum está conectado">
             Você
           </Selo>
         ) : null}

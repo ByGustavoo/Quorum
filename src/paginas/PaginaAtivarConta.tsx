@@ -167,7 +167,7 @@ export default function PaginaAtivarConta() {
         aoAlterar={alterar}
         aoSair={sair}
         aoSalvar={() => void salvar()}
-        observacao="Só você conhece esta senha: quem administra o Orynt não a vê em nenhum momento."
+        observacao="Só você conhece esta senha: quem administra o Quorum não a vê em nenhum momento."
         textoDoBotao="Ativar a conta"
       />
     </>

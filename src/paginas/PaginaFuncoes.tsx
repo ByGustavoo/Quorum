@@ -75,7 +75,7 @@ const textosDosAtalhos: Record<SituacaoFuncao, [singular: string, plural: string
 
 function descreverSemConexao(situacao: SituacaoConexao): string {
   if (situacao === 'DESCONECTADA') return 'Conecte um banco para ver as funções que ele tem.';
-  if (situacao === 'INDISPONIVEL') return 'O Orynt não conseguiu confirmar a conexão com o banco.';
+  if (situacao === 'INDISPONIVEL') return 'O Quorum não conseguiu confirmar a conexão com o banco.';
   return 'Preparando a conexão com o banco.';
 }
 
@@ -275,7 +275,7 @@ function ListaConectada({ filtros, mudarFiltros }: ListaConectadaProps) {
             <span>
               O <span className="codigo">track_functions</span> do servidor está em <span className="codigo">none</span>, e
               por isso nenhuma função é marcada sem chamadas ou pesada. Os dois comandos ligam a medida das funções em
-              linguagens procedurais sem reiniciar o servidor. O Orynt não executa nada no banco.
+              linguagens procedurais sem reiniciar o servidor. O Quorum não executa nada no banco.
             </span>
             <CopiarComandos lote={loteQueMedeAsFuncoes} seFalhar={ERRO_AO_COPIAR} />
           </span>

@@ -41,7 +41,7 @@ describe('interpretarFalhaConexao', () => {
     expect(interpretarFalhaConexao(new ErroApi('TEMPO_ESGOTADO', 'demorou'), alvo).motivo).toBe('TEMPO_ESGOTADO');
   });
 
-  it('distingue a falta de resposta do próprio Orynt', () => {
+  it('distingue a falta de resposta do próprio Quorum', () => {
     expect(interpretarFalhaConexao(new ErroApi('REDE', 'sem rede'), alvo).motivo).toBe('SEM_RESPOSTA');
   });
 

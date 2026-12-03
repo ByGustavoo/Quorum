@@ -45,9 +45,9 @@ export function SecaoConexoesSalvas() {
     setExcluindo(true);
     try {
       await excluirConexao(exclusao.conexao.id);
-      notificacoes.sucesso('Conexão excluída.');
+      notificacoes.sucesso('Conexão excluída!');
     } catch (erro) {
-      notificacoes.erro('Não foi possível excluir a conexão.', descreverFalha(erro));
+      notificacoes.erro('Não foi possível excluir a conexão!', descreverFalha(erro));
     } finally {
       setExcluindo(false);
       setExclusao({ ...exclusao, aberta: false });
@@ -132,7 +132,7 @@ export function SecaoConexoesSalvas() {
           aoSalvar={(salva) => {
             guardarSalva(salva);
             setEdicao({ ...edicao, aberta: false });
-            notificacoes.sucesso('Conexão salva.', salva.nome);
+            notificacoes.sucesso(`Conexão salva: ${salva.nome}!`);
           }}
         />
       ) : null}

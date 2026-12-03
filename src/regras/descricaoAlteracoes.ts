@@ -150,6 +150,51 @@ export function tituloDaAlteracao(operacoes: OperacaoDTO[], tempo: TempoDaFrase)
   return `${texto} e mais ${formatarNumero(outras)} ${pluralizar(outras, 'mudança', 'mudanças')}`;
 }
 
+function assuntoDaNotificacao(operacao: OperacaoDTO): string {
+  switch (operacao.tipo) {
+    case 'CRIAR_PAPEL':
+      return `${operacao.atributos.login ? 'Usuário' : 'Grupo'} criado: ${operacao.papel}`;
+    case 'ALTERAR_PAPEL':
+      return `Papel alterado: ${operacao.papel}`;
+    case 'RENOMEAR_PAPEL':
+      return `Papel renomeado: ${operacao.novoNome}`;
+    case 'DESCREVER_PAPEL':
+      return `Descrição ${operacao.descricao === null ? 'retirada' : 'alterada'}: ${operacao.papel}`;
+    case 'CONFIGURAR_PAPEL':
+      return `Parâmetro ${operacao.valor === null ? 'retirado' : 'definido'}: ${operacao.papel}`;
+    case 'EXCLUIR_PAPEL':
+      return `Papel excluído: ${operacao.papel}`;
+    case 'CONCEDER_PARTICIPACAO':
+      return `Membro incluído: ${operacao.membro}`;
+    case 'REVOGAR_PARTICIPACAO':
+      return `Membro retirado: ${operacao.membro}`;
+    case 'CONCEDER':
+      return `${pluralizar(operacao.privilegios.length, 'Privilégio concedido', 'Privilégios concedidos')}: ${quem(operacao.beneficiario)}`;
+    case 'REVOGAR':
+      return operacao.soRepasse
+        ? `Repasse retirado: ${quem(operacao.beneficiario)}`
+        : `${pluralizar(operacao.privilegios.length, 'Privilégio revogado', 'Privilégios revogados')}: ${quem(operacao.beneficiario)}`;
+    case 'PRIVILEGIO_PADRAO':
+      return `Privilégios padrão ${operacao.acao === 'CONCEDER' ? 'definidos' : 'retirados'}: ${quem(operacao.beneficiario)}`;
+  }
+}
+
+function tituloJaDizTudo(operacao: OperacaoDTO): boolean {
+  return operacao.tipo === 'CRIAR_PAPEL' || (operacao.tipo === 'EXCLUIR_PAPEL' && !operacao.herdeiro);
+}
+
+export function notificacaoDaAlteracao(operacoes: OperacaoDTO[]): { titulo: string; descricao: string | undefined } {
+  const principal =
+    operacoes.find((operacao) => operacao.tipo === 'CRIAR_PAPEL' || operacao.tipo === 'EXCLUIR_PAPEL') ?? operacoes[0];
+  if (!principal) return { titulo: '', descricao: undefined };
+  const outras = operacoes.length - 1;
+  const frases = [
+    tituloJaDizTudo(principal) ? null : `${descreverOperacao(principal, 'PASSADO')}.`,
+    outras > 0 ? `E mais ${formatarNumero(outras)} ${pluralizar(outras, 'mudança', 'mudanças')}.` : null,
+  ].filter((frase): frase is string => frase !== null);
+  return { titulo: assuntoDaNotificacao(principal), descricao: frases.length > 0 ? frases.join(' ') : undefined };
+}
+
 export function papeisDaAlteracao(operacoes: OperacaoDTO[]): string[] {
   const nomes = operacoes.flatMap((operacao): string[] => {
     switch (operacao.tipo) {

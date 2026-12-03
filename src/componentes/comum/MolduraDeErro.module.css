@@ -163,6 +163,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--espaco-2);
+  margin-top: calc(var(--espaco-2) * -1);
   padding: var(--espaco-2);
   border-radius: var(--raio-md);
   color: var(--texto);
@@ -235,11 +236,22 @@
 }
 
 .sobretitulo {
+  padding: var(--espaco-1) var(--espaco-3);
+  border: 1px solid var(--destaque);
+  border-radius: var(--raio-pilula);
+  background-color: var(--destaque-suave);
   color: var(--destaque);
-  font-size: var(--tamanho-xs);
-  font-weight: var(--peso-medio);
-  letter-spacing: 0.08em;
+  font-size: var(--tamanho-base);
+  font-weight: var(--peso-forte);
+  line-height: 1.4;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.sobretituloErro {
+  border-color: var(--erro);
+  background-color: var(--erro-suave);
+  color: var(--erro);
 }
 
 .abrirSugestao {
@@ -295,9 +307,15 @@
   margin-top: var(--espaco-2);
 }
 
+.acoesEmpilhadas {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
 .rodape {
   width: 100%;
-  margin-top: var(--espaco-5);
+  margin-top: var(--espaco-1);
   padding-top: var(--espaco-5);
   border-top: 1px solid var(--borda);
 }

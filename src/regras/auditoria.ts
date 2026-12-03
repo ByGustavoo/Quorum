@@ -154,7 +154,7 @@ export function descreverEvento(evento: EventoAuditoriaDTO): string {
   const alvo = alvoDe(evento);
   switch (evento.tipo) {
     case 'LOGIN':
-      return 'Entrou no Orynt';
+      return 'Entrou no Quorum';
     case 'LOGIN_FALHOU':
       return evento.motivo && motivoDoLogin[evento.motivo]
         ? `Login recusado: ${motivoDoLogin[evento.motivo] ?? ''}`
@@ -162,7 +162,7 @@ export function descreverEvento(evento: EventoAuditoriaDTO): string {
     case 'LOGIN_BLOQUEADO':
       return 'Login bloqueado depois de várias tentativas';
     case 'LOGOUT':
-      return 'Saiu do Orynt';
+      return 'Saiu do Quorum';
     case 'RECUPERACAO_PEDIDA':
       return 'Pediu um código para trocar a senha';
     case 'SENHA_REDEFINIDA':

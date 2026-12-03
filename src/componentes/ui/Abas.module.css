@@ -5,6 +5,7 @@
 }
 
 .lista {
+  position: relative;
   display: flex;
   gap: var(--espaco-1);
   padding-inline: calc(var(--abas-recuo) - var(--espaco-3));
@@ -44,6 +45,37 @@
 
 .aba[aria-selected='true'] {
   color: var(--texto);
+}
+
+.indicador {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  display: none;
+  width: calc(var(--largura-aba, 0px) - var(--espaco-6));
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background-color: var(--destaque);
+  transform: translateX(calc(var(--inicio-aba, 0px) + var(--espaco-3)));
+  pointer-events: none;
+}
+
+.medida .indicador {
+  display: block;
+}
+
+.medida .aba::after {
+  display: none;
+}
+
+.deslizando .indicador {
+  transition:
+    transform var(--duracao-lenta) var(--curva-saida),
+    width var(--duracao-lenta) var(--curva-saida);
+}
+
+.painel:not([hidden]) {
+  animation: var(--animacao-revelar) var(--duracao-lenta) var(--curva-saida) backwards;
 }
 
 .aba[aria-selected='true']::after {
@@ -106,7 +138,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aba::after {
+  .aba::after,
+  .indicador {
     transition: none;
   }
 }

@@ -36,7 +36,7 @@ export function ProvedorNovaConexao({ children }: { children: ReactNode }) {
       renovarFormulario.current = true;
       registrarConexao(conexao);
       setAberto(false);
-      notificacoes.sucesso(`Conectado a ${conexao.nome}.`);
+      notificacoes.sucesso(`Conectado: ${conexao.nome}!`);
     },
     [registrarConexao, notificacoes],
   );

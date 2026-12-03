@@ -158,7 +158,7 @@ export function FormularioPapel({ idFormulario, estado, aoRevisar, aoOcupar, ori
       window.setTimeout(() => setCopiada(false), DURACAO_CONFIRMACAO_MS);
       return;
     }
-    notificacoes.erro('Não foi possível copiar a senha', 'O navegador bloqueou a área de transferência. Mostre a senha no campo e copie por lá.');
+    notificacoes.erro('Não foi possível copiar a senha!', 'O navegador bloqueou a área de transferência. Mostre a senha no campo e copie por lá.');
   };
 
   const enviar = async (evento: FormEvent) => {
@@ -194,7 +194,7 @@ export function FormularioPapel({ idFormulario, estado, aoRevisar, aoOcupar, ori
       <div className={estilos.cabecalhoSecao}>
         <legend className={estilos.tituloSecao}>Senha e acesso</legend>
         <p className={estilos.descricaoSecao}>
-          A senha nunca sai do navegador: o Orynt calcula o verificador SCRAM-SHA-256, que é o que o banco guarda.
+          A senha nunca sai do navegador: o Quorum calcula o verificador SCRAM-SHA-256, que é o que o banco guarda.
         </p>
       </div>
       {original && !soSenha ? (
@@ -232,7 +232,7 @@ export function FormularioPapel({ idFormulario, estado, aoRevisar, aoOcupar, ori
                 <Botao variante="terciario" tamanho="sm" icone={copiada ? Check : Copy} onClick={() => void copiarSenha()}>
                   {copiada ? 'Copiada' : 'Copiar a senha'}
                 </Botao>
-                <span>Guarde-a agora: depois de executar, nem o Orynt nem o banco a mostram de novo.</span>
+                <span>Guarde-a agora: depois de executar, nem o Quorum nem o banco a mostram de novo.</span>
               </>
             ) : null}
             <span className="visualmente-oculto" role="status">

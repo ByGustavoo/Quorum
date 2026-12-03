@@ -32,9 +32,10 @@ function linhasDaBusca(endereco: string, sugestao: { caminho: string; rotulo: st
           tipo: 'SAIDA',
           espera: ESPERA_DA_DICA_MS,
           espacoAntes: true,
+          comRotulo: true,
           trechos: [
             { texto: 'DICA:', tipo: 'aviso' },
-            { texto: ' você quis dizer ' },
+            { texto: 'Você quis dizer ' },
             { texto: `'${sugestao.caminho}'`, tipo: 'literal' },
             { texto: '?' },
           ],
@@ -46,14 +47,15 @@ function linhasDaBusca(endereco: string, sugestao: { caminho: string; rotulo: st
           tipo: 'SAIDA',
           espera: ESPERA_DA_DICA_MS,
           espacoAntes: true,
-          trechos: [{ texto: 'DICA:', tipo: 'aviso' }, { texto: ' confira o endereço ou volte para o Dashboard.' }],
+          comRotulo: true,
+          trechos: [{ texto: 'DICA:', tipo: 'aviso' }, { texto: 'Confira o endereço ou volte para o Dashboard!' }],
         },
       ];
 
   return [
     {
       tipo: 'COMANDO',
-      prompt: 'orynt=>',
+      prompt: 'quorum=>',
       trechos: [
         { texto: 'SELECT', tipo: 'palavra' },
         { texto: ' caminho, titulo ' },
@@ -63,9 +65,8 @@ function linhasDaBusca(endereco: string, sugestao: { caminho: string; rotulo: st
     },
     {
       tipo: 'COMANDO',
-      prompt: 'orynt->',
+      prompt: 'quorum->',
       trechos: [
-        { texto: ' ' },
         { texto: 'WHERE', tipo: 'palavra' },
         { texto: ' caminho = ' },
         { texto: `'${endereco}'`, tipo: 'literal' },
@@ -100,11 +101,11 @@ export default function PaginaNaoEncontrada() {
     <TelaDeErroHttp
       terminal={<TerminalPsql key={endereco} linhas={linhas} codigo="404" />}
       sobretitulo="Erro 404"
-      titulo="Página não encontrada"
+      titulo="Página não encontrada!"
       descricao={
         <>
-          Nenhuma tela do {NOME_APLICACAO} responde pelo endereço{' '}
-          <code className={juntarClasses(estilos.endereco, 'codigo')}>{endereco}</code>.{' '}
+          O endereço <code className={juntarClasses(estilos.endereco, 'codigo')}>{endereco}</code> não leva a nenhuma
+          tela do {NOME_APLICACAO}!{' '}
           {sugestao ? (
             <>
               A mais parecida é <strong className={estilos.nomeDaTela}>{sugestao.rotulo}</strong>.
@@ -114,13 +115,9 @@ export default function PaginaNaoEncontrada() {
           )}
         </>
       }
+      acoesEmpilhadas={Boolean(sugestao)}
       acoes={
         <>
-          {sugestao ? (
-            <Botao iconeDireita={ArrowRight} className={estilos.abrirSugestao} onClick={() => navegar(sugestao.caminho)}>
-              Abrir {sugestao.rotulo}
-            </Botao>
-          ) : null}
           {autenticada ? (
             <Botao
               variante={sugestao ? 'secundario' : 'primario'}
@@ -134,6 +131,11 @@ export default function PaginaNaoEncontrada() {
               Ir para a tela de login
             </Botao>
           )}
+          {sugestao ? (
+            <Botao iconeDireita={ArrowRight} className={estilos.abrirSugestao} onClick={() => navegar(sugestao.caminho)}>
+              Abrir {sugestao.rotulo}
+            </Botao>
+          ) : null}
           {podeVoltar ? (
             <Botao variante={sugestao ? 'terciario' : 'secundario'} icone={ArrowLeft} onClick={() => navegar(-1)}>
               Voltar

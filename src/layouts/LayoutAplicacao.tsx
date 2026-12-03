@@ -9,6 +9,7 @@ import { GuardaDaTela, deveDesviarDaTela, telaNegada } from '@/componentes/layou
 import { MenuLateral } from '@/componentes/layout/MenuLateral';
 import { SemAcessoNaTela } from '@/componentes/layout/SemAcessoNaTela';
 import { TelaOculta } from '@/componentes/layout/TelaOculta';
+import { TransicaoDeTela } from '@/componentes/layout/TransicaoDeTela';
 import { CHAVE_MENU_RECOLHIDO, ID_CONTEUDO_PRINCIPAL } from '@/configuracoes/aplicacao';
 import { useArmazenamentoLocal } from '@/ganchos/useArmazenamentoLocal';
 import { useMenuEmGaveta } from '@/ganchos/useConsultaMidia';
@@ -98,15 +99,17 @@ function CascaDaAplicacao() {
               aoAbrirMenu={() => setGavetaAberta(true)}
             />
             <main className={estilos.conteudo} id={ID_CONTEUDO_PRINCIPAL} tabIndex={-1}>
-              <div className={estilos.limite} key={localizacao.pathname}>
-                <LimiteDeErro alternativa={(erro) => <FalhaNaTela erro={erro} />}>
-                  <Suspense fallback={<EsqueletoPagina rotulo="Carregando a página…" />}>
-                    <GuardaDaTela>
-                      <ConteudoDaTela />
-                    </GuardaDaTela>
-                  </Suspense>
-                </LimiteDeErro>
-              </div>
+              <TransicaoDeTela chave={localizacao.pathname}>
+                <div className={estilos.limite} key={localizacao.pathname}>
+                  <LimiteDeErro alternativa={(erro) => <FalhaNaTela erro={erro} />}>
+                    <Suspense fallback={<EsqueletoPagina rotulo="Carregando a página…" />}>
+                      <GuardaDaTela>
+                        <ConteudoDaTela />
+                      </GuardaDaTela>
+                    </Suspense>
+                  </LimiteDeErro>
+                </div>
+              </TransicaoDeTela>
             </main>
             <AcompanhamentoBackup />
           </div>

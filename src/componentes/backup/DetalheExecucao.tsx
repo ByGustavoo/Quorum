@@ -160,7 +160,7 @@ export function DetalheExecucao({ execucao, posicao, total, aoPercorrer, aoFecha
             <dl className={estilos.pares}>
               <div>
                 <dt>Onde fica</dt>
-                <dd>{nestaAba ? descreverEntrega(nestaAba.entrega, nestaAba.local) : 'No computador de quem fez o backup. O Orynt não guarda uma cópia.'}</dd>
+                <dd>{nestaAba ? descreverEntrega(nestaAba.entrega, nestaAba.local) : 'No computador de quem fez o backup. O Quorum não guarda uma cópia.'}</dd>
               </div>
               {exibida.arquivo ? (
                 <div>

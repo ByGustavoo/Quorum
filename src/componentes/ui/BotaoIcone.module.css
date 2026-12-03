@@ -58,11 +58,20 @@
   }
 
   .secundario:hover:not(:disabled):not([aria-disabled='true']) {
-    border-color: var(--borda-controle);
+    background-color: var(--superficie);
+    border-color: var(--destaque);
+    color: var(--destaque);
   }
 
   .perigo:hover:not(:disabled):not([aria-disabled='true']) {
     background-color: var(--erro-suave);
     color: var(--erro);
+  }
+}
+
+@media (hover: none) {
+  .secundario:active:not(:disabled):not([aria-disabled='true']) {
+    border-color: var(--destaque);
+    color: var(--destaque);
   }
 }

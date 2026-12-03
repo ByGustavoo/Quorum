@@ -11,8 +11,8 @@ import { possui, rotuloDaPermissao } from '@/regras/permissoesConta';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
 import estilos from './BotaoDeAlteracao.module.css';
 
-const TITULO_DO_BLOQUEIO = 'O papel do Orynt não pode fazer isso';
-const TITULO_DO_BLOQUEIO_DA_CONTA = 'A sua conta do Orynt não pode fazer isso';
+const TITULO_DO_BLOQUEIO = 'O papel do Quorum não pode fazer isso';
+const TITULO_DO_BLOQUEIO_DA_CONTA = 'A sua conta do Quorum não pode fazer isso';
 
 export const PermissaoDasAlteracoes = createContext<CodigoPermissao | null>(null);
 
@@ -25,7 +25,7 @@ function useCapacidadeDaConta(capacidade: Capacidade | null): { capacidade: Capa
   return {
     capacidade: {
       permitido: false,
-      motivo: `A sua conta não tem “${rotuloDaPermissao(exigidas[0] ?? 'BANCO_PAPEIS_ALTERAR')}”. Peça a quem administra o Orynt.`,
+      motivo: `A sua conta não tem “${rotuloDaPermissao(exigidas[0] ?? 'BANCO_PAPEIS_ALTERAR')}”. Peça a quem administra o Quorum.`,
     },
     daConta: true,
   };

@@ -1,17 +1,19 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { ID_CONTEUDO_PRINCIPAL, SLOGAN_APLICACAO } from '@/configuracoes/aplicacao';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
-import { MarcaOrynt } from './MarcaOrynt';
-import { NomeOrynt } from './NomeOrynt';
+import { MarcaQuorum } from './MarcaQuorum';
+import { NomeQuorum } from './NomeQuorum';
 import estilos from './MolduraDeErro.module.css';
 
 interface MolduraDeErroProps {
   marca: ReactNode;
   terminal: ReactNode;
+  tom?: 'destaque' | 'erro';
   sobretitulo: string;
   titulo: string;
   descricao: ReactNode;
   acoes: ReactNode;
+  acoesEmpilhadas?: boolean;
   rodape?: ReactNode;
   alerta?: boolean;
 }
@@ -33,8 +35,8 @@ export function ConteudoDaMarcaDeErro() {
   return (
     <>
       <span className={estilos.linhaMarca}>
-        <MarcaOrynt tamanho={32} animada />
-        <NomeOrynt className={estilos.nome} />
+        <MarcaQuorum tamanho={32} animada />
+        <NomeQuorum className={estilos.nome} />
       </span>
       <span className={estilos.slogan}>{SLOGAN_APLICACAO}</span>
     </>
@@ -64,7 +66,18 @@ function comIndice(indice: number): CSSProperties {
   return { '--indice': indice } as CSSProperties;
 }
 
-export function MolduraDeErro({ marca, terminal, sobretitulo, titulo, descricao, acoes, rodape, alerta = false }: MolduraDeErroProps) {
+export function MolduraDeErro({
+  marca,
+  terminal,
+  tom = 'destaque',
+  sobretitulo,
+  titulo,
+  descricao,
+  acoes,
+  acoesEmpilhadas = false,
+  rodape,
+  alerta = false,
+}: MolduraDeErroProps) {
   return (
     <div className={estilos.tela}>
       <FundoAnimado />
@@ -77,7 +90,7 @@ export function MolduraDeErro({ marca, terminal, sobretitulo, titulo, descricao,
         </div>
 
         <div className={estilos.conteudo}>
-          <p className={juntarClasses(estilos.sobretitulo, 'codigo', 'item-em-cascata')} style={comIndice(0)}>
+          <p className={juntarClasses(estilos.sobretitulo, tom === 'erro' && estilos.sobretituloErro, 'codigo', 'item-em-cascata')} style={comIndice(0)}>
             {sobretitulo}
           </p>
           <h1 className={juntarClasses(estilos.titulo, 'item-em-cascata')} style={comIndice(1)}>
@@ -88,7 +101,7 @@ export function MolduraDeErro({ marca, terminal, sobretitulo, titulo, descricao,
             {descricao}
           </p>
 
-          <div className={juntarClasses(estilos.acoes, 'item-em-cascata')} style={comIndice(4)}>
+          <div className={juntarClasses(estilos.acoes, acoesEmpilhadas && estilos.acoesEmpilhadas, 'item-em-cascata')} style={comIndice(4)}>
             {acoes}
           </div>
 

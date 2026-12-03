@@ -129,7 +129,7 @@ export async function entrar(requisicao: RequisicaoTransporte, agora: Date): Pro
       403,
       'Conta desativada!',
       PROBLEMAS_ADMINISTRACAO.contaDesativada,
-      'Esta conta foi desativada. Fale com quem administra o Orynt na sua equipe.',
+      'Esta conta foi desativada. Fale com quem administra o Quorum na sua equipe.',
     );
   }
 
@@ -182,7 +182,7 @@ export function registrarAcessoATela(
   if (!conta) return acessoNaoAutenticado();
   const bruto = requisicao.corpo && typeof requisicao.corpo === 'object' ? (requisicao.corpo as Record<string, unknown>) : {};
   const tela = telaDoCaminho(texto(bruto.tela));
-  if (!tela) return dadosInvalidos([{ campo: 'tela', mensagem: 'A tela informada não existe no Orynt.' }]);
+  if (!tela) return dadosInvalidos([{ campo: 'tela', mensagem: 'A tela informada não existe no Quorum.' }]);
 
   const permitida = tela.permissao === null || conta.permissoes.includes(tela.permissao);
   registrarEvento(

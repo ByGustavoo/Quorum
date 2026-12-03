@@ -26,7 +26,7 @@ export function SecaoConexao() {
     } catch (erro) {
       setDesconectando(false);
       setConfirmando(false);
-      notificacoes.erro('Não foi possível desconectar.', descreverFalha(erro));
+      notificacoes.erro('Não foi possível desconectar!', descreverFalha(erro));
     }
   };
 
@@ -39,7 +39,7 @@ export function SecaoConexao() {
             ? `${conexao.versaoServidor} · conectada em ${formatarInstante(conexao.conectadaEm)}`
             : alvo
               ? `Conectando a ${alvo.nome}…`
-              : 'O banco que o Orynt mostra no dashboard.'
+              : 'O banco que o Quorum mostra no dashboard.'
         }
       />
 

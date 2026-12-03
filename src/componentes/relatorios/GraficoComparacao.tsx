@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { ValorComSinal } from '@/componentes/ui/ValorComSinal';
 import { useLeituraDoGrafico } from '@/ganchos/useLeituraDoGrafico';
 import type { GranularidadeRelatorio } from '@/modelos/relatorios';
 import { variacaoEntre } from '@/regras/comparacaoRelatorio';
@@ -12,7 +13,7 @@ import {
   formatarHorario,
   formatarNumero,
   formatarNumeroCompacto,
-  formatarVariacao,
+  formatarPercentual,
   iniciarComMaiuscula,
 } from '@/utilitarios/formatacao';
 import { marcasDoEixo, prefereMovimentoReduzido } from '@/utilitarios/graficos';
@@ -144,7 +145,7 @@ function LeituraDoPonto({ ponto, medida, formato }: { ponto: PontoComparado; med
       <span className={estilosEvolucao.leituraRotulo}>{formato.completo(ponto)}</span>
       <LeituraDoLado instante={ponto.instantePrincipal} valor={principal} medida={medida} formato={formato} />
       <LeituraDoLado instante={ponto.instanteBase} valor={base} medida={medida} formato={formato} base />
-      {variacao === null ? null : <span className={juntarClasses(estilosEvolucao.leituraRotulo, 'numeros')}>{formatarVariacao(variacao)}</span>}
+      {variacao === null ? null : <span className={juntarClasses(estilosEvolucao.leituraRotulo, 'numeros')}><ValorComSinal valor={variacao} formatar={formatarPercentual} /></span>}
     </>
   );
 }

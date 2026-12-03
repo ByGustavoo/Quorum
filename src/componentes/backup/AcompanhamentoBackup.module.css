@@ -1,4 +1,7 @@
 .cartao {
+  --entrada-x: 40px;
+  --entrada-y: 16px;
+
   position: fixed;
   right: var(--espaco-5);
   bottom: calc(var(--espaco-5) + env(safe-area-inset-bottom, 0px));
@@ -11,7 +14,56 @@
   border-radius: var(--raio-lg);
   background-color: var(--notificacao-fundo);
   box-shadow: var(--sombra-sobreposicao);
-  animation: entrarCartao var(--duracao-lenta) var(--curva-saida);
+  transform-origin: bottom right;
+  animation: entrarCartao 560ms var(--curva-mola-notificacao);
+}
+
+.cartaoSaindo {
+  pointer-events: none;
+  animation: sairCartao 320ms var(--curva-entrada) forwards;
+}
+
+.cabecalho {
+  animation: surgirConteudo 360ms var(--curva-saida) 120ms backwards;
+}
+
+.alternador svg {
+  transition: rotate 360ms var(--curva-mola-notificacao);
+}
+
+.alternador[aria-expanded='false'] svg {
+  rotate: 180deg;
+}
+
+.recolhivel {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 380ms var(--curva-saida);
+}
+
+.recolhivel[data-aberto='false'] {
+  grid-template-rows: 0fr;
+  transition-duration: 300ms;
+}
+
+.conteudoRecolhivel {
+  min-height: 0;
+  overflow: hidden;
+  transition:
+    opacity 260ms var(--curva-saida) 80ms,
+    transform 380ms var(--curva-mola-notificacao);
+}
+
+.recolhivel[data-aberto='false'] > .conteudoRecolhivel {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition:
+    opacity 160ms var(--curva-entrada),
+    transform 300ms var(--curva-saida);
+}
+
+.recolhivel[data-aberto='true'] .item:not(.itemChegando, .itemSaindo) > .recorte {
+  animation: surgirLinha 420ms var(--curva-saida) calc(80ms + var(--indice, 0) * 60ms) backwards;
 }
 
 .cabecalho {
@@ -42,6 +94,37 @@
   border-top: 1px solid var(--notificacao-borda);
 }
 
+.item {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.item + .item {
+  border-top: 1px solid var(--notificacao-borda);
+}
+
+.recorte {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.itemChegando {
+  animation: abrirEspaco 380ms var(--curva-saida);
+}
+
+.itemChegando .recorte {
+  animation: entrarLinha 520ms var(--curva-mola-notificacao);
+}
+
+.itemSaindo {
+  pointer-events: none;
+  animation: fecharEspaco 300ms var(--curva-saida) 120ms forwards;
+}
+
+.itemSaindo .recorte {
+  animation: sairLinha 260ms var(--curva-entrada) forwards;
+}
+
 .linha {
   --tom-da-linha: var(--destaque);
 
@@ -50,10 +133,6 @@
   align-items: center;
   gap: var(--espaco-2) var(--espaco-3);
   padding: var(--espaco-3) var(--espaco-2) var(--espaco-3) var(--espaco-4);
-}
-
-.linha + .linha {
-  border-top: 1px solid var(--notificacao-borda);
 }
 
 .CONCLUIDO {
@@ -70,10 +149,6 @@
 
 .CANCELADO {
   --tom-da-linha: var(--texto-secundario);
-}
-
-.LEMBRETE {
-  --tom-da-linha: var(--aviso);
 }
 
 .icone {
@@ -165,7 +240,61 @@
 @keyframes entrarCartao {
   from {
     opacity: 0;
-    transform: translateY(var(--espaco-3));
+    transform: translate(var(--entrada-x), var(--entrada-y)) scale(0.92);
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+@keyframes sairCartao {
+  to {
+    opacity: 0;
+    transform: translate(calc(var(--entrada-x) * 1.5), calc(var(--entrada-y) * 0.5)) scale(0.94);
+  }
+}
+
+@keyframes surgirLinha {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes surgirConteudo {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes abrirEspaco {
+  from {
+    grid-template-rows: 0fr;
+  }
+}
+
+@keyframes fecharEspaco {
+  to {
+    grid-template-rows: 0fr;
+    border-top-color: transparent;
+  }
+}
+
+@keyframes entrarLinha {
+  from {
+    opacity: 0;
+    transform: translateX(var(--espaco-5)) scale(0.97);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes sairLinha {
+  to {
+    opacity: 0;
+    transform: translateX(60%);
   }
 }
 
@@ -177,6 +306,11 @@
 
 @media (max-width: 767px) {
   .cartao {
+    --entrada-x: 0px;
+    --entrada-y: 32px;
+
+    transform-origin: bottom center;
+
     right: var(--espaco-3);
     bottom: calc(var(--espaco-3) + env(safe-area-inset-bottom, 0px));
     left: var(--espaco-3);
@@ -189,7 +323,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .recolhivel,
+  .conteudoRecolhivel,
+  .recolhivel[data-aberto='false'] > .conteudoRecolhivel,
+  .alternador svg {
+    transition: none;
+  }
+
   .cartao,
+  .cartaoSaindo,
+  .itemChegando,
+  .itemChegando .recorte,
+  .itemSaindo,
+  .itemSaindo .recorte,
+  .cabecalho,
+  .recolhivel[data-aberto='true'] .item:not(.itemChegando, .itemSaindo) > .recorte,
   .CONCLUIDO,
   .FALHOU {
     animation: none;

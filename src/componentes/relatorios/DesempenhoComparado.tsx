@@ -4,6 +4,7 @@ import type { DesempenhoConsulta } from '@/modelos/dashboard';
 import { rotuloFaixaDesempenho } from '@/modelos/rotulos';
 import { resumirMudancaDeDesempenho } from '@/regras/comparacaoRelatorio';
 import type { FaixaComparada, RotulosDaComparacao, ValorComparado } from '@/regras/comparacaoRelatorio';
+import { ValorComSinal } from '@/componentes/ui/ValorComSinal';
 import { formatarPercentual, formatarPontosPercentuais } from '@/utilitarios/formatacao';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
 import { eventosDoFoco } from './DistribuicaoDesempenho';
@@ -181,7 +182,7 @@ export function DesempenhoComparado({ faixas, rotulos, titulos, referencia }: De
                       {formatarPercentual(faixa.tempo.base)}
                     </td>
                     <td className={juntarClasses(estilos.numerica, estilos.diferenca, 'numeros')} data-rotulo="Diferença do tempo do banco">
-                      {formatarPontosPercentuais(faixa.tempo.diferenca)}
+                      <ValorComSinal valor={faixa.tempo.diferenca} formatar={formatarPontosPercentuais} />
                     </td>
                   </tr>
                 ))}

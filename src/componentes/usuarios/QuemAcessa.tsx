@@ -37,7 +37,7 @@ export function QuemAcessa({ objetoId, permissoes, aoVer }: QuemAcessaProps) {
     return (
       <section className={estilos.secao} aria-labelledby="titulo-quem-acessa" data-indice="Quem acessa">
         {cabecalho(null)}
-        <p className={estilos.leitura}>O Orynt não conseguiu carregar as permissões deste banco.</p>
+        <p className={estilos.leitura}>O Quorum não conseguiu carregar as permissões deste banco.</p>
         <Botao variante="secundario" tamanho="sm" className={locais.acao} onClick={permissoes.recarregar}>
           Tentar de novo
         </Botao>
@@ -65,7 +65,7 @@ export function QuemAcessa({ objetoId, permissoes, aoVer }: QuemAcessaProps) {
     return (
       <section className={estilos.secao} aria-labelledby="titulo-quem-acessa" data-indice="Quem acessa">
         {cabecalho(null)}
-        <p className={estilos.leitura}>Este objeto não está entre as permissões que o Orynt leu deste banco.</p>
+        <p className={estilos.leitura}>Este objeto não está entre as permissões que o Quorum leu deste banco.</p>
       </section>
     );
   }

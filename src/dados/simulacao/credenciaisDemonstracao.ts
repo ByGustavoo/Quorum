@@ -1,8 +1,8 @@
 import type { CredenciaisAcessoDTO } from '@/modelos/autenticacao';
 
 export const CREDENCIAIS_DEMONSTRACAO: CredenciaisAcessoDTO = {
-  email: 'demo@orynt.local',
-  senha: 'orynt-demo',
+  email: 'demo@quorum.local',
+  senha: 'quorum-demo',
 };
 
 export const ID_CONTA_DEMONSTRACAO = 'usuario-demonstracao';

@@ -51,18 +51,7 @@
 }
 
 .caixa {
-  flex-shrink: 0;
-  width: 1.125rem;
-  height: 1.125rem;
-  margin: 0;
-  accent-color: var(--acao);
   cursor: pointer;
-}
-
-.caixa:focus-visible {
-  outline: none;
-  box-shadow: var(--anel-foco);
-  border-radius: var(--raio-xs);
 }
 
 .textos {

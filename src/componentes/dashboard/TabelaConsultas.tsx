@@ -4,7 +4,8 @@ import { ArrowDown, ArrowDownRight, ArrowUp, ArrowUpDown, ArrowUpRight, Minus } 
 import { ConsultaSql } from '@/componentes/comum/ConsultaSql';
 import { CampoSelecao, Esqueleto } from '@/componentes/ui';
 import type { ConsultaResumoDTO } from '@/modelos/dashboard';
-import { formatarDuracaoMs, formatarNumero, formatarPercentual, formatarVariacao } from '@/utilitarios/formatacao';
+import { ValorComSinal } from '@/componentes/ui/ValorComSinal';
+import { formatarDuracaoMs, formatarNumero, formatarPercentual } from '@/utilitarios/formatacao';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
 import { SeloDesempenho } from './SeloDesempenho';
 import estilos from './TabelaConsultas.module.css';
@@ -74,7 +75,7 @@ function VariacaoTempo({ valor, referencia }: { valor: number | null; referencia
   return (
     <span className={juntarClasses(estilos.variacao, tom)}>
       <Icone size={12} strokeWidth={2.25} aria-hidden="true" />
-      {formatarVariacao(valor)}
+      <ValorComSinal valor={valor} formatar={formatarPercentual} />
       <span className="visualmente-oculto"> em relação {referencia}</span>
     </span>
   );

@@ -1,10 +1,40 @@
 .grupo {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   padding: 3px;
   gap: 2px;
   background-color: var(--superficie-suave);
   border: 1px solid var(--borda);
   border-radius: var(--raio-md);
+}
+
+.indicador {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  display: none;
+  width: var(--largura-escolhida, 0px);
+  height: var(--altura-escolhida, 0px);
+  border-radius: calc(var(--raio-md) - 3px);
+  background-color: var(--segmento-ativo);
+  box-shadow:
+    var(--sombra-cartao),
+    0 0 0 1px var(--borda);
+  transform: translate(var(--inicio-escolhida, 0px), var(--topo-escolhida, 0px));
+  pointer-events: none;
+}
+
+.medido .indicador {
+  display: block;
+}
+
+.deslizando .indicador {
+  transition:
+    transform var(--duracao-lenta) var(--curva-saida),
+    width var(--duracao-lenta) var(--curva-saida),
+    background-color var(--duracao-rapida) var(--curva-saida);
 }
 
 .opcao {
@@ -51,7 +81,13 @@
     0 0 0 1px var(--borda);
 }
 
-.entrada:focus-visible + .rotulo {
+.medido .entrada:checked + .rotulo {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.entrada:focus-visible + .rotulo,
+.medido .entrada:checked:focus-visible + .rotulo {
   box-shadow: var(--anel-foco);
 }
 

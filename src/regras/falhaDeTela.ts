@@ -31,7 +31,7 @@ export function motivoDaFalhaDeTela(erro: unknown): MotivoFalhaDeTela {
 
 export function interpretarFalhaDeTela(erro: unknown, alcance: AlcanceFalhaDeTela): FalhaDeTela {
   const motivo = motivoDaFalhaDeTela(erro);
-  const sujeito = alcance === 'TELA' ? 'Esta tela' : 'O Orynt';
+  const sujeito = alcance === 'TELA' ? 'Esta tela' : 'O Quorum';
 
   if (motivo === 'CARREGAMENTO') {
     return {
@@ -39,8 +39,8 @@ export function interpretarFalhaDeTela(erro: unknown, alcance: AlcanceFalhaDeTel
       titulo: `${sujeito} não carregou`,
       tituloDaAba: alcance === 'TELA' ? 'Esta tela não carregou' : 'Não carregou',
       descricao:
-        'Uma parte do Orynt não chegou ao navegador. Isso costuma acontecer quando sai uma versão nova com a página aberta ou quando a rede cai por um instante. Recarregar a página resolve.',
-      linhaDoErro: 'não foi possível carregar o módulo da tela',
+        'Uma parte do Quorum não chegou ao navegador! Isso costuma acontecer quando sai uma versão nova com a página aberta ou quando a rede cai por um instante. Recarregar a página resolve.',
+      linhaDoErro: 'Não foi possível carregar o módulo da tela!',
     };
   }
 
@@ -50,8 +50,8 @@ export function interpretarFalhaDeTela(erro: unknown, alcance: AlcanceFalhaDeTel
     tituloDaAba: alcance === 'TELA' ? 'Esta tela parou de funcionar' : 'Parou de funcionar',
     descricao:
       alcance === 'TELA'
-        ? 'Algo deu errado ao montar esta tela. Recarregue a página para tentar de novo; se o erro continuar, as outras telas seguem pelo menu.'
-        : 'Algo deu errado ao montar a aplicação. Recarregue a página para tentar de novo.',
-    linhaDoErro: 'falha ao montar a tela',
+        ? 'Algo deu errado ao montar esta tela! Recarregue a página para tentar de novo; se o erro continuar, as outras telas seguem pelo menu.'
+        : 'Algo deu errado ao montar a aplicação! Recarregue a página para tentar de novo.',
+    linhaDoErro: 'Falha ao montar a tela!',
   };
 }

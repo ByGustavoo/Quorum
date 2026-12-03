@@ -170,8 +170,8 @@ describe('arquivos gerados', () => {
     const arquivos = gerarArquivos(criarResumo(), criarOpcoes({ blocos: ['CONSULTAS', 'INDICADORES'] }));
 
     expect(arquivos.map((arquivo) => arquivo.nome)).toEqual([
-      'orynt-resumo-semana-2026-09-28-indicadores.csv',
-      'orynt-resumo-semana-2026-09-28-consultas.csv',
+      'quorum-resumo-semana-2026-09-28-indicadores.csv',
+      'quorum-resumo-semana-2026-09-28-consultas.csv',
     ]);
     expect(arquivos.map((arquivo) => arquivo.bloco)).toEqual(['INDICADORES', 'CONSULTAS']);
     expect(arquivos.every((arquivo) => arquivo.tipo === 'text/csv;charset=utf-8')).toBe(true);
@@ -185,7 +185,7 @@ describe('arquivos gerados', () => {
     const [arquivo] = gerarArquivos(criarResumo(), criarOpcoes({ blocos: ['EVOLUCAO'], simulada: true }));
     const linhas = linhasDoCsv(arquivo?.conteudo ?? '');
 
-    expect(arquivo?.nome).toBe('orynt-resumo-semana-2026-09-28-evolucao-demonstracao.csv');
+    expect(arquivo?.nome).toBe('quorum-resumo-semana-2026-09-28-evolucao-demonstracao.csv');
     expect(linhas[0]).toBe('Dia;Consultas;Tempo médio (ms);Origem dos dados');
     expect(linhas[1]).toBe('2026-09-28;464512;36,1;Demonstração');
   });
@@ -193,15 +193,15 @@ describe('arquivos gerados', () => {
   it('nomeia pelo tamanho do período e pelo primeiro dia', () => {
     const mes = criarResumo({ granularidade: 'MES', inicio: '2026-09-01', fim: '2026-09-30' });
 
-    expect(nomeDoArquivo(mes, 'json', false)).toBe('orynt-resumo-mes-2026-09-01.json');
-    expect(nomeDoArquivo(mes, 'md', true)).toBe('orynt-resumo-mes-2026-09-01-demonstracao.md');
+    expect(nomeDoArquivo(mes, 'json', false)).toBe('quorum-resumo-mes-2026-09-01.json');
+    expect(nomeDoArquivo(mes, 'md', true)).toBe('quorum-resumo-mes-2026-09-01-demonstracao.md');
   });
 
   it('gera um JSON só, com os campos do relatório e apenas os blocos marcados', () => {
     const [arquivo] = gerarArquivos(criarResumo(), criarOpcoes({ formato: 'JSON', blocos: ['EVOLUCAO', 'INDICADORES'] }));
     const documento = JSON.parse(arquivo?.conteudo ?? '{}') as Record<string, unknown>;
 
-    expect(arquivo?.nome).toBe('orynt-resumo-semana-2026-09-28.json');
+    expect(arquivo?.nome).toBe('quorum-resumo-semana-2026-09-28.json');
     expect(arquivo?.bloco).toBeNull();
     expect(Object.keys(documento)).toEqual([
       'aplicacao',
@@ -230,7 +230,7 @@ describe('arquivos gerados', () => {
     const [arquivo] = gerarArquivos(criarResumo(), criarOpcoes({ formato: 'MARKDOWN', blocos: ['EVOLUCAO', 'CONSULTAS'] }));
     const linhas = (arquivo?.conteudo ?? '').split('\n');
 
-    expect(arquivo?.nome).toBe('orynt-resumo-semana-2026-09-28.md');
+    expect(arquivo?.nome).toBe('quorum-resumo-semana-2026-09-28.md');
     expect(linhas[0]).toBe('# Resumo de Loja, de 28 de setembro a 4 de outubro de 2026');
     expect(linhas).toContain('## Evolução');
     expect(linhas).toContain('| Dia | Consultas | Tempo médio (ms) |');

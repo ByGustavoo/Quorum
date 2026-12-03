@@ -92,8 +92,8 @@
   }
 
   .secundario:hover:not(:disabled):not(.carregando) {
-    border-color: var(--borda-controle);
-    background-color: var(--superficie-suave);
+    border-color: var(--destaque);
+    color: var(--destaque);
   }
 
   .terciario:hover:not(:disabled):not(.carregando) {
@@ -103,5 +103,12 @@
 
   .perigo:hover:not(:disabled):not(.carregando) {
     filter: brightness(1.08);
+  }
+}
+
+@media (hover: none) {
+  .secundario:active:not(:disabled):not(.carregando) {
+    border-color: var(--destaque);
+    color: var(--destaque);
   }
 }

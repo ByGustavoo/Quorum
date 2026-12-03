@@ -69,9 +69,9 @@ describe('tabela do histórico de uma consulta', () => {
 
 describe('arquivo do histórico de uma consulta', () => {
   it('leva no nome o período, o dia e o aviso de demonstração', () => {
-    expect(nomeDoArquivoDoHistorico(historico(), false, geradoEm)).toBe('orynt-historico-consulta-24h-2026-10-12.csv');
+    expect(nomeDoArquivoDoHistorico(historico(), false, geradoEm)).toBe('quorum-historico-consulta-24h-2026-10-12.csv');
     expect(nomeDoArquivoDoHistorico(historico({ periodo: 'ULTIMOS_7_DIAS' }), true, geradoEm)).toBe(
-      'orynt-historico-consulta-7d-2026-10-12-demonstracao.csv',
+      'quorum-historico-consulta-7d-2026-10-12-demonstracao.csv',
     );
   });
 
@@ -94,7 +94,7 @@ describe('arquivo do histórico de uma consulta', () => {
     const arquivo = gerarArquivoDoHistorico(historico(), { padrao: 'INTERNACIONAL', simulada: true, geradoEm });
     const [cabecalho, primeira] = arquivo.conteudo.replace(MARCA_DE_ORDEM, '').split('\r\n');
 
-    expect(arquivo.nome).toBe('orynt-historico-consulta-24h-2026-10-12-demonstracao.csv');
+    expect(arquivo.nome).toBe('quorum-historico-consulta-24h-2026-10-12-demonstracao.csv');
     expect(cabecalho).toBe('Início do intervalo,Execuções,Tempo médio (ms),Tempo máximo (ms),Consulta,Origem dos dados');
     expect(primeira).toBe('2026-10-11 23:00,100,180.5,1270,SELECT * FROM pedidos WHERE status = $1; -- pendentes,Demonstração');
   });

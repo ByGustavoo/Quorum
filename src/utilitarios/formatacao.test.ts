@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  formatarComSinal,
   formatarDataHoraCompleta,
   formatarDataOpcional,
   formatarDuracaoExtensa,
@@ -11,11 +10,11 @@ import {
   formatarPontosPercentuais,
   formatarTamanho,
   formatarTempoRelativo,
-  formatarVariacao,
   formatarVersao,
   iniciarComMaiuscula,
   medirDuracao,
   pluralizar,
+  sinalDe,
 } from './formatacao';
 
 describe('formatarNumero', () => {
@@ -82,15 +81,9 @@ describe('formatarMedia', () => {
   });
 });
 
-describe('formatarPercentual e formatarVariacao', () => {
+describe('formatarPercentual', () => {
   it('usa vírgula decimal', () => {
     expect(formatarPercentual(34.42)).toBe('34,4%');
-  });
-
-  it('marca o sentido da variação com sinal', () => {
-    expect(formatarVariacao(8.24)).toBe('+8,2%');
-    expect(formatarVariacao(-3.1)).toBe('−3,1%');
-    expect(formatarVariacao(0)).toBe('0,0%');
   });
 });
 
@@ -153,18 +146,17 @@ describe('formatarTamanho', () => {
   });
 });
 
-describe('formatarComSinal', () => {
-  it('põe o sinal na frente do valor absoluto formatado', () => {
-    expect(formatarComSinal(84, formatarDuracaoMs)).toBe('+84,0 ms');
-    expect(formatarComSinal(-255, formatarDuracaoMs)).toBe('−255 ms');
-    expect(formatarComSinal(0, formatarNumero)).toBe('0');
+describe('sinalDe', () => {
+  it('usa o mais, o sinal de menos tipográfico e nada no zero', () => {
+    expect(sinalDe(84)).toBe('+');
+    expect(sinalDe(-255)).toBe('−');
+    expect(sinalDe(0)).toBe('');
   });
 });
 
 describe('formatarPontosPercentuais', () => {
   it('escreve a diferença entre dois percentuais em pontos percentuais', () => {
-    expect(formatarPontosPercentuais(1.3)).toBe('+1,3 p.p.');
-    expect(formatarPontosPercentuais(-0.4)).toBe('−0,4 p.p.');
+    expect(formatarPontosPercentuais(1.3)).toBe('1,3 p.p.');
     expect(formatarPontosPercentuais(0)).toBe('0,0 p.p.');
   });
 });

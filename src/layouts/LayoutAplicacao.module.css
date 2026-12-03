@@ -34,21 +34,22 @@
 }
 
 .limite > * {
-  animation: entrarPagina var(--duracao-lenta) var(--curva-saida) backwards;
+  animation: entrarPagina var(--duracao-expressiva) var(--curva-saida) backwards;
+  animation-delay: var(--atraso-de-chegada, 0ms);
 }
 
 .limite > :nth-child(2) {
-  animation-delay: var(--passo-cascata-pagina);
+  animation-delay: calc(var(--atraso-de-chegada, 0ms) + var(--passo-cascata-pagina));
 }
 
 .limite > :nth-child(n + 3) {
-  animation-delay: calc(var(--passo-cascata-pagina) * 2);
+  animation-delay: calc(var(--atraso-de-chegada, 0ms) + var(--passo-cascata-pagina) * 2);
 }
 
 @keyframes entrarPagina {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px);
   }
 }
 

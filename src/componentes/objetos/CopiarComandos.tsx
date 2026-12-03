@@ -26,7 +26,7 @@ export function CopiarComandos({ lote, seFalhar = ERRO_PADRAO }: { lote: LoteDeC
       setCopiados(true);
       return;
     }
-    notificacoes.erro('Não foi possível copiar os comandos', seFalhar);
+    notificacoes.erro('Não foi possível copiar os comandos!', seFalhar);
   };
 
   return (

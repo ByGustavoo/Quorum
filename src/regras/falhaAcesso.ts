@@ -46,7 +46,7 @@ export function interpretarFalhaAcesso(erro: unknown): FalhaAcesso {
       return {
         motivo,
         titulo: 'Esta conta está desativada',
-        descricao: 'Quem administra o Orynt na sua equipe desativou o acesso. Fale com essa pessoa para reativar a conta.',
+        descricao: 'Quem administra o Quorum na sua equipe desativou o acesso. Fale com essa pessoa para reativar a conta.',
       };
     case 'MUITAS_TENTATIVAS':
       return {
@@ -60,7 +60,7 @@ export function interpretarFalhaAcesso(erro: unknown): FalhaAcesso {
     case 'SEM_RESPOSTA':
       return {
         motivo,
-        titulo: 'O Orynt não respondeu',
+        titulo: 'O Quorum não respondeu',
         descricao: 'Não foi possível verificar o seu acesso. Confira a sua conexão com a internet e tente de novo.',
       };
     case 'TEMPO_ESGOTADO':

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { formatarNumero } from '@/utilitarios/formatacao';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
@@ -28,8 +28,34 @@ export function idDoPainelDaAba(id: string, valor: string): string {
   return `${id}-painel-${valor.toLowerCase()}`;
 }
 
+function medirAbaAtiva(lista: HTMLDivElement): boolean {
+  const ativa = lista.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+  if (!ativa) return false;
+  lista.style.setProperty('--inicio-aba', `${ativa.offsetLeft}px`);
+  lista.style.setProperty('--largura-aba', `${ativa.offsetWidth}px`);
+  return true;
+}
+
 export function Abas<T extends string>({ id, rotulo, abas, valor, aoMudar, className }: AbasProps<T>) {
   const lista = useRef<HTMLDivElement>(null);
+  const [medida, setMedida] = useState(false);
+  const [deslizando, setDeslizando] = useState(false);
+
+  useLayoutEffect(() => {
+    if (lista.current) setMedida(medirAbaAtiva(lista.current));
+  }, [valor, abas]);
+
+  useLayoutEffect(() => {
+    const elemento = lista.current;
+    if (!elemento) return;
+    const observador = new ResizeObserver(() => medirAbaAtiva(elemento));
+    observador.observe(elemento);
+    const quadro = requestAnimationFrame(() => setDeslizando(true));
+    return () => {
+      observador.disconnect();
+      cancelAnimationFrame(quadro);
+    };
+  }, []);
 
   const focarAba = (posicao: number) => {
     const escolhida = abas[(posicao + abas.length) % abas.length];
@@ -54,7 +80,14 @@ export function Abas<T extends string>({ id, rotulo, abas, valor, aoMudar, class
 
   return (
     <div className={juntarClasses(estilos.abas, className)}>
-      <div ref={lista} role="tablist" aria-label={rotulo} className={estilos.lista} onKeyDown={navegar}>
+      <div
+        ref={lista}
+        role="tablist"
+        aria-label={rotulo}
+        className={juntarClasses(estilos.lista, medida && estilos.medida, deslizando && estilos.deslizando)}
+        onKeyDown={navegar}
+      >
+        <span className={estilos.indicador} aria-hidden="true" />
         {abas.map((aba) => {
           const ativa = aba.valor === valor;
           return (
@@ -108,7 +141,7 @@ export function PainelDaAba({ id, valor, ativa, className, children }: PainelDaA
       id={idDoPainelDaAba(id, valor)}
       aria-labelledby={idDaAba(id, valor)}
       hidden={!ativa}
-      className={className}
+      className={juntarClasses(estilos.painel, className)}
     >
       {ativa ? children : null}
     </div>

@@ -68,7 +68,7 @@ export function MenuConta() {
     } catch (erro) {
       setSaindo(false);
       setConfirmandoSaida(false);
-      notificacoes.erro('Não foi possível sair.', descreverFalha(erro));
+      notificacoes.erro('Não foi possível sair!', descreverFalha(erro));
     }
   };
 

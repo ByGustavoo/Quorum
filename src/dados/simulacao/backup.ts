@@ -679,8 +679,8 @@ export function arquivoDaExecucaoSimulada(conta: string, salvas: ConexaoSalvaDTO
   if (!execucao || !execucao.arquivo || !execucoesDestaAba.has(id)) return null;
   if (paraDTO(execucao, agora).situacao !== 'CONCLUIDO') return null;
   const linhas = [
-    '-- Orynt: arquivo de demonstração',
-    '-- Origem dos dados: simulador do Orynt. Este arquivo não veio de um banco real e não serve para restaurar.',
+    '-- Quorum: arquivo de demonstração',
+    '-- Origem dos dados: simulador do Quorum. Este arquivo não veio de um banco real e não serve para restaurar.',
     `-- Backup: ${execucao.nome}`,
     `-- Banco: ${execucao.banco} (${execucao.conexaoNome})`,
     `-- Tipo: ${rotuloTipoBackup[execucao.tipo]}`,

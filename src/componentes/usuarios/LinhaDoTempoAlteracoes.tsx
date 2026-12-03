@@ -34,7 +34,7 @@ export function LinhaDoTempoAlteracoes({ alteracoes, geradoEm, idAberta, rolarAt
     <LinhaDoTempo
       itens={alteracoes}
       agora={new Date(geradoEm)}
-      rotulo="Alterações feitas pelo Orynt nos papéis e nas permissões deste servidor, da mais recente à mais antiga"
+      rotulo="Alterações feitas pelo Quorum nos papéis e nas permissões deste servidor, da mais recente à mais antiga"
       atributo="alteracao"
       idAberto={idAberta}
       rolarAteAberto={rolarAteAberta}

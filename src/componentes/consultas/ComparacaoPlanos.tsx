@@ -4,7 +4,8 @@ import { Botao, CabecalhoPainel, Painel } from '@/componentes/ui';
 import { RAZAO_EM_VEZES, etapasAlteradas, frasesDaComparacao, medidasDaComparacao } from '@/regras/comparacaoPlanos';
 import type { LadoDaComparacao, MedidaComparada, TipoFraseDaComparacao } from '@/regras/comparacaoPlanos';
 import { periodoDaVersao } from '@/regras/planoExecucao';
-import { formatarNumero, formatarVariacao } from '@/utilitarios/formatacao';
+import { ValorComSinal } from '@/componentes/ui/ValorComSinal';
+import { formatarNumero, formatarPercentual } from '@/utilitarios/formatacao';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
 import destaques from '@/componentes/relatorios/DestaquesRelatorio.module.css';
 import variacoes from '@/componentes/dashboard/VariacaoIndicador.module.css';
@@ -50,7 +51,7 @@ function Diferenca({ medida }: { medida: MedidaComparada }) {
             {formatarNumero(Math.round(medida.razao))}×<span className="visualmente-oculto"> vezes</span>
           </>
         ) : (
-          formatarVariacao(medida.variacao)
+          <ValorComSinal valor={medida.variacao} formatar={formatarPercentual} />
         )}
       </span>
     </span>

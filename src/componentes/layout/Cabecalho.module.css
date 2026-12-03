@@ -40,7 +40,7 @@
 }
 
 :global([data-travessia]) .marca > svg {
-  view-transition-name: marca-orynt;
+  view-transition-name: marca-quorum;
 }
 
 .marca:focus-visible {

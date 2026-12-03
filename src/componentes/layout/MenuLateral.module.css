@@ -63,7 +63,7 @@
 .descricaoMarca {
   color: var(--texto-terciario);
   font-family: var(--fonte-slogan);
-  font-size: 12.5px;
+  font-size: 14.24px;
   line-height: var(--altura-linha-normal);
   white-space: nowrap;
 }
@@ -355,11 +355,11 @@
   }
 
   :global([data-travessia]) .simbolo {
-    view-transition-name: marca-orynt;
+    view-transition-name: marca-quorum;
   }
 
   :global([data-travessia]) .nome {
-    view-transition-name: nome-orynt;
+    view-transition-name: nome-quorum;
   }
 
   :global([data-travessia='chegada']) .secao,

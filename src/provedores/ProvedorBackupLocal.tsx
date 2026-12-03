@@ -237,7 +237,7 @@ export function ProvedorBackupLocal({ children }: { children: ReactNode }) {
       try {
         adicionar(await servicoBackup.iniciarDoAgendamento(id), { tipo: 'AGENDAMENTO', id });
       } catch (erro) {
-        notificacoes.erro(`Não foi possível iniciar ${nome}.`, descreverFalha(erro));
+        notificacoes.erro(`Não foi possível iniciar o backup: ${nome}!`, descreverFalha(erro));
       }
     },
     [adicionar, notificacoes],
@@ -256,7 +256,7 @@ export function ProvedorBackupLocal({ children }: { children: ReactNode }) {
           baixarArquivo(arquivo);
           atualizar(id, { entrega: 'BAIXADO', encerradaEm: Date.now() });
         })
-        .catch((erro: unknown) => notificacoes.erro('Não foi possível baixar o backup.', descreverFalha(erro)));
+        .catch((erro: unknown) => notificacoes.erro('Não foi possível baixar o backup!', descreverFalha(erro)));
     },
     [atualizar, buscarArquivo, notificacoes],
   );
@@ -271,7 +271,7 @@ export function ProvedorBackupLocal({ children }: { children: ReactNode }) {
       dispensar(id);
       setIdDetalhe(null);
       const refazer = pedido.tipo === 'NOVO' ? servicoBackup.iniciarExecucao(pedido.dados) : servicoBackup.iniciarDoAgendamento(pedido.id);
-      refazer.then((execucao) => adicionar(execucao, pedido)).catch((erro: unknown) => notificacoes.erro('Não foi possível tentar de novo.', descreverFalha(erro)));
+      refazer.then((execucao) => adicionar(execucao, pedido)).catch((erro: unknown) => notificacoes.erro('Não foi possível tentar de novo!', descreverFalha(erro)));
     },
     [adicionar, dispensar, navegar, notificacoes],
   );
@@ -283,7 +283,7 @@ export function ProvedorBackupLocal({ children }: { children: ReactNode }) {
       receberAtualizacao(idCancelando, await servicoBackup.cancelarExecucao(idCancelando));
       setIdCancelando(null);
     } catch (erro) {
-      notificacoes.erro('Não foi possível cancelar o backup.', descreverFalha(erro));
+      notificacoes.erro('Não foi possível cancelar o backup!', descreverFalha(erro));
     } finally {
       setCancelando(false);
     }

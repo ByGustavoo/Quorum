@@ -91,7 +91,7 @@ export function OpcoesExportacao({
       return;
     }
     notificacoes.erro(
-      'Não foi possível copiar a tabela',
+      'Não foi possível copiar a tabela!',
       'O navegador bloqueou a área de transferência. Baixe o arquivo CSV e abra na planilha.',
     );
   };
@@ -114,7 +114,7 @@ export function OpcoesExportacao({
                 <label className={estilos.marcacao}>
                   <input
                     type="checkbox"
-                    className={estilos.caixa}
+                    className={`${estilos.caixa} marcacao`}
                     checked={blocos.includes(bloco)}
                     onChange={() => alternarBloco(bloco)}
                   />

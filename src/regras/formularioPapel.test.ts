@@ -148,7 +148,7 @@ describe('histórico de alterações', () => {
       pagina: 3,
     });
     const base = {
-      conta: 'demo@orynt.local',
+      conta: 'demo@quorum.local',
       papelDaConexao: 'postgres',
       banco: 'loja',
       origem: 'FORMULARIO' as const,

@@ -1,4 +1,4 @@
-const NOME_COOKIE = 'orynt_acesso_simulado';
+const NOME_COOKIE = 'quorum_acesso_simulado';
 const ATRIBUTOS_COOKIE = 'path=/; SameSite=Strict';
 
 export interface AcessoSimulado {

@@ -1,1 +1,1 @@
-window.__ORYNT_CONFIG__ = {};
+window.__QUORUM_CONFIG__ = {};

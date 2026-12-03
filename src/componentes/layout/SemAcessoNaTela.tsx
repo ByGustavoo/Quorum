@@ -9,13 +9,13 @@ import { NOME_APLICACAO } from '@/configuracoes/aplicacao';
 import { useTituloDocumento } from '@/ganchos/useTituloDocumento';
 import type { CodigoPermissao } from '@/modelos/administracao';
 import { useAutenticacao } from '@/provedores/ProvedorAutenticacao';
-import type { TelaDoOrynt } from '@/regras/permissoesConta';
+import type { TelaDoQuorum } from '@/regras/permissoesConta';
 import { telasPermitidas } from '@/regras/permissoesConta';
 import { caminhos } from '@/rotas/caminhos';
 import estilos from '@/componentes/comum/MolduraDeErro.module.css';
 
 interface SemAcessoNaTelaProps {
-  tela: TelaDoOrynt;
+  tela: TelaDoQuorum;
 }
 
 const ESPERA_DO_ERRO_MS = 520;
@@ -40,37 +40,40 @@ function linhasDaTentativa(tabela: string, conta: string): LinhaDoTerminal[] {
   return [
     {
       tipo: 'COMANDO',
-      prompt: 'orynt=>',
+      prompt: 'quorum=>',
       trechos: [
         { texto: 'SELECT', tipo: 'palavra' },
         { texto: ' * ' },
         { texto: 'FROM', tipo: 'palavra' },
-        { texto: ` orynt.${tabela};` },
+        { texto: ` quorum.${tabela};` },
       ],
     },
     {
       tipo: 'SAIDA',
       espera: ESPERA_DO_ERRO_MS,
       espacoAntes: true,
-      trechos: [{ texto: 'ERRO:', tipo: 'erro' }, { texto: '  permissão negada para tabela ' }, { texto: tabela, tipo: 'forte' }],
+      comRotulo: true,
+      trechos: [{ texto: 'ERRO:', tipo: 'erro' }, { texto: 'Permissão negada para tabela ' }, { texto: tabela, tipo: 'forte' }, { texto: '!' }],
     },
     {
       tipo: 'SAIDA',
       espera: ESPERA_DO_DETALHE_MS,
+      comRotulo: true,
       trechos: [
         { texto: 'DETALHE:', tipo: 'apagado' },
-        { texto: '  a conta ' },
+        { texto: 'A conta ' },
         { texto: conta, tipo: 'forte' },
-        { texto: ' não tem permissão para abrir esta tela.' },
+        { texto: ' não tem permissão para abrir esta tela!' },
       ],
     },
     {
       tipo: 'SAIDA',
       espera: ESPERA_DA_DICA_MS,
       espacoAntes: true,
+      comRotulo: true,
       trechos: [
         { texto: 'DICA:', tipo: 'aviso' },
-        { texto: `  peça a quem administra o ${NOME_APLICACAO} para liberar o acesso.` },
+        { texto: `Peça a quem administra o ${NOME_APLICACAO} para liberar o acesso!` },
       ],
     },
   ];
@@ -93,11 +96,12 @@ export function SemAcessoNaTela({ tela }: SemAcessoNaTelaProps) {
   return (
     <TelaDeErroHttp
       terminal={<TerminalPsql key={tela.caminho} linhas={linhas} codigo="403" tom="erro" />}
+      tom="erro"
       sobretitulo="Erro 403"
-      titulo="Sem acesso a esta tela"
+      titulo="Sem acesso a esta tela!"
       descricao={
         <>
-          Sua conta não tem permissão para abrir <strong className={estilos.nomeDaTela}>{tela.rotulo}</strong>. Quem
+          Sua conta não tem permissão para abrir <strong className={estilos.nomeDaTela}>{tela.rotulo}</strong>! Quem
           administra o {NOME_APLICACAO} na sua equipe pode liberar o acesso. A tentativa ficou registrada na auditoria.
         </>
       }

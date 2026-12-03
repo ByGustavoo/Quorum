@@ -419,17 +419,17 @@ function avisosDasOperacoes(operacoes: OperacaoDTO[], estado: EstadoParaEfeito, 
     }
     if (ator && operacao.tipo === 'ALTERAR_PAPEL' && operacao.papel === ator) {
       if (operacao.atributos.login === false) {
-        avisos.push({ tom: 'erro', texto: `${ator} é o papel do Orynt: sem LOGIN, a próxima conexão do Orynt com este banco falha.` });
+        avisos.push({ tom: 'erro', texto: `${ator} é o papel do Quorum: sem LOGIN, a próxima conexão do Quorum com este banco falha.` });
       }
       if (operacao.atributos.criaPapeis === false || operacao.atributos.superusuario === false) {
         avisos.push({
           tom: 'erro',
-          texto: `${ator} é o papel do Orynt: sem esse atributo, o Orynt deixa de poder administrar papéis por esta conexão.`,
+          texto: `${ator} é o papel do Quorum: sem esse atributo, o Quorum deixa de poder administrar papéis por esta conexão.`,
         });
       }
     }
     if (ator && operacao.tipo === 'REVOGAR_PARTICIPACAO' && operacao.membro === ator) {
-      avisos.push({ tom: 'aviso', texto: `${ator} é o papel do Orynt: ao sair de ${operacao.grupo}, o Orynt perde o que o grupo dava.` });
+      avisos.push({ tom: 'aviso', texto: `${ator} é o papel do Quorum: ao sair de ${operacao.grupo}, o Quorum perde o que o grupo dava.` });
     }
     if (operacao.tipo === 'CONCEDER' && indiceDepois && operacao.beneficiario !== PUBLICO) {
       const esquema = operacao.alvo.tipo === 'TODOS_DO_ESQUEMA' ? operacao.alvo.esquema : operacao.alvo.objeto.esquema;

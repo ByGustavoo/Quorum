@@ -39,8 +39,8 @@ const ESPERA_DA_BUSCA_MS = 250;
 const LINHAS_DO_ESQUELETO = 6;
 
 function descreverSemConexao(situacao: SituacaoConexao): string {
-  if (situacao === 'DESCONECTADA') return 'Conecte um banco para ver o que o Orynt mudou nos papéis dele.';
-  if (situacao === 'INDISPONIVEL') return 'O Orynt não conseguiu confirmar a conexão com o banco.';
+  if (situacao === 'DESCONECTADA') return 'Conecte um banco para ver o que o Quorum mudou nos papéis dele.';
+  if (situacao === 'INDISPONIVEL') return 'O Quorum não conseguiu confirmar a conexão com o banco.';
   return 'Preparando a conexão com o banco.';
 }
 
@@ -55,7 +55,7 @@ export default function PaginaAlteracoes() {
         titulo="Alterações"
         descricao={
           conexao
-            ? 'O que o Orynt mudou nos papéis e nas permissões deste servidor: quem fez, quando, os comandos que rodaram e o que o banco recusou.'
+            ? 'O que o Quorum mudou nos papéis e nas permissões deste servidor: quem fez, quando, os comandos que rodaram e o que o banco recusou.'
             : descreverSemConexao(situacao)
         }
       />
@@ -211,7 +211,7 @@ function ListaConectada({ filtros, mudarFiltros }: ListaConectadaProps) {
                 <EstadoVazio
                   icone={History}
                   titulo="Nenhuma alteração ainda"
-                  descricao="Tudo o que o Orynt mudar nos papéis e nas permissões deste servidor aparece aqui, com quem fez, quando, os comandos e o desfazer."
+                  descricao="Tudo o que o Quorum mudar nos papéis e nas permissões deste servidor aparece aqui, com quem fez, quando, os comandos e o desfazer."
                   acao={
                     <Botao variante="secundario" iconeDireita={ChevronRight} onClick={() => navegar(caminhos.usuariosPapeis)}>
                       Ir para Papéis

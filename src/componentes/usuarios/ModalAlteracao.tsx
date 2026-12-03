@@ -267,9 +267,9 @@ export default function ModalAlteracao({ pedido, aberto, aoFechar, aoAplicar }: 
                 </div>
               ) : null}
               {revisao && faltando.length > 0 ? (
-                <Nota tom="erro" icone={Lock} titulo="A sua conta do Orynt não pode executar isto.">
+                <Nota tom="erro" icone={Lock} titulo="A sua conta do Quorum não pode executar isto.">
                   Falta {faltando.map((codigo) => `“${rotuloDaPermissao(codigo)}”`).join(' e ')}. Copie os comandos para rodar por outro
-                  caminho ou peça a permissão a quem administra o Orynt na sua equipe.
+                  caminho ou peça a permissão a quem administra o Quorum na sua equipe.
                 </Nota>
               ) : null}
               {revisao ? (

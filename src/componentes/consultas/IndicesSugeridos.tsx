@@ -20,7 +20,7 @@ export function IndicesSugeridos({ plano, aoIrParaEtapa }: IndicesSugeridosProps
     <Painel aria-labelledby="titulo-indices-sugeridos" className={estilos.painel}>
       <CabecalhoPainel
         titulo={<span id="titulo-indices-sugeridos">Índices sugeridos</span>}
-        descricao="Comandos para avaliar e executar por conta própria: o Orynt não altera nada no banco"
+        descricao="Comandos para avaliar e executar por conta própria: o Quorum não altera nada no banco"
       />
       <ul className={estilos.lista}>
         {plano.sugestoes.map((sugestao) => (
@@ -65,7 +65,7 @@ function Sugestao({ sugestao, etapa, aoIrParaEtapa }: SugestaoProps) {
       return;
     }
     notificacoes.erro(
-      'Não foi possível copiar o comando',
+      'Não foi possível copiar o comando!',
       'O navegador bloqueou a área de transferência. Selecione o texto do comando e copie por lá.',
     );
   };

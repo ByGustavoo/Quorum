@@ -152,7 +152,7 @@ export const perfis: DefinicaoPerfil[] = [
   {
     perfil: 'ADMINISTRADOR',
     rotulo: 'Administrador',
-    descricao: 'Tudo o que o Orynt faz, inclusive alterar o banco e administrar as contas.',
+    descricao: 'Tudo o que o Quorum faz, inclusive alterar o banco e administrar as contas.',
     permissoes: [...CATALOGO_DE_PERMISSOES],
   },
 ];
@@ -238,14 +238,14 @@ export function possui(dono: { permissoes: readonly CodigoPermissao[] } | null |
   return dono?.permissoes.includes(codigo) ?? false;
 }
 
-export interface TelaDoOrynt {
+export interface TelaDoQuorum {
   caminho: string;
   rotulo: string;
   modulo: ModuloAuditoria;
   permissao: CodigoPermissao | null;
 }
 
-export const telasDoOrynt: TelaDoOrynt[] = [
+export const telasDoQuorum: TelaDoQuorum[] = [
   { caminho: caminhos.dashboard, rotulo: 'Dashboard', modulo: 'DASHBOARD', permissao: 'DASHBOARD_VER' },
   { caminho: caminhos.relatoriosResumo, rotulo: 'Relatórios › Resumo', modulo: 'RELATORIOS', permissao: 'RELATORIOS_VER' },
   { caminho: caminhos.relatoriosExportacao, rotulo: 'Relatórios › Exportação', modulo: 'RELATORIOS', permissao: 'RELATORIOS_VER' },
@@ -269,9 +269,9 @@ export const telasDoOrynt: TelaDoOrynt[] = [
   { caminho: caminhos.configuracoes, rotulo: 'Configurações', modulo: 'CONFIGURACOES', permissao: null },
 ];
 
-export function telaDoCaminho(caminho: string): TelaDoOrynt | null {
+export function telaDoCaminho(caminho: string): TelaDoQuorum | null {
   const limpo = caminho.length > 1 ? caminho.replace(/\/+$/, '') : caminho;
-  return telasDoOrynt.find((tela) => tela.caminho === limpo) ?? null;
+  return telasDoQuorum.find((tela) => tela.caminho === limpo) ?? null;
 }
 
 export function podeAbrirTela(dono: { permissoes: readonly CodigoPermissao[] } | null, caminho: string): boolean {
@@ -280,8 +280,8 @@ export function podeAbrirTela(dono: { permissoes: readonly CodigoPermissao[] } |
   return tela.permissao === null || possui(dono, tela.permissao);
 }
 
-export function telasPermitidas(dono: { permissoes: readonly CodigoPermissao[] } | null): TelaDoOrynt[] {
-  return telasDoOrynt.filter((tela) => tela.permissao === null || possui(dono, tela.permissao));
+export function telasPermitidas(dono: { permissoes: readonly CodigoPermissao[] } | null): TelaDoQuorum[] {
+  return telasDoQuorum.filter((tela) => tela.permissao === null || possui(dono, tela.permissao));
 }
 
 export function destinoInicialDaConta(dono: { permissoes: readonly CodigoPermissao[] } | null): string {
@@ -330,7 +330,7 @@ export function avaliarMudancaDeConta(
     if (alvo.inicial) {
       return {
         motivo: 'CONTA_INICIAL',
-        mensagem: `A conta criada na instalação do Orynt não pode ser ${mudanca.tipo === 'DESATIVAR' ? 'desativada' : 'excluída'}.`,
+        mensagem: `A conta criada na instalação do Quorum não pode ser ${mudanca.tipo === 'DESATIVAR' ? 'desativada' : 'excluída'}.`,
       };
     }
     if (ultimaAdministradora) {

@@ -32,7 +32,7 @@ describe('gerarPapeis', () => {
     expect(totalDeSessoes(gerarPapeis(madrugada, 'loja_app'))).toBe(conexoesNoInstante(madrugada));
   });
 
-  it('acrescenta o papel da conexão quando ele não está entre os simulados, com a sessão do Orynt', () => {
+  it('acrescenta o papel da conexão quando ele não está entre os simulados, com a sessão do Quorum', () => {
     const outra = gerarPapeis(agora, 'ana_dev');
     expect(papel('ana_dev', outra)).toMatchObject({ login: true, sessoes: 1 });
     expect(totalDeSessoes(outra)).toBe(conexoesNoInstante(agora));

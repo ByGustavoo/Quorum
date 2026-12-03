@@ -326,7 +326,7 @@ const rotas: Rota[] = [
     caminho: rotasApi.administracao.contas,
     manipulador: listarContas,
     acesso: ['ADMIN_USUARIOS'],
-    descricao: 'listar as contas do Orynt',
+    descricao: 'listar as contas do Quorum',
   },
   {
     metodo: 'POST',
@@ -480,7 +480,7 @@ function restaurarAdministracao(): void {
 
 if (ambiente.desenvolvimento) {
   Object.assign(window, {
-    oryntSimulacao: {
+    quorumSimulacao: {
       cenario: definirCenarioConexao,
       falhar: (caminhos: string | false = '*') => definirFalhas(caminhos),
       latencia: definirLatencia,

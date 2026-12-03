@@ -62,12 +62,12 @@ describe('exportação da lista de consultas', () => {
   it('dá ao arquivo o período, o dia e as marcas de filtro e de demonstração', () => {
     const opcoes = { filtros: filtrosIniciais, simulada: false, geradoEm };
 
-    expect(nomeDoArquivoDeConsultas(opcoes)).toBe('orynt-consultas-24h-2026-10-12.csv');
+    expect(nomeDoArquivoDeConsultas(opcoes)).toBe('quorum-consultas-24h-2026-10-12.csv');
     expect(nomeDoArquivoDeConsultas({ ...opcoes, filtros: { ...filtrosIniciais, periodo: 'ULTIMOS_7_DIAS', pagina: 2 } })).toBe(
-      'orynt-consultas-7d-2026-10-12.csv',
+      'quorum-consultas-7d-2026-10-12.csv',
     );
     expect(nomeDoArquivoDeConsultas({ ...opcoes, filtros: { ...filtrosIniciais, desempenho: 'LENTA' }, simulada: true })).toBe(
-      'orynt-consultas-24h-2026-10-12-filtradas-demonstracao.csv',
+      'quorum-consultas-24h-2026-10-12-filtradas-demonstracao.csv',
     );
   });
 

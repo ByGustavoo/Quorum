@@ -350,7 +350,7 @@ function SecaoDefinicao({ visao }: { visao: VisaoDTO }) {
       texto={definicaoLegivel(visao.definicao)}
       copiado="Copiada"
       anuncio="Definição copiada para a área de transferência."
-      tituloDoErro="Não foi possível copiar a definição"
+      tituloDoErro="Não foi possível copiar a definição!"
       descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto da definição e copie por lá."
     />
   );

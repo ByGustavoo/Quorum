@@ -115,11 +115,11 @@ export default function PaginaBackupHistorico() {
     setExcluindo(true);
     try {
       await servicoBackup.excluirExecucao(exclusao.execucao.id);
-      notificacoes.sucesso('Registro excluído.', 'O arquivo no seu computador não foi afetado.');
+      notificacoes.sucesso('Registro excluído!', 'O arquivo no seu computador não foi afetado.');
       if (aberta?.id === exclusao.execucao.id) setAberta(null);
       setVersao((atual) => atual + 1);
     } catch (erro) {
-      notificacoes.erro('Não foi possível excluir o backup.', descreverFalha(erro));
+      notificacoes.erro('Não foi possível excluir o backup!', descreverFalha(erro));
     } finally {
       setExcluindo(false);
       setExclusao({ ...exclusao, aberta: false });

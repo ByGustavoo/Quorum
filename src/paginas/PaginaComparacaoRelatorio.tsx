@@ -50,7 +50,7 @@ const textosDasMudancas = {
   titulo: 'O que mudou',
   descricao: 'O período em relação ao de comparação, em poucas frases',
   copiado: 'Frases copiadas para a área de transferência.',
-  falhaAoCopiar: 'Não foi possível copiar as frases',
+  falhaAoCopiar: 'Não foi possível copiar as frases!',
 };
 
 const descricaoDaEvolucao = {
@@ -61,7 +61,7 @@ const descricaoDaEvolucao = {
 
 function descreverSemConexao(situacao: SituacaoConexao): string {
   if (situacao === 'DESCONECTADA') return 'Conecte um banco para comparar dois períodos.';
-  if (situacao === 'INDISPONIVEL') return 'O Orynt não conseguiu confirmar a conexão com o banco.';
+  if (situacao === 'INDISPONIVEL') return 'O Quorum não conseguiu confirmar a conexão com o banco.';
   return 'Preparando a conexão com o banco.';
 }
 
@@ -239,7 +239,7 @@ function EsqueletoComparacao({ granularidade, imediato = false }: EsqueletoCompa
         <EsqueletoIndicadores />
       </div>
       <PainelEmEspera titulo={TITULO_EVOLUCAO} descricao={descricaoDaEvolucao[granularidade]}>
-        <GraficosEmEspera alturas={[180, 200]} comLegenda />
+        <GraficosEmEspera alturas={[180, 200]} formas={['area', 'area']} comLegenda />
       </PainelEmEspera>
       <EsqueletoDesempenhoComparado />
       <EsqueletoConsultasComparadas />

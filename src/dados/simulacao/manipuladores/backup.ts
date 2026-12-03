@@ -277,7 +277,7 @@ export function buscarArquivoBackup(_requisicao: RequisicaoTransporte, agora: Da
   if (!conta) return semAcessoAutenticado();
   const arquivo = arquivoDaExecucaoSimulada(conta.id, lerConexoesSalvasSimuladas(conta.id), parametros.id ?? '', agora);
   if (!arquivo) {
-    return problema(410, 'Arquivo indisponível!', PROBLEMAS_BACKUP.arquivoIndisponivel, 'O Orynt não guarda os arquivos: só a aba que fez o backup recebe o arquivo.');
+    return problema(410, 'Arquivo indisponível!', PROBLEMAS_BACKUP.arquivoIndisponivel, 'O Quorum não guarda os arquivos: só a aba que fez o backup recebe o arquivo.');
   }
   return ok(arquivo);
 }

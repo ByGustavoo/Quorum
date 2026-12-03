@@ -43,7 +43,7 @@ export function SecaoAparencia({ id, idTitulo }: SecaoConfiguracaoProps) {
             Aparência
           </span>
         }
-        descricao="Escolha como o Orynt aparece para você. A mudança vale na hora e fica salva neste navegador."
+        descricao="Escolha como o Quorum aparece para você. A mudança vale na hora e fica salva neste navegador."
       />
 
       <fieldset className={estilosAparencia.grupo}>

@@ -45,10 +45,10 @@ export function SeloEstadoSessao({ estado }: { estado: EstadoExibido }) {
   );
 }
 
-export function SeloOrynt() {
+export function SeloQuorum() {
   return (
-    <Selo tom="destaque" icone={CircleDot} titulo="A sessão com que o Orynt tirou este retrato">
-      Orynt
+    <Selo tom="destaque" icone={CircleDot} titulo="A sessão com que o Quorum tirou este retrato">
+      Quorum
     </Selo>
   );
 }

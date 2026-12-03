@@ -2,7 +2,7 @@ import { Suspense, createContext, lazy, useCallback, useContext, useMemo, useSta
 import type { ReactNode } from 'react';
 import type { AlteracaoDTO, OperacaoDTO, OrigemDaAlteracao } from '@/modelos/alteracoes';
 import type { CamposConcessao, CamposPadrao } from '@/regras/formularioConcessao';
-import { tituloDaAlteracao } from '@/regras/descricaoAlteracoes';
+import { notificacaoDaAlteracao } from '@/regras/descricaoAlteracoes';
 import { useConexao } from './ProvedorConexao';
 import { useNotificacoes } from './ProvedorNotificacoes';
 
@@ -47,12 +47,13 @@ export function ProvedorAlteracoes({ children }: { children: ReactNode }) {
       setAberto(false);
       setUltima(alteracao);
       setVersao((valor) => valor + 1);
-      const titulo = `${tituloDaAlteracao(alteracao.operacoes, 'PASSADO')}.`;
+      const { titulo, descricao } = notificacaoDaAlteracao(alteracao.operacoes);
+      const noBanco = conexao?.simulada ? null : 'Os comandos rodaram no banco numa transação só.';
       const inversas = alteracao.inversas;
       notificacoes.notificar({
         variante: 'sucesso',
-        titulo,
-        descricao: conexao?.simulada ? undefined : 'Os comandos rodaram no banco numa transação só.',
+        titulo: `${titulo}!`,
+        descricao: [descricao, noBanco].filter(Boolean).join(' ') || undefined,
         acao: inversas
           ? {
               rotulo: 'Desfazer',

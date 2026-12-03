@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
-import { formatarComSinal, formatarDecimal } from '@/utilitarios/formatacao';
+import { ValorComSinal } from '@/componentes/ui/ValorComSinal';
+import { formatarDecimal } from '@/utilitarios/formatacao';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
 import estilos from './VariacaoIndicador.module.css';
 
@@ -25,7 +26,9 @@ export function VariacaoIndicador({ valor, favoravel, referencia = 'ao período 
       <Icone size={14} strokeWidth={2.5} aria-hidden="true" className={juntarClasses(estilos.seta, tom)} />
       <span>
         <span className={juntarClasses(estilos.valor, tom)}>
-          <span className="numeros">{formatarComSinal(valor, (absoluto) => formatarDecimal(absoluto, 1))}</span>
+          <span className="numeros">
+            <ValorComSinal valor={valor} formatar={(absoluto) => formatarDecimal(absoluto, 1)} />
+          </span>
           <span className={estilos.percentual}>%</span>
         </span>{' '}
         em relação {referencia}

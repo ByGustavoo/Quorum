@@ -25,7 +25,7 @@ export function EscolhaDestino() {
       <legend className={estilos.legenda}>Onde salvar no seu computador</legend>
 
       <label className={juntarClasses(estilos.opcao, !emPasta && estilos.opcaoEscolhida)}>
-        <input type="radio" name="destino-backup" className={estilos.radio} checked={!emPasta} onChange={() => escolherDestino({ modo: 'NAVEGADOR' })} />
+        <input type="radio" name="destino-backup" className={`${estilos.radio} opcao-radio`} checked={!emPasta} onChange={() => escolherDestino({ modo: 'NAVEGADOR' })} />
         <Download size={16} strokeWidth={2} aria-hidden="true" className={estilos.iconeOpcao} />
         <span className={estilos.textos}>
           <span className={estilos.nome}>Baixar pelo navegador</span>
@@ -39,7 +39,7 @@ export function EscolhaDestino() {
         <input
           type="radio"
           name="destino-backup"
-          className={estilos.radio}
+          className={`${estilos.radio} opcao-radio`}
           checked={emPasta}
           disabled={!permitePasta || escolhendo}
           onChange={() => void pedirPasta()}
@@ -88,7 +88,7 @@ export function CaminhoDoBackup() {
           <span className={estilos.icone} aria-hidden="true">
             <Server size={16} strokeWidth={2} />
           </span>
-          <span className={estilos.tituloEtapa}>API do Orynt</span>
+          <span className={estilos.tituloEtapa}>API do Quorum</span>
           <span className={estilos.textoEtapa}>Só repassa. Não grava nada</span>
         </li>
         <li className={estilos.ligacao} aria-hidden="true">

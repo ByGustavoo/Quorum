@@ -272,7 +272,7 @@ function CorpoDetalhe({
         <div className={estilos.selos}>
           <SeloTipoPapel tipo={tipoDoPapel(papel)} />
           {daConexao ? (
-            <Selo tom="destaque" titulo="O papel com que o Orynt está conectado">
+            <Selo tom="destaque" titulo="O papel com que o Quorum está conectado">
               Você
             </Selo>
           ) : null}
@@ -335,7 +335,7 @@ function CorpoDetalhe({
           texto={comando.comando}
           copiado="Copiado"
           anuncio="Comando copiado para a área de transferência."
-          tituloDoErro="Não foi possível copiar o comando"
+          tituloDoErro="Não foi possível copiar o comando!"
           descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto do comando e copie por lá."
           acao={
             comando.operacoes ? (
@@ -386,7 +386,7 @@ function textoDaSenha(papel: PapelDTO, contexto: ContextoDosPapeis): string {
   }
   const metodo =
     papel.metodoSenha === null
-      ? ' O formato em que a senha está guardada não está disponível, porque a conexão do Orynt não lê pg_authid.'
+      ? ' O formato em que a senha está guardada não está disponível, porque a conexão do Quorum não lê pg_authid.'
       : ` A senha está guardada em ${rotuloMetodoSenha[papel.metodoSenha]}.`;
   if (papel.validadeSenha === null) return `A senha não tem validade.${metodo}`;
   const data = formatarData(papel.validadeSenha);
@@ -397,13 +397,13 @@ function textoDoUso(papel: PapelDTO, contexto: ContextoDosPapeis): string {
   const estado = estadoDoUsoDoPapel(papel, contexto);
   const sessoes = `${formatarNumero(papel.sessoes)} ${pluralizar(papel.sessoes, 'sessão aberta', 'sessões abertas')} agora`;
   if (estado === 'CONECTADO') {
-    const doOrynt =
-      papel.nome === contexto.papelDaConexao ? (papel.sessoes > 1 ? ', uma delas a do Orynt' : ', a do Orynt') : '';
-    return `${sessoes}${doOrynt}.`;
+    const doQuorum =
+      papel.nome === contexto.papelDaConexao ? (papel.sessoes > 1 ? ', uma delas a do Quorum' : ', a do Quorum') : '';
+    return `${sessoes}${doQuorum}.`;
   }
-  if (estado === 'EM_OBSERVACAO') return 'Nenhuma sessão desde que o Orynt começou a ver este usuário.';
-  if (papel.vistoPorUltimo === null) return 'O Orynt não viu nenhuma sessão deste usuário.';
-  return `Nenhuma sessão agora. A última que o Orynt viu foi em ${formatarData(papel.vistoPorUltimo)}.`;
+  if (estado === 'EM_OBSERVACAO') return 'Nenhuma sessão desde que o Quorum começou a ver este usuário.';
+  if (papel.vistoPorUltimo === null) return 'O Quorum não viu nenhuma sessão deste usuário.';
+  return `Nenhuma sessão agora. A última que o Quorum viu foi em ${formatarData(papel.vistoPorUltimo)}.`;
 }
 
 function SecaoAcesso({

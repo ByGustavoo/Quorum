@@ -94,7 +94,7 @@ export function interpretarFalhaConexao(erro: unknown, alvo: AlvoConexao): Falha
     case 'SEM_RESPOSTA':
       return {
         motivo,
-        titulo: 'O Orynt não respondeu',
+        titulo: 'O Quorum não respondeu',
         descricao: 'Não foi possível falar com o serviço que faz a conexão com o banco.',
         orientacao: 'Verifique a sua internet e tente de novo em instantes.',
         campos: [],
@@ -103,7 +103,7 @@ export function interpretarFalhaConexao(erro: unknown, alvo: AlvoConexao): Falha
       return {
         motivo,
         titulo: 'Não foi possível conectar',
-        descricao: 'A tentativa falhou por um motivo que o Orynt não reconheceu.',
+        descricao: 'A tentativa falhou por um motivo que o Quorum não reconheceu.',
         orientacao: 'Tente de novo. Se o erro continuar, confira os dados da conexão.',
         campos: [],
       };

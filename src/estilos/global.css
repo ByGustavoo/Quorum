@@ -164,14 +164,117 @@ legend {
   transform: translateY(0);
 }
 
-@keyframes orynt-surgir {
+:where(input.marcacao[type='checkbox'], input.opcao-radio[type='radio']) {
+  appearance: none;
+  position: relative;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  border: 1px solid var(--borda-controle);
+  background-color: var(--superficie);
+  cursor: inherit;
+  transition:
+    background-color var(--duracao-rapida) var(--curva-saida),
+    border-color var(--duracao-rapida) var(--curva-saida),
+    box-shadow var(--duracao-base) var(--curva-saida),
+    transform var(--duracao-rapida) var(--curva-saida);
+}
+
+input.marcacao[type='checkbox'] {
+  border-radius: var(--raio-xs);
+}
+
+input.marcacao[type='checkbox']::before {
+  content: '';
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: var(--acao-contraste);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.25 6.25 4.75 8.75 9.75 3.25' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.25 6.25 4.75 8.75 9.75 3.25' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--duracao-base) var(--curva-saida);
+}
+
+input.marcacao[type='checkbox']:checked {
+  border-color: var(--acao);
+  background-color: var(--acao);
+}
+
+input.marcacao[type='checkbox']:checked::before {
+  clip-path: inset(0 0 0 0);
+  transition-delay: 40ms;
+}
+
+input.marcacao[type='checkbox']:indeterminate {
+  border-color: var(--acao);
+  background-color: var(--acao);
+}
+
+input.marcacao[type='checkbox']:indeterminate::before {
+  height: 2px;
+  border-radius: 1px;
+  -webkit-mask: none;
+  mask: none;
+  clip-path: inset(0 0 0 0);
+}
+
+input.opcao-radio[type='radio'] {
+  border-radius: 50%;
+}
+
+input.opcao-radio[type='radio']::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--destaque);
+  transform: scale(0);
+  transition: transform var(--duracao-base) var(--curva-mola);
+}
+
+input.opcao-radio[type='radio']:checked {
+  border-color: var(--destaque);
+}
+
+input.opcao-radio[type='radio']:checked::before {
+  transform: scale(1);
+}
+
+input.marcacao[type='checkbox']:focus-visible,
+input.opcao-radio[type='radio']:focus-visible {
+  outline: none;
+  box-shadow: var(--anel-foco);
+}
+
+input.marcacao[type='checkbox']:active:not(:disabled),
+input.opcao-radio[type='radio']:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+input.marcacao[type='checkbox']:disabled,
+input.opcao-radio[type='radio']:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  input.marcacao[type='checkbox']:hover:not(:disabled):not(:checked):not(:indeterminate),
+  input.opcao-radio[type='radio']:hover:not(:disabled):not(:checked) {
+    border-color: var(--texto-secundario);
+  }
+}
+
+@keyframes quorum-surgir {
   from {
     opacity: 0;
     transform: translateY(8px);
   }
 }
 
-@keyframes orynt-emergir {
+@keyframes quorum-emergir {
   from {
     opacity: 0;
     filter: blur(6px);
@@ -179,7 +282,7 @@ legend {
   }
 }
 
-@keyframes orynt-revelar {
+@keyframes quorum-revelar {
   from {
     opacity: 0;
     transform: translateY(4px);
@@ -187,12 +290,12 @@ legend {
 }
 
 .item-em-cascata {
-  animation: orynt-surgir var(--duracao-lenta) var(--curva-saida) backwards;
+  animation: quorum-surgir var(--duracao-lenta) var(--curva-saida) backwards;
   animation-delay: calc(min(var(--indice, 0), var(--limite-cascata)) * var(--passo-cascata));
 }
 
 .revelar {
-  animation: orynt-revelar var(--duracao-lenta) var(--curva-saida) backwards;
+  animation: quorum-revelar var(--duracao-lenta) var(--curva-saida) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -233,65 +336,65 @@ legend {
   animation-timing-function: var(--curva-tema);
 }
 
-[data-travessia]::view-transition-group(marca-orynt),
-[data-travessia]::view-transition-group(nome-orynt) {
+[data-travessia]::view-transition-group(marca-quorum),
+[data-travessia]::view-transition-group(nome-quorum) {
   z-index: 1;
 }
 
 [data-travessia]::view-transition-old(root) {
-  animation: orynt-apagar calc(var(--duracao-rapida) * 2) var(--curva-entrada) both;
+  animation: quorum-apagar calc(var(--duracao-rapida) * 2) var(--curva-entrada) both;
 }
 
 [data-travessia='saida']::view-transition-old(menu-lateral) {
-  animation: orynt-chegar-menu calc(var(--duracao-rapida) * 2) var(--curva-saida) reverse both;
+  animation: quorum-chegar-menu calc(var(--duracao-rapida) * 2) var(--curva-saida) reverse both;
 }
 
 [data-travessia='saida']::view-transition-old(cabecalho-aplicacao) {
-  animation: orynt-chegar-cabecalho calc(var(--duracao-rapida) * 2) var(--curva-saida) reverse both;
+  animation: quorum-chegar-cabecalho calc(var(--duracao-rapida) * 2) var(--curva-saida) reverse both;
 }
 
 [data-travessia='saida']::view-transition-new(root),
 [data-travessia='saida']::view-transition-new(acesso-formulario),
-[data-travessia='saida']::view-transition-new(nome-orynt):only-child {
-  animation: orynt-chegar-conteudo var(--duracao-lenta) var(--curva-saida) calc(var(--passo-cascata-pagina) * 4) both;
+[data-travessia='saida']::view-transition-new(nome-quorum):only-child {
+  animation: quorum-chegar-conteudo var(--duracao-lenta) var(--curva-saida) calc(var(--passo-cascata-pagina) * 4) both;
 }
 
 [data-travessia='saida']::view-transition-new(acesso-painel) {
-  animation: orynt-recuar var(--duracao-lenta) var(--curva-entrada) calc(var(--passo-cascata-pagina) * 4) reverse both;
+  animation: quorum-recuar var(--duracao-lenta) var(--curva-entrada) calc(var(--passo-cascata-pagina) * 4) reverse both;
 }
 
 [data-travessia='chegada']::view-transition-old(acesso-formulario) {
-  animation: orynt-recolher-formulario calc(var(--duracao-rapida) * 2) var(--curva-entrada) both;
+  animation: quorum-recolher-formulario calc(var(--duracao-rapida) * 2) var(--curva-entrada) both;
 }
 
 [data-travessia='chegada']::view-transition-old(acesso-painel) {
-  animation: orynt-recuar calc(var(--duracao-rapida) * 2) var(--curva-entrada) var(--passo-cascata) both;
+  animation: quorum-recuar calc(var(--duracao-rapida) * 2) var(--curva-entrada) var(--passo-cascata) both;
 }
 
-[data-travessia='chegada']::view-transition-old(nome-orynt):only-child {
+[data-travessia='chegada']::view-transition-old(nome-quorum):only-child {
   animation-duration: calc(var(--duracao-rapida) * 2);
   animation-timing-function: var(--curva-entrada);
 }
 
 [data-travessia='chegada']::view-transition-new(menu-lateral) {
-  animation: orynt-chegar-menu var(--duracao-lenta) var(--curva-saida) calc(var(--passo-cascata-pagina) * 3) both;
+  animation: quorum-chegar-menu var(--duracao-lenta) var(--curva-saida) calc(var(--passo-cascata-pagina) * 3) both;
 }
 
 [data-travessia='chegada']::view-transition-new(cabecalho-aplicacao) {
-  animation: orynt-chegar-cabecalho var(--duracao-lenta) var(--curva-saida) calc(var(--passo-cascata-pagina) * 4) both;
+  animation: quorum-chegar-cabecalho var(--duracao-lenta) var(--curva-saida) calc(var(--passo-cascata-pagina) * 4) both;
 }
 
 [data-travessia='chegada']::view-transition-new(root) {
-  animation: orynt-chegar-conteudo var(--duracao-lenta) var(--curva-saida) calc(var(--passo-cascata-pagina) * 4) both;
+  animation: quorum-chegar-conteudo var(--duracao-lenta) var(--curva-saida) calc(var(--passo-cascata-pagina) * 4) both;
 }
 
-@keyframes orynt-apagar {
+@keyframes quorum-apagar {
   to {
     opacity: 0;
   }
 }
 
-@keyframes orynt-recolher-formulario {
+@keyframes quorum-recolher-formulario {
   to {
     opacity: 0;
     filter: blur(4px);
@@ -299,27 +402,27 @@ legend {
   }
 }
 
-@keyframes orynt-recuar {
+@keyframes quorum-recuar {
   to {
     opacity: 0;
     transform: scale(0.97);
   }
 }
 
-@keyframes orynt-chegar-conteudo {
+@keyframes quorum-chegar-conteudo {
   from {
     opacity: 0;
   }
 }
 
-@keyframes orynt-chegar-menu {
+@keyframes quorum-chegar-menu {
   from {
     opacity: 0;
     transform: translateX(calc(var(--espaco-6) * -1));
   }
 }
 
-@keyframes orynt-chegar-cabecalho {
+@keyframes quorum-chegar-cabecalho {
   from {
     opacity: 0;
     transform: translateY(calc(var(--espaco-4) * -1));
@@ -367,7 +470,7 @@ legend {
   }
 
   @bottom-left {
-    content: 'Orynt · Toda lentidão tem uma origem.';
+    content: 'Quorum | Toda lentidão tem uma origem.';
     color: var(--texto-terciario);
     font-family: var(--fonte-interface);
     font-size: 8pt;

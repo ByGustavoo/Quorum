@@ -6,6 +6,7 @@ import { juntarClasses } from '@/utilitarios/juntarClasses';
 import estilos from './Flutuante.module.css';
 
 const DISTANCIA_ANCORA = 6;
+const DURACAO_DA_SAIDA_MS = 140;
 const MARGEM_TELA = 8;
 
 export interface FlutuanteProps {
@@ -43,6 +44,31 @@ export function Flutuante({
   const painelRef = useRef<HTMLDivElement>(null);
   const [posicao, setPosicao] = useState<Posicao | null>(null);
   const ladoEscolhido = useRef<'abaixo' | 'acima' | null>(null);
+  const [saindo, setSaindo] = useState(false);
+  const estavaAberto = useRef(aberto);
+
+  useLayoutEffect(() => {
+    const antes = estavaAberto.current;
+    estavaAberto.current = aberto;
+    if (aberto) {
+      setSaindo(false);
+      return;
+    }
+    if (!antes) return;
+    setSaindo(true);
+    const temporizador = window.setTimeout(() => {
+      setSaindo(false);
+      setPosicao(null);
+    }, DURACAO_DA_SAIDA_MS);
+    return () => window.clearTimeout(temporizador);
+  }, [aberto]);
+
+  useLayoutEffect(() => {
+    const painel = painelRef.current;
+    if (!painel) return;
+    if (saindo) painel.setAttribute('inert', '');
+    else painel.removeAttribute('inert');
+  }, [saindo]);
 
   const posicionar = useCallback(() => {
     const elementoAncora = ancora.current;
@@ -75,7 +101,6 @@ export function Flutuante({
 
   useLayoutEffect(() => {
     if (!aberto) {
-      setPosicao(null);
       ladoEscolhido.current = null;
       return;
     }
@@ -125,7 +150,7 @@ export function Flutuante({
     }
   };
 
-  if (!aberto) return null;
+  if (!aberto && !saindo) return null;
 
   const estilo: CSSProperties = posicao
     ? { top: posicao.top, left: posicao.left, minWidth: posicao.minWidth || undefined }
@@ -137,14 +162,16 @@ export function Flutuante({
       id={id}
       role={papel === 'dialog' ? 'dialog' : undefined}
       aria-label={papel === 'dialog' ? rotulo : undefined}
+      aria-hidden={saindo || undefined}
       className={juntarClasses(
         estilos.flutuante,
         posicao?.origem === 'base' ? estilos.deBaixo : estilos.deCima,
         alinhamento === 'fim' && estilos.alinhadoAoFim,
+        saindo && estilos.saindo,
         className,
       )}
       style={estilo}
-      onKeyDown={aoPressionarTecla}
+      onKeyDown={saindo ? undefined : aoPressionarTecla}
     >
       {children}
     </div>,

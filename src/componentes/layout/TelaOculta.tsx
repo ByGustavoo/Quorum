@@ -25,7 +25,7 @@ export function TelaOculta({ tela }: { tela: CodigoTela }) {
 
   const mostrarDeNovo = () => {
     definirOculta(tela, false);
-    notificacoes.sucesso(`${rotulo} voltou ao menu.`);
+    notificacoes.sucesso(`Tela de volta ao menu: ${rotulo}!`);
     document.getElementById(ID_CONTEUDO_PRINCIPAL)?.focus({ preventScroll: true });
   };
 

@@ -9,18 +9,7 @@
 }
 
 .entrada {
-  flex-shrink: 0;
-  width: 1.125rem;
-  height: 1.125rem;
-  margin: 3px 0 0;
-  accent-color: var(--acao);
-  cursor: inherit;
-}
-
-.entrada:focus-visible {
-  outline: none;
-  box-shadow: var(--anel-foco);
-  border-radius: var(--raio-xs);
+  margin-top: 3px;
 }
 
 .textos {
