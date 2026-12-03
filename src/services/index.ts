@@ -1,0 +1,12 @@
+export { administracaoService } from '@/services/administracao/administracao.service';
+export { auditoriaService } from '@/services/auditoria/auditoria.service';
+export { autenticacaoService } from '@/services/autenticacao/autenticacao.service';
+export { backupService } from '@/services/backup/backup.service';
+export { conexaoService } from '@/services/conexao/conexao.service';
+export { consultaService } from '@/services/consulta/consulta.service';
+export { dashboardService } from '@/services/dashboard/dashboard.service';
+export { objetoService } from '@/services/objeto/objeto.service';
+export { relatorioService } from '@/services/relatorio/relatorio.service';
+export { sistemaService } from '@/services/sistema/sistema.service';
+export { telaService } from '@/services/tela/tela.service';
+export { usuarioService } from '@/services/usuario/usuario.service';

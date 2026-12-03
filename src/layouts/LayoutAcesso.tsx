@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { MarcaQuorum } from '@/componentes/comum/MarcaQuorum';
-import { NomeQuorum } from '@/componentes/comum/NomeQuorum';
-import { BotaoTema } from '@/componentes/layout/BotaoTema';
-import { PainelMonitoramento } from '@/componentes/login/PainelMonitoramento';
-import { ID_CONTEUDO_PRINCIPAL } from '@/configuracoes/aplicacao';
-import { useConsultaMidia } from '@/ganchos/useConsultaMidia';
-import { avisarDestinoMontado, travessiaEmCurso } from '@/utilitarios/travessia';
+import { MarcaQuorum } from '@/components/comum/MarcaQuorum';
+import { NomeQuorum } from '@/components/comum/NomeQuorum';
+import { BotaoTema } from '@/components/layout/BotaoTema';
+import { PainelMonitoramento } from '@/components/login/PainelMonitoramento';
+import { ID_CONTEUDO_PRINCIPAL } from '@/constants/aplicacao';
+import { useConsultaMidia } from '@/hooks/useConsultaMidia';
+import { avisarDestinoMontado, travessiaEmCurso } from '@/utils/travessia';
 import type { ContextoAcesso } from './contextoAcesso';
 import estilos from './LayoutAcesso.module.css';
 

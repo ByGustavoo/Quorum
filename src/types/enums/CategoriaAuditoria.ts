@@ -1,0 +1,1 @@
+export type CategoriaAuditoria = 'AUTENTICACAO' | 'NAVEGACAO' | 'CONSULTA' | 'CRIACAO' | 'ATUALIZACAO' | 'EXCLUSAO' | 'PERMISSOES';

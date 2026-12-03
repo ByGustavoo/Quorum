@@ -1,5 +1,5 @@
-import { ambiente } from '@/configuracoes/ambiente';
-import type { ErroCampoDTO, ErrorResponseDTO } from '@/modelos/comum';
+import { ambiente } from '@/constants/ambiente';
+import type { ErroCampoDTO, ErrorResponseDTO } from '@/types';
 import { ErroApi } from './ErroApi';
 import type { TipoErroApi } from './ErroApi';
 

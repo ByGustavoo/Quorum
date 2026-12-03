@@ -18,8 +18,9 @@ levam o id do commit, como `ORY-2`. Ainda não há CI nem workflow de entrega.
 ## Stack
 React 18, TypeScript 5 (`strict`, `noUncheckedIndexedAccess`), Vite 5, React Router 6 (flags futuras da v7
 ligadas), CSS Modules com propriedades customizadas, Recharts, lucide-react, Geist / Geist Mono via
-`@fontsource-variable` (Archivo e Instrument Sans só na marca), Vitest. Mesma stack e mesmas convenções de pastas de `D:\Projetos\OrbitWeb`, de onde vieram
-o design system (`src/componentes/ui/`), a camada HTTP e o layout.
+`@fontsource-variable` (Archivo e Instrument Sans só na marca), Vitest. Mesma stack de `D:\Projetos\OrbitWeb`, de onde vieram o design system
+(`src/components/ui/`), a camada HTTP e o layout; a organização das pastas segue a do `D:\Projetos\PrismaWeb`
+(reorganizada em 3 de dezembro de 2026, a pedido do usuário).
 
 ## Notas detalhadas
 Este arquivo guarda só o que vale para o projeto inteiro. As decisões, medidas e armadilhas de cada área ficam em
@@ -41,22 +42,26 @@ aqui:
 | `docs/notas/desenvolvimento.md` | Dados simulados × API, controles de console `window.quorumSimulacao`, armadilhas do hot reload do Vite, verificação no Chrome |
 
 ## Estrutura
+Organizada como o PrismaWeb: cada camada leva o nome que tem no PrismaWeb e, dentro dela, há uma pasta por pacote da
+API, no singular e sem separador (`administracao`, `auditoria`, `autenticacao`, `aviso`, `backup`, `conexao`,
+`consulta`, `dashboard`, `objeto`, `relatorio`, `sistema`, `tela`, `usuario`). O que não é de um pacote fica pela
+função (`ui`, `comum`, `erro`, `layout`, `login`, `recuperacao`, `configuracao`, hooks e utils gerais).
+
 | Caminho | Guarda |
 |---|---|
 | `src/api/` | `clienteHttp` (o único lugar que faz requisições), `rotasApi` (todos os caminhos da API), `ErroApi`, `tratamentoErros`, o transporte `fetch` |
-| `src/dados/simulacao/` | O simulador da API: `transporteSimulado` (rotas e seu `acesso`), `manipuladores/` e um gerador determinístico por área (`series`, `relatorios`, `consultas`, `planosExecucao`, `indices`, `tabelas`, `funcoes`, `papeis`, `sessoes`, `permissoes`…), além das contas, auditoria, sessões e conexões salvas simuladas no `localStorage` e de `controles` (chaves de desenvolvimento) |
-| `src/servicos/` | Um serviço por área, uma camada fina sobre o `clienteHttp` |
-| `src/modelos/` | Tipos de DTO, enums e rótulos em português (`rotulos.ts`) |
-| `src/regras/` | Regras puras com testes: validação, falhas em palavras, filtros e ordenação lidos do estado do histórico, frases dos pontos de atenção e dos destaques, comandos SQL, exportações, sugestão de tela da 404 |
-| `src/provedores/` | Tema, notificações, autenticação, conexão, modal de nova conexão, modal de alterações (`ProvedorAlteracoes`) |
-| `src/ganchos/` | Hooks: filtros de cada tela guardados no estado do histórico, navegação entre telas (`useVerHistorico`, `useVerPlano`, `useVerObjeto`), permissões, dados assíncronos, consultas de mídia e de tamanho |
-| `src/componentes/` | `ui/` (design system), `layout/`, `comum/`, `avisos/` (o sino) e uma pasta por área (`login/`, `recuperacao/`, `conexao/`, `dashboard/`, `relatorios/`, `consultas/`, `objetos/`, `usuarios/`, `backup/`, `administracao/`, `configuracoes/`); `usuarios/`, `backup/` e `administracao/` reaproveitam o CSS de `objetos/` |
+| `src/types/` | Um arquivo por DTO em `dto/<pacote>/<Nome>.ts` (com subpacotes, como `dto/objeto/indice/` e `dto/usuario/papel/`) e um por enum em `enums/<Nome>.ts`, reexportados por `@/types`, de onde se importa; entre si, os tipos se importam pelo caminho do arquivo |
+| `src/services/` | `<pacote>/<pacote>.service.ts`, um objeto `<pacote>Service` por controller da API (`objetoService`, `auditoriaService`…), camada fina sobre o `clienteHttp`; todos saem do barril `@/services` |
+| `src/constants/` | Na raiz, `ambiente` (único leitor do env e de `window.__QUORUM_CONFIG__`), `aplicacao` e `navegacao`; em `<pacote>/`, os rótulos, os `PROBLEMAS_*` e as regras puras com testes (validação, falhas em palavras, filtros lidos do estado do histórico, pontos de atenção, destaques, comandos SQL, exportações) |
+| `src/hooks/` | Gerais na raiz (`useDadosAssincronos`, `useBuscaAdiada`, `usePaginaDaLista`, `useCopiaConfirmada`, `useTentativaCancelavel`…) e os de pacote em `<pacote>/` (filtros de cada tela, fluxos de acesso e de conexão, navegação entre telas) |
+| `src/components/` | `ui/` (design system, com barril), `comum/`, `erro/`, `layout/` e uma pasta por pacote; `usuario/`, `backup/`, `administracao/` e `auditoria/` reaproveitam o CSS de `objeto/` |
+| `src/pages/` | `<pacote>/Pagina*.tsx`, uma por rota, carregadas sob demanda; as telas planejadas compartilham `planejada/PaginaFuncionalidadePlanejada` |
+| `src/mocks/` | O simulador da API: `transporteSimulado` (rotas e seu `acesso`), `autorizacaoSimulada`, `resposta`, `controles` e, em `<pacote>/`, o gerador determinístico e o `<pacote>.manipulador.ts` de cada área |
+| `src/providers/` | Tema, notificações, autenticação, conexão, modal de nova conexão, backup local, telas ocultas e alterações no banco |
 | `src/layouts/` | `LayoutAplicacao` (o shell) e `LayoutAcesso` (em volta de `/login`, `/recuperar-senha` e `/ativar-conta`) |
-| `src/paginas/` | Uma página por rota; as telas planejadas compartilham `PaginaFuncionalidadePlanejada` |
-| `src/rotas/` | `caminhos` (todos os caminhos das telas), `RotasAplicacao` (a tabela de rotas) e as guardas `RotaVisitante`, `RotaAutenticada` e `RotaProtegida` |
-| `src/configuracoes/` | `ambiente` (único leitor do env e de `window.__QUORUM_CONFIG__`), `aplicacao`, `navegacao` (grupos, itens e telas do menu) |
-| `src/estilos/` | `tokens.css` (escala), `temas.css` (cores por tema), `global.css` |
-| `src/utilitarios/` | Formatação em pt-BR, realce de SQL, gráficos e traçados, SCRAM, gerador de senha, área de transferência, download, foco, título da aba e a transição de entrada e saída do shell |
+| `src/routes/` | `caminhos` (todos os caminhos das telas), `RotasAplicacao` (a tabela de rotas) e as guardas `RotaVisitante`, `RotaAutenticada` e `RotaProtegida` |
+| `src/styles/` | `tokens.css` (escala), `temas.css` (cores por tema), `global.css` |
+| `src/utils/` | Formatação em pt-BR, datas, ordenação (`ORDEM_ALFABETICA`, `ordenarPelaChave`), realce de SQL, gráficos e traçados, SCRAM, paginação local, área de transferência, download, foco, título da aba e a transição do shell |
 
 Arquivo por arquivo: `docs/notas/estrutura.md`.
 
@@ -74,16 +79,19 @@ Não há linter nem formatador configurados. Antes de dar uma tarefa por conclu�
 `npm test`.
 
 ## Convenções
-* Todos os identificadores, tipos, campos, arquivos e pastas em português (`ConexaoDTO`, `tempoMedioMs`, `aoConectar`); valores de enum em MAIÚSCULAS (`'ULTIMAS_24_HORAS'`). O texto da interface é em pt-BR acentuado, com só a primeira letra maiúscula.
+* Todos os identificadores, tipos, campos, arquivos e pastas em português, menos as camadas de `src/`, que levam os nomes do PrismaWeb (`ConexaoDTO`, `tempoMedioMs`, `aoConectar`); valores de enum em MAIÚSCULAS (`'ULTIMAS_24_HORAS'`). O texto da interface é em pt-BR acentuado, com só a primeira letra maiúscula.
 * Nenhum comentário no código-fonte, no CSS, na configuração ou no HTML. As únicas exceções são o `.env.example` e `/// <reference>`.
 * Nenhuma cor hexadecimal nos componentes: as cores vêm dos tokens de `temas.css` (`[data-tema='escuro']`, `[data-tema='claro']`). Nenhum hex fica fora dele (a miniatura de prévia do tema, que era a exceção, saiu em 10 de novembro de 2026).
 * Páginas e componentes nunca chamam `fetch` nem `clienteHttp`; chamam serviços. Os caminhos da API ficam só em `src/api/rotasApi.ts`.
-* `import.meta.env` e `window.__QUORUM_CONFIG__` são lidos só em `src/configuracoes/ambiente.ts`.
-* Rotas só a partir de `src/rotas/caminhos.ts`. Imports entre pastas usam o alias `@/`.
+* `import.meta.env` e `window.__QUORUM_CONFIG__` são lidos só em `src/constants/ambiente.ts`.
+* Rotas só a partir de `src/routes/caminhos.ts`. Imports entre pastas usam o alias `@/`; relativo só na mesma pasta.
+* Exporte só o que outro arquivo usa: o que serve só ao próprio arquivo fica sem `export` (revisto em 3 de dezembro de 2026, quando 297 exports deixaram de ser públicos).
+* O shell (`LayoutAplicacao`, `Cabecalho`, `MenuLateral`, os provedores e o que eles montam) importa os componentes de `ui/` pelo arquivo (`@/components/ui/Botao`), nunca pelo barril: pelo barril, o CSS de todo o design system entrava no pacote inicial. As telas usam o barril. Pelo mesmo motivo o shell só importa módulos leves de regras (`constants/usuario/usuario.ts`, e não `permissoes.ts`, que trazia Papéis, Funções, Índices e Views junto), e o que só abre num clique, como `DetalheAcompanhamento` e `ModalAlteracao`, é carregado com `lazy`. Em 3 de dezembro de 2026 isso tirou o pacote inicial de 323 kB (102 kB com gzip) para 209 kB (68 kB).
+* Antes de escrever um padrão que já existe, use o comum: `MolduraOrdenavel` e `CelulaDeSituacoes` (`components/objeto/TabelaObjetos`) para as tabelas ordenáveis, `NavegacaoDoDetalhe` (`components/objeto/DetalheObjeto`) para o rodapé dos detalhes, `PanoramaDaLista` (`components/objeto/Panorama`) para a figura com os pontos de atenção, `MenuDeOpcoes`, `ComandoDoIndice`, `PaginacaoDaLista` e `SemResultado` (`components/comum/`), `useItemDaLista` (abrir, percorrer e fechar o item de uma lista, devolver o foco à linha e abrir o que chegou de outra tela), `useBuscaAdiada`, `usePaginaDaLista`, `useCopiaConfirmada` e `useCopiaMarcada`, `useTentativaCancelavel`, `useSessaoEncerrada` e `controlesDeOrdenacao` (`utils/ordenacao`). Uma página de lista separa os dados num hook próprio (`useDadosDasTabelas`, `useDadosDosPapeis`…) e deixa no componente só a interação e o JSX.
 * Todo trabalho novo de interface passa pela skill `elite-web-experience` e é verificado no Chrome.
-* Um número com sinal (+ ou −) aparece sempre por `ValorComSinal` (`componentes/ui/`), com o sinal afastado do número: nunca cole o sinal no texto.
+* Um número com sinal (+ ou −) aparece sempre por `ValorComSinal` (`components/ui/`), com o sinal afastado do número: nunca cole o sinal no texto.
 * Listas curtas de rótulos vão do rótulo mais curto ao mais longo, medidos como aparecem na tela (itens do menu, telas de cada item, linhas de `ResumoConexao`, formatos de exportação). Opções de uma escala seguem a ordem da escala (1 h, 24 h, 7 dias, 30 dias; Dia, Semana, Mês).
-* As dicas são `Dica` (`componentes/ui/Dica.tsx`); não há atributo `title` nos componentes: não acrescente um.
+* As dicas são `Dica` (`components/ui/Dica.tsx`); não há atributo `title` nos componentes: não acrescente um.
 * Um `Botao` com `carregando` e um `BotaoIcone` que deixa de funcionar ficam `aria-disabled`, não `disabled`, para manterem o foco.
 * Os nomes de container (container queries) não são isolados pelos CSS Modules: escolha um que ainda não esteja em uso.
 * Quando as notas registram que um layout ou um esqueleto foi medido para coincidir com o carregado, meça de novo depois de alterá-lo.
@@ -97,7 +105,7 @@ Texto completo em `docs/notas/seguranca.md`.
 * A senha de um papel (Papéis) vive só no estado do `FormularioPapel` e morre com o modal; só o verificador SCRAM-SHA-256 chega à API, e o histórico e o simulador nunca o guardam (`ocultarSenhas`).
 * A sessão real é um cookie `HttpOnly` que o app nunca lê; `acessoSimulado.ts` e `sessaoSimulada.ts` são o simulador fazendo o papel do servidor.
 * A recuperação de senha nunca revela se um e-mail tem conta: nenhum caminho no front pode depender de a conta existir. E-mail, código, token de redefinição e nova senha vivem só no estado do React.
-* As contas do Quorum não são papéis do PostgreSQL. Toda rota do simulador declara seu `acesso` em `transporteSimulado`, e `autorizar` o confere antes do manipulador, respondendo `403` (`PROIBIDO` de `ErroApi`). O front esconde itens do menu, bloqueia botões com o motivo e mostra `SemAcessoNaTela` usando `regras/permissoesConta.ts`, nunca como a única guarda. Uma tela nova precisa de sua entrada em `telasDoQuorum`; uma rota nova precisa do seu `acesso` e, quando protegida, de uma `descricao`.
+* As contas do Quorum não são papéis do PostgreSQL. Toda rota do simulador declara seu `acesso` em `transporteSimulado`, e `autorizar` o confere antes do manipulador, respondendo `403` (`PROIBIDO` de `ErroApi`). O front esconde itens do menu, bloqueia botões com o motivo e mostra `SemAcessoNaTela` usando `constants/administracao/permissoesConta.ts`, nunca como a única guarda. Uma tela nova precisa de sua entrada em `telasDoQuorum`; uma rota nova precisa do seu `acesso` e, quando protegida, de uma `descricao`.
 * Os botões de Papéis e Permissões conferem tanto a permissão da conta (`PermissaoDasAlteracoes`, lida por `BotaoDeAlteracao`) quanto o papel do banco (`capacidade`).
 * Todo manipulador recebe `contexto` (`{ conta }`) e registra os próprios eventos de auditoria por `registrarEvento`; nunca escreva uma senha, um código, um token ou o corpo de uma requisição num evento.
 * As senhas das contas são hashes PBKDF2 no simulador; os tokens de convite são guardados como SHA-256 e viajam no fragmento da URL. O bloqueio de login conta por e-mail, com ou sem conta.
@@ -109,7 +117,7 @@ Texto completo em `docs/notas/seguranca.md`.
 * O shell é desenhado enquanto a conexão está `CONECTANDO`, `CONECTADA`, `DESCONECTADA` ou `INDISPONIVEL` (só `VERIFICANDO` o bloqueia), então nada dentro dele pode supor uma conexão: leia `conexao` de `useConexao()` e trate o `null`.
 * As listas filtradas no navegador (Views, Índices, Tabelas, Funções, Papéis, Sessões, Permissões) guardam os filtros no estado do histórico por um hook `useFiltros…`, lido por uma função `lerFiltros…` que troca cada campo inválido pelo padrão. Consultas SQL › Todas e Auditoria são o contrário: a API busca, filtra, ordena e pagina, então nunca ordene nem filtre os `itens` delas no navegador.
 * As páginas que carregam por seleção guardam, ao lado de cada resposta, o pedido que a produziu (`aplicados`, `Carga.pedido`) e leem dali as contagens, as marcas e as frases de vazio, não dos filtros sendo pedidos; uma troca de período ou de seleção mostra o esqueleto na hora.
-* Os dados simulados são determinísticos e as telas contam uma só história (Dashboard, relatórios, consultas, histórico, planos, índices, tabelas, funções, papéis, sessões): os `*.test.ts` de `dados/simulacao/` garantem as somas e as ligações entre elas. Confira-os antes de mudar um gerador.
+* Os dados simulados são determinísticos e as telas contam uma só história (Dashboard, relatórios, consultas, histórico, planos, índices, tabelas, funções, papéis, sessões): os `*.test.ts` de `mocks/` garantem as somas e as ligações entre elas. Confira-os antes de mudar um gerador.
 * Os blocos dos relatórios tiram o período do DTO, nunca do período sendo pedido. Os relatórios mostram só períodos de calendário fechados, guardados no estado do histórico, nunca na URL.
 * O `Modal` só registra o elemento que vai receber o foco de volta quando o foco está fora do seu painel, e aceita `focoAoFechar`; os modais de detalhe percorrem a lista filtrada pelas setas do rodapé.
 * O Vite pode continuar servindo um módulo antigo sob o carimbo `?t=` depois de dois salvamentos seguidos, e editar um arquivo de provedor que também exporta o seu hook recria o contexto ("precisa estar dentro de"): recarregue ou reinicie o `npm run dev` antes de tratar qualquer um dos dois como bug.

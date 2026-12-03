@@ -1,0 +1,47 @@
+import type { ReferenciaObjetoDTO } from '@/types/dto/objeto/ReferenciaObjetoDTO';
+import type { AjusteAutovacuumDTO } from '@/types/dto/objeto/tabela/AjusteAutovacuumDTO';
+import type { ColunaTabelaDTO } from '@/types/dto/objeto/tabela/ColunaTabelaDTO';
+import type { GatilhoDaTabelaDTO } from '@/types/dto/objeto/tabela/GatilhoDaTabelaDTO';
+import type { IndiceDaTabelaDTO } from '@/types/dto/objeto/tabela/IndiceDaTabelaDTO';
+import type { IndiceSugeridoDaTabelaDTO } from '@/types/dto/objeto/tabela/IndiceSugeridoDaTabelaDTO';
+import type { LeituraDaTabelaDTO } from '@/types/dto/objeto/tabela/LeituraDaTabelaDTO';
+import type { ParticionamentoDTO } from '@/types/dto/objeto/tabela/ParticionamentoDTO';
+import type { PontoDeCrescimentoDTO } from '@/types/dto/objeto/tabela/PontoDeCrescimentoDTO';
+
+export interface TabelaDTO {
+  id: string;
+  esquema: string;
+  nome: string;
+  dono: string;
+  descricao: string | null;
+  colunas: ColunaTabelaDTO[];
+  chavePrimaria: string[] | null;
+  tamanhoDadosBytes: number;
+  tamanhoIndicesBytes: number;
+  tamanhoToastBytes: number;
+  linhas: number;
+  linhasMortas: number;
+  alteracoesDesdeAnalyze: number;
+  insercoes: number;
+  atualizacoes: number;
+  atualizacoesHot: number;
+  exclusoes: number;
+  leiturasSequenciais: number;
+  linhasLidasSequencialmente: number;
+  leiturasPorIndice: number;
+  linhasLidasPorIndice: number;
+  ultimoVacuum: string | null;
+  ultimoAutovacuum: string | null;
+  ultimoAnalyze: string | null;
+  ultimoAutoanalyze: string | null;
+  idadeTransacoes: number;
+  limiteCongelamento: number;
+  autovacuum: AjusteAutovacuumDTO[];
+  particionamento: ParticionamentoDTO | null;
+  indices: IndiceDaTabelaDTO[];
+  indicesSugeridos: IndiceSugeridoDaTabelaDTO[];
+  usadaPor: ReferenciaObjetoDTO[];
+  gatilhos: GatilhoDaTabelaDTO[];
+  leituras: LeituraDaTabelaDTO[];
+  crescimento: PontoDeCrescimentoDTO[];
+}

@@ -1,0 +1,148 @@
+import { useMemo } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, LayoutDashboard, LogIn } from 'lucide-react';
+import { TelaDeErroHttp } from '@/components/erro/TelaDeErroHttp';
+import { TerminalPsql } from '@/components/erro/TerminalPsql';
+import type { LinhaDoTerminal } from '@/components/erro/TerminalPsql';
+import { Botao } from '@/components/ui';
+import { NOME_APLICACAO } from '@/constants/aplicacao';
+import { useTituloDocumento } from '@/hooks/useTituloDocumento';
+import { useAutenticacao } from '@/providers/ProvedorAutenticacao';
+import { telasPermitidas } from '@/constants/administracao/permissoesConta';
+import { sugerirTela } from '@/utils/sugestaoDeTela';
+import { caminhos } from '@/routes/caminhos';
+import { juntarClasses } from '@/utils/juntarClasses';
+import estilos from '@/components/erro/MolduraDeErro.module.css';
+
+const ESPERA_DA_EXECUCAO_MS = 460;
+const ESPERA_DA_DICA_MS = 520;
+
+function decodificar(endereco: string): string {
+  try {
+    return decodeURIComponent(endereco);
+  } catch {
+    return endereco;
+  }
+}
+
+function linhasDaBusca(endereco: string, sugestao: { caminho: string; rotulo: string } | null): LinhaDoTerminal[] {
+  const dica: LinhaDoTerminal[] = sugestao
+    ? [
+        {
+          tipo: 'SAIDA',
+          espera: ESPERA_DA_DICA_MS,
+          espacoAntes: true,
+          comRotulo: true,
+          trechos: [
+            { texto: 'DICA:', tipo: 'aviso' },
+            { texto: 'Você quis dizer ' },
+            { texto: `'${sugestao.caminho}'`, tipo: 'literal' },
+            { texto: '?' },
+          ],
+        },
+        { tipo: 'SAIDA', recuo: '6ch', trechos: [{ texto: sugestao.rotulo, tipo: 'apagado' }] },
+      ]
+    : [
+        {
+          tipo: 'SAIDA',
+          espera: ESPERA_DA_DICA_MS,
+          espacoAntes: true,
+          comRotulo: true,
+          trechos: [{ texto: 'DICA:', tipo: 'aviso' }, { texto: 'Confira o endereço ou volte para o Dashboard!' }],
+        },
+      ];
+
+  return [
+    {
+      tipo: 'COMANDO',
+      prompt: 'quorum=>',
+      trechos: [
+        { texto: 'SELECT', tipo: 'palavra' },
+        { texto: ' caminho, titulo ' },
+        { texto: 'FROM', tipo: 'palavra' },
+        { texto: ' telas' },
+      ],
+    },
+    {
+      tipo: 'COMANDO',
+      prompt: 'quorum->',
+      trechos: [
+        { texto: 'WHERE', tipo: 'palavra' },
+        { texto: ' caminho = ' },
+        { texto: `'${endereco}'`, tipo: 'literal' },
+        { texto: ';' },
+      ],
+    },
+    {
+      tipo: 'SAIDA',
+      espera: ESPERA_DA_EXECUCAO_MS,
+      espacoAntes: true,
+      trechos: [{ texto: ' caminho | titulo', tipo: 'forte' }],
+    },
+    { tipo: 'SAIDA', trechos: [{ texto: '---------+--------', tipo: 'apagado' }] },
+    { tipo: 'SAIDA', trechos: [{ texto: '(0 linhas)', tipo: 'apagado' }] },
+    ...dica,
+  ];
+}
+
+export default function PaginaNaoEncontrada() {
+  useTituloDocumento('Página não encontrada');
+  const navegar = useNavigate();
+  const { pathname, key } = useLocation();
+  const { situacao, usuario } = useAutenticacao();
+  const autenticada = situacao === 'AUTENTICADA';
+  const podeVoltar = key !== 'default';
+  const endereco = decodificar(pathname);
+
+  const sugestao = autenticada ? sugerirTela(endereco, telasPermitidas(usuario)) : null;
+  const linhas = useMemo(() => linhasDaBusca(endereco, sugestao), [endereco, sugestao]);
+
+  return (
+    <TelaDeErroHttp
+      terminal={<TerminalPsql key={endereco} linhas={linhas} codigo="404" />}
+      sobretitulo="Erro 404"
+      titulo="Página não encontrada!"
+      descricao={
+        <>
+          O endereço <code className={juntarClasses(estilos.endereco, 'codigo')}>{endereco}</code> não leva a nenhuma
+          tela do {NOME_APLICACAO}!{' '}
+          {sugestao ? (
+            <>
+              A mais parecida é <strong className={estilos.nomeDaTela}>{sugestao.rotulo}</strong>.
+            </>
+          ) : (
+            'Ele pode ter sido digitado com um erro ou pertencer a uma tela que mudou de lugar.'
+          )}
+        </>
+      }
+      acoesEmpilhadas={Boolean(sugestao)}
+      acoes={
+        <>
+          {autenticada ? (
+            <Botao
+              variante={sugestao ? 'secundario' : 'primario'}
+              icone={LayoutDashboard}
+              onClick={() => navegar(caminhos.dashboard)}
+            >
+              Ir para o Dashboard
+            </Botao>
+          ) : (
+            <Botao icone={LogIn} onClick={() => navegar(caminhos.login)}>
+              Ir para a tela de login
+            </Botao>
+          )}
+          {sugestao ? (
+            <Botao iconeDireita={ArrowRight} className={estilos.abrirSugestao} onClick={() => navegar(sugestao.caminho)}>
+              Abrir {sugestao.rotulo}
+            </Botao>
+          ) : null}
+          {podeVoltar ? (
+            <Botao variante={sugestao ? 'terciario' : 'secundario'} icone={ArrowLeft} onClick={() => navegar(-1)}>
+              Voltar
+            </Botao>
+          ) : null}
+        </>
+      }
+    />
+  );
+}

@@ -1,4 +1,5 @@
-import type { ErroCampoDTO, ErrorResponseDTO } from '@/modelos/comum';
+import type { ErroCampoDTO, ErrorResponseDTO } from '@/types';
+
 
 export type TipoErroApi =
   | 'REDE'
