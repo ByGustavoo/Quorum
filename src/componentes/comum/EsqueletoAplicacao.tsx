@@ -11,8 +11,8 @@ import { useArmazenamentoLocal } from '@/ganchos/useArmazenamentoLocal';
 import { useMenuEmGaveta } from '@/ganchos/useConsultaMidia';
 import estilosLayout from '@/layouts/LayoutAplicacao.module.css';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
-import { MarcaOrynt } from './MarcaOrynt';
-import { NomeOrynt } from './NomeOrynt';
+import { MarcaQuorum } from './MarcaQuorum';
+import { NomeQuorum } from './NomeQuorum';
 import estilos from './EsqueletoAplicacao.module.css';
 
 const ESPERA_DA_ABERTURA_MS = 800;
@@ -35,10 +35,10 @@ function MenuDoEsqueleto({ recolhido }: { recolhido: boolean }) {
       <div className={estilosMenu.marca}>
         <div className={estilosMenu.linkMarca}>
           <span className={estilosMenu.simbolo}>
-            <MarcaOrynt tamanho={26} />
+            <MarcaQuorum tamanho={26} />
           </span>
           <span className={estilosMenu.textosMarca}>
-            <NomeOrynt className={estilosMenu.nome} />
+            <NomeQuorum className={estilosMenu.nome} />
             <span className={estilosMenu.descricaoMarca}>{DESCRICAO_DA_MARCA}</span>
           </span>
         </div>
@@ -104,7 +104,7 @@ export function EsqueletoAplicacao({ rotulo }: EsqueletoAplicacaoProps) {
               <div className={estilosCabecalho.inicio}>
                 <Esqueleto largura="var(--lado-botao)" altura="var(--lado-botao)" raio="var(--raio-md)" />
                 <span className={estilosCabecalho.marca}>
-                  <MarcaOrynt tamanho={24} />
+                  <MarcaQuorum tamanho={24} />
                 </span>
               </div>
             ) : null}
@@ -115,6 +115,7 @@ export function EsqueletoAplicacao({ rotulo }: EsqueletoAplicacaoProps) {
                 altura="var(--altura-nova-conexao)"
                 raio="var(--raio-md)"
               />
+              <Esqueleto largura="var(--lado-botao)" altura="var(--lado-botao)" raio="var(--raio-md)" />
               <Esqueleto largura="var(--lado-botao)" altura="var(--lado-botao)" raio="var(--raio-md)" />
               <Esqueleto largura="var(--lado-botao)" altura="var(--lado-botao)" raio="var(--raio-md)" />
               <Esqueleto className={estilos.conta} largura="var(--lado-botao)" altura="var(--lado-botao)" raio="var(--raio-pilula)" />

@@ -52,7 +52,7 @@ export function ModalConexaoSalva({ conexao, aberto, aoFechar, aoSalvar }: Modal
       descricao={
         conexao
           ? 'Corrija os dados de acesso. Os agendamentos desta conexão passam a usar os dados novos.'
-          : 'A conexão fica salva na sua conta, sem trocar o banco que o Orynt está mostrando agora.'
+          : 'A conexão fica salva na sua conta, sem trocar o banco que o Quorum está mostrando agora.'
       }
       tamanho="xl"
       rodape={

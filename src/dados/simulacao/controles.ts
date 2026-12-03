@@ -24,7 +24,7 @@ const CHAVE_LATENCIA = `${PREFIXO_SIMULACAO}latencia`;
 const CHAVE_DADOS_VAZIOS = `${PREFIXO_SIMULACAO}dados-vazios`;
 const CHAVE_RASTREAMENTO_FUNCOES = `${PREFIXO_SIMULACAO}track-functions`;
 
-export const EVENTO_CENARIO_ALTERADO = 'orynt:cenario-alterado';
+export const EVENTO_CENARIO_ALTERADO = 'quorum:cenario-alterado';
 
 function ler(chave: string): string | null {
   try {

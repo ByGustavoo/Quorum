@@ -56,7 +56,7 @@ const textosDosDestaques = {
   titulo: 'Destaques',
   descricao: 'O que marcou a consulta no período, em poucas frases',
   copiado: 'Destaques copiados para a área de transferência.',
-  falhaAoCopiar: 'Não foi possível copiar os destaques',
+  falhaAoCopiar: 'Não foi possível copiar os destaques!',
 };
 
 type Carga =
@@ -74,7 +74,7 @@ function descreverIntervalos(periodo: PeriodoDashboard): string {
 
 function descreverSemConexao(situacao: SituacaoConexao): string {
   if (situacao === 'DESCONECTADA') return 'Conecte um banco para ver o histórico das consultas que ele executa.';
-  if (situacao === 'INDISPONIVEL') return 'O Orynt não conseguiu confirmar a conexão com o banco.';
+  if (situacao === 'INDISPONIVEL') return 'O Quorum não conseguiu confirmar a conexão com o banco.';
   return 'Preparando a conexão com o banco.';
 }
 
@@ -166,7 +166,7 @@ function HistoricoConectado({ conexao, selecao, mudarSelecao }: HistoricoConecta
     const arquivo = gerarArquivoDoHistorico(historico, { padrao, simulada: conexao.simulada, geradoEm: new Date() });
     baixarArquivo(arquivo);
     notificacoes.sucesso(
-      'Arquivo gerado',
+      'Arquivo gerado!',
       `${arquivo.nome}, com ${formatarNumero(arquivo.linhas)} ${pluralizar(arquivo.linhas, 'intervalo', 'intervalos')}.`,
     );
   };

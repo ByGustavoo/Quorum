@@ -10,7 +10,7 @@ import { TerminalPsql } from './TerminalPsql';
 import type { LinhaDoTerminal } from './TerminalPsql';
 
 const ESPERA_DO_ERRO_MS = 520;
-const ESPERA_DA_SEGUNDA_LINHA_MS = 380;
+const ESPERA_DO_DETALHE_MS = 380;
 const ESPERA_DA_DICA_MS = 420;
 
 function linhasDaFalha(falha: FalhaDeTela): LinhaDoTerminal[] {
@@ -18,31 +18,48 @@ function linhasDaFalha(falha: FalhaDeTela): LinhaDoTerminal[] {
   return [
     {
       tipo: 'COMANDO',
-      prompt: 'orynt=>',
-      trechos: [{ texto: '\\c', tipo: 'palavra' }, { texto: ' orynt' }],
+      prompt: 'quorum=>',
+      trechos: [{ texto: '\\c', tipo: 'palavra' }, { texto: ' quorum' }],
     },
-    {
-      tipo: 'SAIDA',
-      espera: ESPERA_DO_ERRO_MS,
-      espacoAntes: true,
-      trechos: [{ texto: carregamento ? 'ERRO:' : 'FATAL:', tipo: 'erro' }, { texto: `  ${falha.linhaDoErro}` }],
-    },
-    {
-      tipo: 'SAIDA',
-      espera: ESPERA_DA_SEGUNDA_LINHA_MS,
-      trechos: carregamento
-        ? [{ texto: 'DETALHE:', tipo: 'apagado' }, { texto: '  saiu uma versão nova ou a rede caiu por um instante.' }]
-        : [
-            { texto: `A conexão com o ${NOME_APLICACAO} foi perdida. Tentando reiniciar: ` },
-            { texto: 'falhou', tipo: 'forte' },
-            { texto: '.' },
-          ],
-    },
+    ...(carregamento
+      ? ([
+          {
+            tipo: 'SAIDA',
+            espera: ESPERA_DO_ERRO_MS,
+            espacoAntes: true,
+            comRotulo: true,
+            trechos: [{ texto: 'ERRO:', tipo: 'erro' }, { texto: falha.linhaDoErro }],
+          },
+          {
+            tipo: 'SAIDA',
+            espera: ESPERA_DO_DETALHE_MS,
+            comRotulo: true,
+            trechos: [
+              { texto: 'DETALHE:', tipo: 'apagado' },
+              { texto: 'Saiu uma versão nova ou a rede caiu por um instante!' },
+            ],
+          },
+        ] satisfies LinhaDoTerminal[])
+      : ([
+          {
+            tipo: 'SAIDA',
+            espera: ESPERA_DO_ERRO_MS,
+            espacoAntes: true,
+            comRotulo: true,
+            trechos: [
+              { texto: 'FATAL:', tipo: 'erro' },
+              { texto: `${falha.linhaDoErro} A conexão com o ${NOME_APLICACAO} foi perdida! Tentando reiniciar: ` },
+              { texto: 'falhou', tipo: 'forte' },
+              { texto: '!' },
+            ],
+          },
+        ] satisfies LinhaDoTerminal[])),
     {
       tipo: 'SAIDA',
       espera: ESPERA_DA_DICA_MS,
       espacoAntes: true,
-      trechos: [{ texto: 'DICA:', tipo: 'aviso' }, { texto: '  recarregue a página para tentar de novo.' }],
+      comRotulo: true,
+      trechos: [{ texto: 'DICA:', tipo: 'aviso' }, { texto: 'Recarregue a página para tentar de novo!' }],
     },
   ];
 }
@@ -65,11 +82,12 @@ export function TelaDeFalha({ erro }: { erro: unknown }) {
           linhas={linhasDaFalha(falha)}
           codigo={carregamento ? 'ERRO' : 'FATAL'}
           tom="erro"
-          prompt={carregamento ? 'orynt=>' : 'orynt!>'}
+          prompt={carregamento ? 'quorum=>' : 'quorum!>'}
         />
       }
+      tom="erro"
       sobretitulo={carregamento ? 'Falha de carregamento' : 'Erro inesperado'}
-      titulo={falha.titulo}
+      titulo={`${falha.titulo}!`}
       descricao={`${falha.descricao} Nada foi alterado no seu banco.`}
       acoes={
         <Botao icone={RotateCw} onClick={recarregarPagina}>

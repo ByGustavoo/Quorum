@@ -41,7 +41,7 @@ const relatorios: Funcionalidade = {
     {
       rotulo: 'Exportação',
       destino: caminhos.relatoriosExportacao,
-      descricao: 'Arquivos para compartilhar fora do Orynt.',
+      descricao: 'Arquivos para compartilhar fora do Quorum.',
     },
     {
       rotulo: 'Comparação',
@@ -119,7 +119,7 @@ const usuariosPermissoes: Funcionalidade = {
     {
       rotulo: 'Alterações',
       destino: caminhos.usuariosAlteracoes,
-      descricao: 'O que o Orynt mudou nos papéis e nas permissões, com quem fez, quando e o desfazer.',
+      descricao: 'O que o Quorum mudou nos papéis e nas permissões, com quem fez, quando e o desfazer.',
     },
     {
       rotulo: 'Permissões',

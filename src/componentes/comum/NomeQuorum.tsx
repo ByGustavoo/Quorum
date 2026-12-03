@@ -1,11 +1,11 @@
 import { NOME_APLICACAO } from '@/configuracoes/aplicacao';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
-import estilos from './NomeOrynt.module.css';
+import estilos from './NomeQuorum.module.css';
 
-interface NomeOryntProps {
+interface NomeQuorumProps {
   className?: string;
 }
 
-export function NomeOrynt({ className }: NomeOryntProps) {
+export function NomeQuorum({ className }: NomeQuorumProps) {
   return <span className={juntarClasses(estilos.nome, className)}>{NOME_APLICACAO}</span>;
 }

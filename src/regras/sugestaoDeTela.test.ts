@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { telasDoOrynt } from './permissoesConta';
+import { telasDoQuorum } from './permissoesConta';
 import { distanciaDeEdicao, sugerirTela } from './sugestaoDeTela';
 
 function sugestao(endereco: string) {
-  return sugerirTela(endereco, telasDoOrynt)?.caminho ?? null;
+  return sugerirTela(endereco, telasDoQuorum)?.caminho ?? null;
 }
 
 describe('distanciaDeEdicao', () => {
@@ -45,7 +45,7 @@ describe('sugerirTela', () => {
   });
 
   it('só sugere entre as telas recebidas', () => {
-    const semObjetos = telasDoOrynt.filter((tela) => !tela.caminho.startsWith('/objetos'));
+    const semObjetos = telasDoQuorum.filter((tela) => !tela.caminho.startsWith('/objetos'));
     expect(sugerirTela('/tabelas', semObjetos)).toBeNull();
     expect(sugerirTela('/tabelas', [])).toBeNull();
   });

@@ -1,0 +1,48 @@
+.pagina {
+  --atraso-de-chegada: 0ms;
+}
+
+.pagina[data-navegou] {
+  --atraso-de-chegada: 100ms;
+}
+
+.camadas {
+  display: contents;
+}
+
+.saindo {
+  position: fixed;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  animation: sairDaTela 170ms linear forwards;
+}
+
+.saindo *,
+.saindo *::before,
+.saindo *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@keyframes sairDaTela {
+  55% {
+    opacity: 0.18;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saindo {
+    display: none;
+  }
+}
+
+@media print {
+  .camadas {
+    display: none;
+  }
+}

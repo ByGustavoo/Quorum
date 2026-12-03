@@ -64,10 +64,10 @@ describe('montarCredenciaisAcesso', () => {
 
 describe('mesmoEmail', () => {
   it('ignora maiúsculas e espaços nas pontas', () => {
-    expect(mesmoEmail(' Demo@Orynt.local ', 'demo@orynt.local')).toBe(true);
+    expect(mesmoEmail(' Demo@Quorum.local ', 'demo@quorum.local')).toBe(true);
   });
 
   it('diferencia endereços distintos', () => {
-    expect(mesmoEmail('demo@orynt.local', 'outra@orynt.local')).toBe(false);
+    expect(mesmoEmail('demo@quorum.local', 'outra@quorum.local')).toBe(false);
   });
 });

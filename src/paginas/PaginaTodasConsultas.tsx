@@ -48,7 +48,7 @@ const opcoesPeriodo = periodosDashboard.map((periodo) => ({ valor: periodo, rotu
 
 function descreverSemConexao(situacao: SituacaoConexao): string {
   if (situacao === 'DESCONECTADA') return 'Conecte um banco para ver as consultas que ele executa.';
-  if (situacao === 'INDISPONIVEL') return 'O Orynt não conseguiu confirmar a conexão com o banco.';
+  if (situacao === 'INDISPONIVEL') return 'O Quorum não conseguiu confirmar a conexão com o banco.';
   return 'Preparando a conexão com o banco.';
 }
 
@@ -202,12 +202,12 @@ function ListaConectada({ conexao, filtros, mudarFiltros }: ListaConectadaProps)
       const arquivo = gerarArquivoDeConsultas(consultas, { filtros, padrao, simulada: conexao.simulada, geradoEm: new Date() });
       baixarArquivo(arquivo);
       notificacoes.sucesso(
-        'Arquivo gerado',
+        'Arquivo gerado!',
         `${arquivo.nome}, com ${formatarNumero(arquivo.linhas)} ${pluralizar(arquivo.linhas, 'consulta', 'consultas')}.`,
       );
     } catch (erro) {
       if (ehErroApi(erro, 'NAO_AUTORIZADO')) marcarDesconectada();
-      else notificacoes.erro('Não foi possível exportar as consultas', 'O banco não respondeu ao pedido. Tente de novo em instantes.');
+      else notificacoes.erro('Não foi possível exportar as consultas!', 'O banco não respondeu ao pedido. Tente de novo em instantes.');
     } finally {
       setExportando(false);
     }

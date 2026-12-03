@@ -1,0 +1,171 @@
+.avisos {
+  position: relative;
+}
+
+.sino {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  border: 1px solid transparent;
+  border-radius: var(--raio-md);
+  color: var(--texto-secundario);
+  transition:
+    background-color var(--duracao-rapida) var(--curva-saida),
+    color var(--duracao-rapida) var(--curva-saida);
+}
+
+.sino:focus-visible {
+  outline: none;
+  box-shadow: var(--anel-foco);
+}
+
+.sino[aria-expanded='true'] {
+  background-color: var(--superficie-suave);
+  color: var(--texto);
+}
+
+.contador {
+  --anel-contador: var(--fundo);
+  position: absolute;
+  top: calc(50% - 18px);
+  left: calc(50% + 9px);
+  translate: -50% 0;
+  width: calc(14px + (var(--caracteres-contador, 1) - 1) * 6px);
+  height: 14px;
+  border-radius: var(--raio-pilula);
+  background-color: var(--contador);
+  box-shadow: 0 0 0 2px var(--anel-contador);
+  color: var(--contador-contraste);
+  font-family: var(--fonte-marca);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: entradaContador var(--duracao-base) var(--curva-mola-notificacao);
+  transition: box-shadow var(--duracao-rapida) var(--curva-saida);
+}
+
+.contador[data-ajuste='esquerda'] {
+  padding-right: 0.055em;
+}
+
+.contador[data-ajuste='direita'] {
+  padding-left: 0.055em;
+}
+
+.sino[aria-expanded='true'] .contador {
+  --anel-contador: var(--superficie-suave);
+}
+
+.icone {
+  overflow: visible;
+  transform-origin: 50% 2px;
+}
+
+.sino[data-pendente='true'] .icone {
+  animation: balancarSino 6s var(--curva-saida) infinite;
+}
+
+.sino[data-pendente='true'] .icone path:last-child {
+  animation: badaloSino 6s var(--curva-saida) infinite;
+}
+
+@media (hover: hover) {
+  .sino:hover {
+    background-color: var(--superficie-suave);
+    color: var(--texto);
+  }
+
+  .sino:hover .contador {
+    --anel-contador: var(--superficie-suave);
+  }
+}
+
+@media (hover: none) {
+  .sino:active {
+    background-color: var(--superficie-suave);
+    color: var(--texto);
+  }
+
+  .sino:active .contador {
+    --anel-contador: var(--superficie-suave);
+  }
+}
+
+@media (min-width: 1100px) {
+  .contador {
+    --anel-contador: var(--superficie);
+  }
+}
+
+@media (max-width: 679px) {
+  .avisos {
+    position: static;
+  }
+}
+
+@keyframes balancarSino {
+  0%,
+  16%,
+  100% {
+    rotate: 0deg;
+  }
+  2% {
+    rotate: 16deg;
+  }
+  4.5% {
+    rotate: -14deg;
+  }
+  7% {
+    rotate: 10deg;
+  }
+  9.5% {
+    rotate: -7deg;
+  }
+  12% {
+    rotate: 4deg;
+  }
+  14% {
+    rotate: -2deg;
+  }
+}
+
+@keyframes badaloSino {
+  0%,
+  16%,
+  100% {
+    translate: 0;
+  }
+  2.5% {
+    translate: -1.5px;
+  }
+  5% {
+    translate: 1.5px;
+  }
+  7.5% {
+    translate: -1px;
+  }
+  10% {
+    translate: 1px;
+  }
+}
+
+@keyframes entradaContador {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sino[data-pendente='true'] .icone,
+  .sino[data-pendente='true'] .icone path:last-child,
+  .contador {
+    animation: none;
+  }
+}

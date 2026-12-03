@@ -31,6 +31,16 @@ interface FormatoPeriodo {
   eixo: (instante: string) => string;
   completo: (instante: string) => string;
   cabecalhoTabela: string;
+  marcas?: (pontos: PontoAtividadeDTO[]) => string[];
+}
+
+function inicioDeCadaDia(pontos: PontoAtividadeDTO[]): string[] {
+  return pontos
+    .filter((ponto, indice) => {
+      const anterior = pontos[indice - 1];
+      return anterior !== undefined && new Date(anterior.instante).getDate() !== new Date(ponto.instante).getDate();
+    })
+    .map((ponto) => ponto.instante);
 }
 
 const ALTURA_GRAFICO_PX = 260;
@@ -53,6 +63,7 @@ const formatos: Record<PeriodoDashboard, FormatoPeriodo> = {
     completo: (instante) =>
       `${formatarDiaSemana(instante)}, ${formatarDiaMes(instante)}, a partir de ${formatarHorario(instante)}, por 6 horas`,
     cabecalhoTabela: 'Intervalo de 6 horas',
+    marcas: inicioDeCadaDia,
   },
   ULTIMOS_30_DIAS: {
     eixo: formatarDiaMes,
@@ -119,6 +130,7 @@ export function GraficoAtividade({ pontos, periodo }: GraficoAtividadeProps) {
   if (pontos.length === 0) return null;
   const marcas = marcasDoEixo(Math.max(...pontos.map((ponto) => ponto.consultas)));
   const leitura = `${pontos[0]?.instante}/${pontos.length}`;
+  const marcasDoTempo = formato.marcas?.(pontos);
 
   return (
     <figure className={estilos.figura} aria-describedby={idResumo}>
@@ -141,7 +153,8 @@ export function GraficoAtividade({ pontos, periodo }: GraficoAtividadeProps) {
               axisLine={false}
               tickLine={false}
               tickFormatter={formato.eixo}
-              interval="equidistantPreserveStart"
+              ticks={marcasDoTempo}
+              interval={marcasDoTempo ? 'preserveStartEnd' : 'equidistantPreserveStart'}
               tickMargin={10}
               height={30}
               minTickGap={28}

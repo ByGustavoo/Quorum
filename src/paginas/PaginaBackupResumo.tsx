@@ -99,7 +99,7 @@ function ListasDoResumo({ resumo }: { resumo: ResumoBackupDTO }) {
         <Painel aria-labelledby="titulo-proximos-backups">
           <CabecalhoPainel
             titulo={<span id="titulo-proximos-backups">Próximos lembretes</span>}
-            descricao="Quando o Orynt vai avisar, do mais próximo ao mais distante"
+            descricao="Quando o Quorum vai avisar, do mais próximo ao mais distante"
             acao={
               <Link to={caminhos.backupAgendamentos} className={estilos.atalho}>
                 Ver todos
@@ -108,7 +108,7 @@ function ListasDoResumo({ resumo }: { resumo: ResumoBackupDTO }) {
             }
           />
           {resumo.proximosAgendamentos.length === 0 ? (
-            <EstadoVazio compacto icone={CalendarClock} titulo="Nada agendado" descricao="Crie um lembrete para o Orynt avisar quando for a hora de fazer o backup." />
+            <EstadoVazio compacto icone={CalendarClock} titulo="Nada agendado" descricao="Crie um lembrete para o Quorum avisar quando for a hora de fazer o backup." />
           ) : (
             <ul className={`${estilos.lista} ${estilos.listaFechada}`}>
               {resumo.proximosAgendamentos.map((proximo) => (
@@ -195,7 +195,7 @@ export default function PaginaBackupResumo() {
     <>
       <CabecalhoPagina
         titulo="Backup"
-        descricao="Conecte seu PostgreSQL, escolha o que entra e salve o arquivo direto no seu computador. O Orynt não guarda nenhuma cópia."
+        descricao="Conecte seu PostgreSQL, escolha o que entra e salve o arquivo direto no seu computador. O Quorum não guarda nenhuma cópia."
         acoes={
           semConexoes ? undefined : (
             <Botao icone={Plus} onClick={() => abrirNovo()}>
@@ -210,7 +210,7 @@ export default function PaginaBackupResumo() {
             <EstadoVazio
               icone={DatabaseBackup}
               titulo="Nenhum banco para proteger ainda"
-              descricao="Cadastre uma conexão PostgreSQL para fazer o primeiro backup. Ela fica salva sem trocar o banco que o Orynt está mostrando."
+              descricao="Cadastre uma conexão PostgreSQL para fazer o primeiro backup. Ela fica salva sem trocar o banco que o Quorum está mostrando."
               acao={
                 <Botao icone={Plus} onClick={() => setCadastro((atual) => ({ vez: atual.vez + 1, aberto: true }))}>
                   Cadastrar conexão
@@ -262,7 +262,7 @@ export default function PaginaBackupResumo() {
           aoSalvar={(salva) => {
             guardarSalva(salva);
             setCadastro((atual) => ({ ...atual, aberto: false }));
-            notificacoes.sucesso('Conexão salva.', salva.nome);
+            notificacoes.sucesso(`Conexão salva: ${salva.nome}!`);
           }}
         />
       ) : null}

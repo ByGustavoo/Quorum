@@ -138,7 +138,7 @@ function CorpoDetalhe({ consulta, termos }: { consulta: ConsultaDetalhadaDTO; te
       return;
     }
     notificacoes.erro(
-      'Não foi possível copiar a consulta',
+      'Não foi possível copiar a consulta!',
       'O navegador bloqueou a área de transferência. Selecione o texto da consulta e copie por lá.',
     );
   };

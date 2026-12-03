@@ -3,8 +3,8 @@ import type { CSSProperties } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { LinhaEmEspera, PainelEmEspera } from '@/componentes/relatorios/EsqueletoRelatorio';
-import { Botao, CabecalhoPainel, Esqueleto, Painel } from '@/componentes/ui';
-import { formatarNumero } from '@/utilitarios/formatacao';
+import { Botao, CabecalhoPainel, Esqueleto, Painel, ValorComSinal } from '@/componentes/ui';
+import { formatarNumero, iniciarComMaiuscula, pluralizar } from '@/utilitarios/formatacao';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
 import { NomeObjeto } from './NomeObjeto';
 import estilos from './PontosDeAtencao.module.css';
@@ -46,7 +46,7 @@ function TituloDoPonto({ item }: { item: ItemDeAtencao }) {
       <NomeObjeto esquema={item.objeto.esquema} nome={item.objeto.nome} classeEsquema={estilos.esquema} />
     </span>
   ) : (
-    <>{item.titulo}</>
+    <>{item.titulo ? iniciarComMaiuscula(item.titulo) : null}</>
   );
 }
 
@@ -92,12 +92,18 @@ function PontosRecolhidos({ descricao, itens, className }: Omit<PontosDeAtencaoP
                       <Icone size={12} strokeWidth={2.25} />
                     </span>
                     <span className={juntarClasses(estilos.textoDaFicha, item.objeto && 'codigo')}>
-                      {item.objeto ? item.objeto.nome : item.titulo}
+                      {item.objeto ? item.objeto.nome : item.titulo ? iniciarComMaiuscula(item.titulo) : null}
                     </span>
                   </span>
                 );
               })}
-              {restantes > 0 ? <span className={estilos.maisRecolhido}>e mais {formatarNumero(restantes)}</span> : null}
+              {restantes > 0 ? (
+                <span className={estilos.maisRecolhido}>
+                  <span className="numeros">
+                    <ValorComSinal valor={restantes} formatar={formatarNumero} />
+                  </span> {pluralizar(restantes, 'ponto', 'pontos')}
+                </span>
+              ) : null}
             </span>
           )}
           <span className={estilos.verRecolhido}>

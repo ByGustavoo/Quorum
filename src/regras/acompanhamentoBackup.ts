@@ -1,4 +1,4 @@
-import type { ExecucaoBackupDTO } from '@/modelos/backup';
+import type { AgendamentoBackupDTO, ExecucaoBackupDTO, SelecaoObjetos } from '@/modelos/backup';
 import { formatarNumero, formatarTamanho, pluralizar } from '@/utilitarios/formatacao';
 import { etapasDaExecucao, rotuloEtapaExecucao } from './backup';
 
@@ -140,4 +140,29 @@ export function tempoNaBarraMs(execucao: Pick<ExecucaoBackupDTO, 'situacao'>, en
 export function pedeConfirmacaoAoSair(execucao: Pick<ExecucaoBackupDTO, 'situacao'>, entrega: EntregaDoArquivo, daOutraAba: boolean): boolean {
   if (daOutraAba) return false;
   return emAndamento(execucao) || entrega === 'RECEBENDO' || entrega === 'PARA_BAIXAR';
+}
+
+const PREFIXO_DO_ESQUEMA_PADRAO = 'public.';
+const NOMES_NO_LEMBRETE = 3;
+
+export function nomeCurtoDoObjeto(objeto: string): string {
+  return objeto.startsWith(PREFIXO_DO_ESQUEMA_PADRAO) ? objeto.slice(PREFIXO_DO_ESQUEMA_PADRAO.length) : objeto;
+}
+
+function listarEmFrase(itens: readonly string[]): string {
+  if (itens.length <= 1) return itens.join('');
+  return `${itens.slice(0, -1).join(', ')} e ${itens[itens.length - 1]}`;
+}
+
+export function descreverObjetosDoLembrete(selecao: SelecaoObjetos): string {
+  if (selecao.modo === 'BANCO_INTEIRO') return 'Banco inteiro';
+  const nomes = selecao.objetos.map(nomeCurtoDoObjeto);
+  if (nomes.length === 0) return 'Objetos escolhidos';
+  if (nomes.length <= NOMES_NO_LEMBRETE) return listarEmFrase(nomes);
+  const restantes = nomes.length - (NOMES_NO_LEMBRETE - 1);
+  return `${nomes.slice(0, NOMES_NO_LEMBRETE - 1).join(', ')} e mais ${formatarNumero(restantes)}`;
+}
+
+export function descreverBancoDoLembrete({ banco, conexaoNome }: Pick<AgendamentoBackupDTO, 'banco' | 'conexaoNome'>): string {
+  return `${banco} (${conexaoNome})`;
 }

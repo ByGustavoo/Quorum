@@ -289,7 +289,7 @@ function LadoDoAcesso({ linha, diferenca, comparando, indice, papelDaConexao, ao
         <h3 className={locais.sujeito} id={`${idBase}-titulo`}>
           <span className="codigo">{rotuloDoSujeito(sujeito)}</span>
           {sujeito === papelDaConexao ? (
-            <Selo tom="destaque" titulo="O papel com que o Orynt está conectado">
+            <Selo tom="destaque" titulo="O papel com que o Quorum está conectado">
               Você
             </Selo>
           ) : null}
@@ -360,7 +360,7 @@ function LadoDoAcesso({ linha, diferenca, comparando, indice, papelDaConexao, ao
           texto={comando.comando}
           copiado="Copiado"
           anuncio="Comando copiado para a área de transferência."
-          tituloDoErro="Não foi possível copiar o comando"
+          tituloDoErro="Não foi possível copiar o comando!"
           descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto do comando e copie por lá."
           acao={
             <BotaoDeAlteracao
@@ -458,7 +458,7 @@ function LadoDoAcesso({ linha, diferenca, comparando, indice, papelDaConexao, ao
           texto={conceder.join('\n')}
           copiado="Copiado"
           anuncio="Comando copiado para a área de transferência."
-          tituloDoErro="Não foi possível copiar o comando"
+          tituloDoErro="Não foi possível copiar o comando!"
           descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto do comando e copie por lá."
           acao={
             <BotaoDeAlteracao

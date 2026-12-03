@@ -1,7 +1,7 @@
-# Requisitos do Orynt
+# Requisitos do Quorum
 
 Decisões da descoberta de produto (10 de outubro de 2026). Elas são requisitos: não mudam nas fases
-seguintes sem nova aprovação. O produto nasceu como QueryLens e foi renomeado para Orynt no mesmo dia,
+seguintes sem nova aprovação. O produto nasceu como QueryLens e foi renomeado para Quorum no mesmo dia,
 por decisão do usuário.
 
 ## Produto
@@ -11,10 +11,10 @@ quem desenvolve ou administra um banco: "o banco está saudável agora?", "quais
 e "onde está o gargalo?". A interface transmite precisão e clareza: densa onde há dado técnico,
 silenciosa no resto.
 
-* **Nome:** Orynt. Evoca orientação e direção: uma ferramenta que guia quem desenvolve até a origem de um problema.
+* **Nome:** Quorum. Evoca orientação e direção: uma ferramenta que guia quem desenvolve até a origem de um problema.
 * **Conceito:** encontrar o caminho para a causa.
 * **Slogan:** **Toda lentidão tem uma origem.**
-* **Marca:** plana, sem volume nem degradê: um gráfico de rosca, que é o "O" do nome, com uma fatia azul puxada para fora do anel, a origem da lentidão isolada. O anel usa a cor do texto e a fatia, o azul de destaque (escolhida pelo usuário em 11 de outubro de 2026, entre doze opções).
+* **Marca:** plana, sem volume nem degradê: a logo do projeto Quorum do usuário, seis pontos num hexágono, cinco na cor do texto e um maior no azul de destaque. Trocada em 3 de dezembro de 2026, junto com o nome (de Orynt para Quorum), a pedido do usuário; antes era uma rosca com uma fatia azul puxada para fora do anel (escolhida em 11 de outubro de 2026).
 
 ## Decisões
 
@@ -23,17 +23,17 @@ silenciosa no resto.
 | Q1 | Conexão com a API | `POST /conexoes` recebe as credenciais uma vez, salva a conexão na conta e a ativa na sessão; as demais rotas usam essa sessão. A senha passa pelo front uma única vez e não é guardada no navegador: quem a guarda, cifrada, é a API (revisto em 11 de outubro de 2026, ver "Conexões salvas"). |
 | Q2 | Sessão ao recarregar | A sessão fica num cookie `HttpOnly; Secure; SameSite=Strict` criado pela API, que nenhum script lê. O front não guarda nada da sessão: ao abrir, pergunta `GET /conexoes/atual` e `GET /conexoes`. Enquanto não há API, o simulador faz o papel do servidor com um cookie de sessão comum, sem senha (um script não consegue criar cookie `HttpOnly`), e guarda a lista de conexões salvas no `localStorage`, também sem senha. |
 | Q3 | Quem classifica o desempenho | A API devolve `desempenho` (`RAPIDA`, `MODERADA`, `LENTA`) e o front só apresenta. O indicador "Consultas lentas" e a tabela saem da mesma classificação. |
-| Q4 | Testar sucesso e falha | Painel "Cenário da simulação" no modal de conexão, só em desenvolvimento, e os controles `oryntSimulacao` no console. O cenário vale também para a ativação de uma conexão salva. |
+| Q4 | Testar sucesso e falha | Painel "Cenário da simulação" no modal de conexão, só em desenvolvimento, e os controles `quorumSimulacao` no console. O cenário vale também para a ativação de uma conexão salva. |
 | Q5 | Botão Cancelar | Durante uma tentativa, interrompe. Fora dela, fecha o modal. "Limpar campos" deixou de existir. |
 | Q6 | Tema | Escuro na primeira visita, com alternância para claro e automático. |
 | S1 | URL de conexão | Colar `postgresql://usuario:senha@host:porta/banco` preenche os campos. A URL é descartada depois de lida. Aprovada. |
 | S2 | Modo SSL | Fica para depois: um bloco "Opções avançadas" com `sslmode`. Não entrou nesta fase. |
-| S3 | Conexões recentes | Substituídas pelas conexões salvas na conta em 11 de outubro de 2026. A chave `orynt:conexoes-recentes` deixou de ser usada. |
+| S3 | Conexões recentes | Substituídas pelas conexões salvas na conta em 11 de outubro de 2026. A chave `quorum:conexoes-recentes` deixou de ser usada. |
 | S4 | Testar conexão | Botão separado de "Conectar", que valida os dados sem abrir a sessão. Aprovada. |
 
 ## Decisões tomadas por boa prática
 
-* **Projeto:** `OryntWeb`, com repositório próprio, porta 5176 e prefixo de armazenamento `orynt:`.
+* **Projeto:** `QuorumWeb`, com repositório próprio, porta 5176 e prefixo de armazenamento `quorum:`.
 * **Stack e arquitetura:** as mesmas do OrbitWeb; DTOs, tipos e arquivos em português.
 * **Conexão:** modal aberto sobre a aplicação. A página `/conexao` foi removida em 11 de outubro de 2026 (ver "Conexões salvas").
 * **Navegação:** menu lateral recolhível no desktop e gaveta abaixo de 1100px.
@@ -45,7 +45,7 @@ silenciosa no resto.
 * **Dashboard:** períodos de 1 h, 24 h, 7 dias e 30 dias; a tabela vira cartões em telas estreitas.
 * **Carregamento do Dashboard:** ao trocar o período, os indicadores, o gráfico e a tabela dão lugar na hora a um esqueleto no formato deles, com as molduras, os títulos e o cabeçalho da tabela no lugar, até a resposta chegar (pedido pelo usuário em 12 de outubro de 2026; antes os dados do período anterior ficavam na tela, esmaecidos). Os três blocos voltam em sequência, de cima para baixo, e a ordenação escolhida na tabela é mantida. Na primeira carga o esqueleto só aparece se a resposta demorar.
 * **Consulta inteira e cópia:** pedido do usuário em 12 de outubro de 2026. Na tabela das consultas que mais pesam, do Dashboard e do Resumo, a consulta que não cabe em duas linhas (três nos cartões) é cortada com reticências e ganha um botão que a mostra inteira na própria linha; clicar no texto cortado também a abre. Toda linha tem um botão que copia o SQL completo, que aparece ao passar o mouse ou focar a linha e fica sempre visível em telas de toque. O texto copiado é só o SQL, sem aviso de demonstração, para poder ser colado e executado. A tabela de Comparação ainda não tem os dois botões.
-* **Versões:** seção em Configurações, com a versão e a data de lançamento da Orynt API e do Orynt Web (pedido do usuário em 11 de outubro de 2026). Desde 10 de novembro de 2026 fica ao lado de "Aparência", em duas linhas, "API" e "Web", no formato do PrismaWeb (ver "Configurações e telas ocultas"). A versão do front vem de `window.__ORYNT_CONFIG__.versao` e, na falta dela, do `version` do `package.json`; a data de lançamento vem só de `window.__ORYNT_CONFIG__.dataLancamento`. A da API vem de `GET /sistema/versao`. Com dados simulados, a linha da API mostra "Simulada".
+* **Versões:** seção em Configurações, com a versão e a data de lançamento da Quorum API e do Quorum Web (pedido do usuário em 11 de outubro de 2026). Desde 10 de novembro de 2026 fica ao lado de "Aparência", em duas linhas, "API" e "Web", no formato do PrismaWeb (ver "Configurações e telas ocultas"). A versão do front vem de `window.__QUORUM_CONFIG__.versao` e, na falta dela, do `version` do `package.json`; a data de lançamento vem só de `window.__QUORUM_CONFIG__.dataLancamento`. A da API vem de `GET /sistema/versao`. Com dados simulados, a linha da API mostra "Simulada".
 
 ## Acesso (login)
 
@@ -57,7 +57,7 @@ de entrada e a paleta do produto muda.
 | Rota inicial | `/login` é a primeira tela. Sem login, qualquer outra rota leva a ela. |
 | Depois do login | O usuário vai direto para `/dashboard`, com ou sem conexão. Quem já está logado e abre `/login` também vai para lá. |
 | Autenticação | Fictícia nesta fase: um e-mail e uma senha de teste definidos no projeto, conferidos pelo simulador. Sem API. Desde 20 de outubro de 2026 as contas criadas em Administração › Usuários também entram, com a senha que a pessoa definiu pelo convite. A recuperação de senha tem tela e fluxo próprios, também simulados (ver "Recuperação de senha"). Não é apresentada como segura. |
-| Credenciais de teste | `demo@orynt.local` e `orynt-demo`, em `src/dados/simulacao/credenciaisDemonstracao.ts`, no README e na própria tela de login. |
+| Credenciais de teste | `demo@quorum.local` e `quorum-demo`, em `src/dados/simulacao/credenciaisDemonstracao.ts`, no README e na própria tela de login. |
 | Campos | E-mail e senha, ambos obrigatórios. A senha tem mostrar e ocultar. |
 | Validação | Campo vazio só é cobrado no envio; formato do e-mail, ao sair do campo; depois de um erro, a cada tecla. No envio, o foco vai ao primeiro campo com problema. |
 | Credenciais incorretas | Mensagem única, que não diz qual dos dois campos errou. O e-mail fica preenchido e a senha fica selecionada para ser redigitada. |
@@ -82,8 +82,8 @@ existe, para não servir de consulta a quem tenta descobrir contas.
 
 | # | Tema | Decisão |
 |---|---|---|
-| Q1 | Como o código chega na demonstração | Sem backend, nenhum e-mail é enviado. Um cartão "Caixa de entrada simulada", na própria tela, mostra o código quando o e-mail é o de demonstração (`demo@orynt.local`). Ele só existe com dados simulados e some com a API. |
-| Q2 | O que a troca faz na demonstração | A senha nova é conferida e descartada. O acesso continua sendo `orynt-demo`, e a tela diz isso antes e depois de salvar. |
+| Q1 | Como o código chega na demonstração | Sem backend, nenhum e-mail é enviado. Um cartão "Caixa de entrada simulada", na própria tela, mostra o código quando o e-mail é o de demonstração (`demo@quorum.local`). Ele só existe com dados simulados e some com a API. |
+| Q2 | O que a troca faz na demonstração | A senha nova é conferida e descartada. O acesso continua sendo `quorum-demo`, e a tela diz isso antes e depois de salvar. |
 | Q3 | Depois de trocar | Volta para `/login` com o e-mail preenchido, o foco na senha e o aviso de que a troca foi concluída. Não entra direto. |
 | Q4 | Regra da senha nova | De 8 a 128 caracteres, mais a confirmação. Não exige mistura de maiúsculas, números e símbolos. |
 | S1 | Colar o código | Colar preenche os seis dígitos de uma vez, mesmo com espaço, traço ou texto em volta, e a validação dispara sozinha ao completar o sexto dígito, digitado ou colado. Aprovada. |
@@ -141,7 +141,7 @@ Regras:
 * **Excluir:** pede confirmação. Excluir a conexão em uso deixa a aplicação sem conexão.
 * **Editar:** os mesmos campos do cadastro, com a senha opcional: em branco, a guardada continua valendo.
 * **Fechar o modal:** os campos digitados ficam para a próxima abertura, menos a senha, que é descartada. Durante uma tentativa, só "Cancelar" interrompe.
-* **Simulação:** a lista fica no `localStorage` em `orynt:simulacao:conexoes-salvas`, sem senha, e a tela de Configurações diz isso.
+* **Simulação:** a lista fica no `localStorage` em `quorum:simulacao:conexoes-salvas`, sem senha, e a tela de Configurações diz isso.
 
 ## Relatórios: Resumo
 
@@ -154,7 +154,7 @@ Dashboard responde "como o banco está agora?"; o Resumo responde "como foi o pe
 | Q2 | Período em andamento | Fica de fora. Hoje, esta semana e este mês não têm relatório; o "agora" é do Dashboard. |
 | Q3 | Conteúdo | Seis blocos: período, destaques em frases, quatro indicadores com a variação contra o período anterior, evolução do volume e do tempo médio com o pico marcado, divisão das execuções e do tempo por faixa de desempenho e as consultas que mais pesaram, com a variação do tempo médio de cada uma. |
 | Q4 | Período na URL | O endereço é sempre `/relatorios/resumo`, sem parâmetros (o usuário pediu a URL limpa). O período aberto fica no histórico do navegador: recarregar a página o mantém; abrir o endereço de novo começa no período mais recente. |
-| S1 | Imprimir | Botão "Imprimir", que abre a impressão do navegador. A folha sai sem menu, cabeçalho e controles, em tema claro, com a conexão e o momento em que foi gerada. Aprovada. Em 12 de outubro de 2026 o usuário pediu a folha personalizada: ela abre com a marca e o nome do Orynt, o nome da tela, o período, o período de comparação e a conexão, e cada página leva o slogan e a numeração no rodapé. A tela não muda de tema ao imprimir, e o arquivo é sugerido com o nome do relatório e do período. No mesmo dia o usuário apontou que o título do documento ficava solto no meio do topo da folha, escrito pelo navegador: o topo passou a ser da folha, sem a data e o título do navegador. A primeira página não repete nada acima do cabeçalho, e as seguintes levam o nome da tela e o período no canto esquerdo, no mesmo estilo do rodapé. |
+| S1 | Imprimir | Botão "Imprimir", que abre a impressão do navegador. A folha sai sem menu, cabeçalho e controles, em tema claro, com a conexão e o momento em que foi gerada. Aprovada. Em 12 de outubro de 2026 o usuário pediu a folha personalizada: ela abre com a marca e o nome do Quorum, o nome da tela, o período, o período de comparação e a conexão, e cada página leva o slogan e a numeração no rodapé. A tela não muda de tema ao imprimir, e o arquivo é sugerido com o nome do relatório e do período. No mesmo dia o usuário apontou que o título do documento ficava solto no meio do topo da folha, escrito pelo navegador: o topo passou a ser da folha, sem a data e o título do navegador. A primeira página não repete nada acima do cabeçalho, e as seguintes levam o nome da tela e o período no canto esquerdo, no mesmo estilo do rodapé. |
 | S2 | Atalho no Dashboard | Link no painel "Atividade das consultas" para o resumo de ontem (períodos de 1 h e 24 h), da semana passada (7 dias) ou do mês passado (30 dias). Aprovada. |
 | S3 | Copiar destaques | Botão "Copiar" no bloco de destaques, que leva as frases como texto, com o nome da conexão e o período. Aprovada. |
 
@@ -192,7 +192,7 @@ Regras:
 
 * **Blocos:** evolução, consultas, desempenho e indicadores, todos marcados ao abrir. Sem nenhum marcado, o botão de baixar fica desabilitado e a tela diz por quê.
 * **Arquivos:** CSV gera um arquivo por bloco; JSON e Markdown geram um arquivo só, com os blocos marcados na ordem do relatório.
-* **Nome do arquivo:** `orynt-resumo-<dia|semana|mes>-<primeiro dia>`, mais o bloco no CSV, mais `-demonstracao` quando os dados são fictícios.
+* **Nome do arquivo:** `quorum-resumo-<dia|semana|mes>-<primeiro dia>`, mais o bloco no CSV, mais `-demonstracao` quando os dados são fictícios.
 * **CSV:** UTF-8 com marca de ordem de bytes, linhas em CRLF, datas em `AAAA-MM-DD` e números sem separador de milhar. O texto que uma planilha leria como fórmula (começando por `=`, `+`, `-` ou `@`) sai com um apóstrofo na frente.
 * **JSON:** os mesmos nomes de campo do contrato da API, mais a conexão, o período, o momento em que foi gerado e `dadosDemonstrativos`.
 * **Markdown:** números no formato brasileiro, para leitura; o padrão dos números vale para o CSV e para a tabela copiada.
@@ -273,7 +273,7 @@ Regras:
 * **Modal de detalhes:** tipo de comando, desempenho, o SQL inteiro com "Copiar", o tempo mínimo, médio e máximo por execução, com a frase que compara a execução mais lenta com o tempo médio, e execuções, tempo total, % do tempo total e linhas por execução do período. O texto copiado é só o SQL, como no Dashboard.
 * **Percorrer no modal:** as setas seguem a ordem da lista filtrada e atravessam as páginas: depois da última consulta de uma página vem a primeira da seguinte, e a lista ao fundo acompanha, com a linha da consulta aberta em evidência. Param na primeira e na última consulta da lista. Ao fechar, o foco volta para a linha da consulta que estava aberta.
 * **Atalho da busca:** `/` só vale fora de um campo de texto e com o modal de detalhes e os menus fechados. Em telas de toque a tecla não é mostrada.
-* **Exportação:** um arquivo CSV, com todas as medidas, na ordenação da tela, no padrão escolhido ao exportar: brasileiro (`;` e vírgula decimal) ou internacional (`,` e ponto decimal). O padrão não muda o nome do arquivo. Nome: `orynt-consultas-<1h|24h|7d|30d>-<dia>`, mais `-filtradas` quando há filtro e `-demonstracao` quando os dados são fictícios. O SQL que uma planilha leria como fórmula sai com um apóstrofo na frente, e os dados fictícios levam a coluna "Origem dos dados".
+* **Exportação:** um arquivo CSV, com todas as medidas, na ordenação da tela, no padrão escolhido ao exportar: brasileiro (`;` e vírgula decimal) ou internacional (`,` e ponto decimal). O padrão não muda o nome do arquivo. Nome: `quorum-consultas-<1h|24h|7d|30d>-<dia>`, mais `-filtradas` quando há filtro e `-demonstracao` quando os dados são fictícios. O SQL que uma planilha leria como fórmula sai com um apóstrofo na frente, e os dados fictícios levam a coluna "Origem dos dados".
 * **URL:** sempre `/consultas/todas`, sem parâmetros. Período, busca, filtros, ordenação e página ficam no histórico do navegador, como nos Relatórios: recarregar a página os mantém; abrir o endereço de novo começa do zero.
 * **Sem conexão e demonstração:** o mesmo painel e o mesmo aviso "Dados demonstrativos" das outras telas; o modal de detalhes repete o aviso.
 * **Simulação:** a lista tem as 42 consultas que os indicadores já anunciavam. As execuções somam o total do Dashboard e as lentas são as mesmas do indicador.
@@ -315,7 +315,7 @@ Regras:
 * **Carregamento:** ao trocar de consulta ou de período, os blocos dão lugar na hora a um esqueleto com as molduras e os títulos no lugar; o seletor continua disponível. Ao trocar só o período, o SQL fica na tela.
 * **Sem execuções no período:** a tela diz que a consulta não foi executada e oferece os últimos 30 dias. Sem nenhuma consulta no período, sugere um período maior.
 * **Consulta que não existe mais:** a tela explica e oferece a que mais pesa no período.
-* **Exportação:** um arquivo CSV com uma linha por intervalo, sempre do mais antigo para o mais recente, qualquer que seja a ordenação da tela (início, execuções, tempo médio, tempo máximo), e o SQL em todas as linhas, para o arquivo continuar dizendo de que consulta é depois de renomeado. Nome: `orynt-historico-consulta-<1h|24h|7d|30d>-<dia>`, mais `-demonstracao` quando os dados são fictícios.
+* **Exportação:** um arquivo CSV com uma linha por intervalo, sempre do mais antigo para o mais recente, qualquer que seja a ordenação da tela (início, execuções, tempo médio, tempo máximo), e o SQL em todas as linhas, para o arquivo continuar dizendo de que consulta é depois de renomeado. Nome: `quorum-historico-consulta-<1h|24h|7d|30d>-<dia>`, mais `-demonstracao` quando os dados são fictícios.
 * **URL:** sempre `/consultas/historico`, sem parâmetros. A consulta e o período ficam no histórico do navegador, como nas outras telas. Ao trocar de conexão, a tela volta à consulta que mais pesa.
 * **Sem conexão e demonstração:** o mesmo painel e o mesmo aviso "Dados demonstrativos" das outras telas.
 * **Simulação:** os intervalos de cada consulta somam as execuções da Todas, o maior tempo máximo dos intervalos é o tempo máximo da consulta e os tempos médios, ponderados pelas execuções, dão o tempo médio dela. Cada consulta fictícia tem um comportamento ligado ao horário real (acompanha a carga, piora de madrugada, piora às segundas, ficou mais lenta há três dias ou é estável), para os quatro períodos contarem a mesma história.
@@ -373,7 +373,7 @@ quebrar nada), e se as materializadas estão atualizadas e quanto custa atualiz�
 | Q2 | Origem dos dados | `GET /objetos/visoes` devolve a lista inteira; a busca, os filtros e a ordem são feitos no navegador. |
 | Q3 | Ações sobre o banco | Só leitura. A tela não executa `REFRESH` nem nenhum outro comando. |
 | Q4 | Clique na visão | Abre o modal centralizado com setas no rodapé, como o detalhe de Consultas SQL › Todas. |
-| Q5 | Última atualização das materializadas | A API deduz pela última execução do `REFRESH` que o Orynt coletou; sem registro nos 30 dias, a tela diz "Sem registro". |
+| Q5 | Última atualização das materializadas | A API deduz pela última execução do `REFRESH` que o Quorum coletou; sem registro nos 30 dias, a tela diz "Sem registro". |
 | Q6 | Dependências | "Depende de" e "Usada por" no detalhe. |
 | Q7 | Ligação com Consultas SQL | O detalhe lista as consultas que leem a visão, com "Ver histórico" e "Ver plano", e o `REFRESH` da materializada, com "Ver histórico". |
 | S1 | Materializadas desatualizadas | Marcadas quando a última atualização tem mais de 24 horas ou não foi registrada nos 30 dias. Aprovada; o limite de 24 horas foi o do exemplo da descoberta. |
@@ -603,7 +603,7 @@ foram aprovadas.
 | # | Tema | Decisão |
 |---|---|---|
 | Q1 | Origem dos dados | `GET /usuarios/sessoes` devolve o retrato inteiro numa resposta só; a busca, os filtros e a ordem são feitos no navegador, como em Papéis. A lista é limitada pelo `max_connections`. |
-| Q2 | Ações sobre o banco | Só leitura: `pg_cancel_backend` e `pg_terminate_backend` aparecem como comandos prontos para copiar. O Orynt não executa nada no banco. |
+| Q2 | Ações sobre o banco | Só leitura: `pg_cancel_backend` e `pg_terminate_backend` aparecem como comandos prontos para copiar. O Quorum não executa nada no banco. |
 | Q3 | O que entra na lista | As sessões de cliente de todos os bancos do servidor, com o filtro de banco começando no banco da conexão. Os processos do servidor (replicação, autovacuum, checkpointer e os outros) ficam atrás da chave "Mostrar processos do servidor". |
 | Q4 | Texto da consulta | A API troca os literais por `$1`, como o `pg_stat_statements`, para os dados dos clientes não chegarem ao navegador. O `query_id` liga a consulta da sessão à lista de Consultas SQL. |
 | Q5 | Atualização | Um retrato tirado num instante, com "Atualizar" e uma atualização automática opcional a cada 10 segundos, que pausa com a aba oculta ou com um detalhe aberto. |
@@ -624,7 +624,7 @@ Regras:
   existe, os PIDs que a bloqueiam e os bloqueios que ela segura ou espera. A resposta traz o instante em que foi
   gerada, o banco da conexão, o `max_connections`, o `idle_in_transaction_session_timeout` do servidor e, para
   cada papel com sessão, o limite, as configurações próprias e quantas vezes a API o viu parado numa transação
-  por 5 min ou mais em 30 dias. A sessão do próprio Orynt vem marcada.
+  por 5 min ou mais em 30 dias. A sessão do próprio Quorum vem marcada.
 * **Conexões:** o resumo conta as sessões de cliente e as de replicação, o mesmo número das conexões ativas do
   Dashboard e da soma das sessões de Papéis. Os outros processos do servidor não contam.
 * **Situação de cada sessão**, do mais urgente ao menos urgente, e uma sessão pode ter várias: "Bloqueando" quando
@@ -632,13 +632,13 @@ Regras:
   30 s ou mais; "Transação parada" quando está ociosa com uma transação aberta há 5 min ou mais; "Consulta longa" quando a consulta
   roda há 5 min ou mais sem esperar bloqueio; "Transação longa" quando a transação está aberta há 30 min ou mais,
   o que segura o VACUUM em todas as tabelas. Os tempos são medidos a partir do instante da resposta, nunca do
-  relógio do navegador. A sessão do Orynt e os processos do servidor nunca são apontados.
+  relógio do navegador. A sessão do Quorum e os processos do servidor nunca são apontados.
 * **Resumo:** as conexões sobre o `max_connections`, com a barra de ocupação do Dashboard; as sessões de cliente
   por estado (ativa, esperando, ociosa em transação, ociosa); o instante do retrato, "Atualizar" e a chave da
   atualização automática. Ao lado, as sessões por aplicação e por origem (S3), as cinco maiores de cada.
 * **Cadeias de bloqueio:** a sessão que bloqueia na raiz e, abaixo dela, as que esperam, com o papel, o estado, a
   consulta e há quanto tempo cada uma está assim. Cada sessão abre o detalhe.
-* **Lista:** o PID com o selo "Orynt" na sessão do Orynt, e embaixo o papel, a aplicação e o banco quando não é o
+* **Lista:** o PID com o selo "Quorum" na sessão do Quorum, e embaixo o papel, a aplicação e o banco quando não é o
   da conexão; a situação mais urgente, com "e mais 1 ponto"; o estado e, embaixo, o evento de espera; a consulta,
   em até duas linhas; há quanto tempo está no estado; há quanto tempo a transação está aberta. Ordem inicial pela
   situação mais urgente e, depois, pelo maior tempo no estado; dá para ordenar pelo PID, pelo tempo no estado e
@@ -655,8 +655,8 @@ Regras:
 * **Comandos:** a consulta ativa pede `pg_cancel_backend(pid)`, que interrompe só a consulta; a sessão ociosa em
   transação, a que bloqueia parada e a transação longa parada pedem `pg_terminate_backend(pid)`, que encerra a
   sessão e desfaz a transação. Cada um vem com o cuidado que pede, e com um filtro de situação "Copiar os N
-  comandos" copia os da lista filtrada, um por linha (S1). A sessão do Orynt nunca recebe comando.
-* **Detalhe:** PID, papel, aplicação e selos (tipo, estado, "Orynt", situações, demonstração); os avisos em frases;
+  comandos" copia os da lista filtrada, um por linha (S1). A sessão do Quorum nunca recebe comando.
+* **Detalhe:** PID, papel, aplicação e selos (tipo, estado, "Quorum", situações, demonstração); os avisos em frases;
   os comandos, com "Copiar"; a linha do tempo (início da sessão, da transação, da consulta e do estado atual até
   o retrato); a consulta, com "Copiar", "Ver plano" e "Ver histórico" quando ela está em Consultas SQL; quem ela
   bloqueia e por quem espera, que abrem a outra sessão; os bloqueios que segura e espera; a conexão (papel, que
@@ -771,8 +771,8 @@ Regras:
 
 ## Usuários e permissões: administração e Alterações
 
-Pedido pelo usuário em 20 de outubro de 2026: gerenciar os papéis pelo Orynt (criar, alterar, excluir, listar, GRANT
-e REVOKE). Até aqui, Papéis e Permissões só liam o banco e mostravam os comandos para copiar; desde esta data o Orynt
+Pedido pelo usuário em 20 de outubro de 2026: gerenciar os papéis pelo Quorum (criar, alterar, excluir, listar, GRANT
+e REVOKE). Até aqui, Papéis e Permissões só liam o banco e mostravam os comandos para copiar; desde esta data o Quorum
 executa, nessas duas telas, os comandos de papéis e de permissões, sempre depois de uma revisão. As outras telas
 (Objetos do banco, Sessões, Consultas SQL) continuam só lendo. As decisões foram as recomendadas na descoberta, e as
 seis sugestões foram aprovadas.
@@ -789,7 +789,7 @@ seis sugestões foram aprovadas.
 | Q8 | O que a conexão não pode | O botão fica bloqueado, com o motivo, calculado pelo papel da conexão (superusuário, CREATEROLE com ADMIN, dono ou herdeiro do dono, WITH GRANT OPTION, quem concedeu). A API continua sendo a palavra final, e a recusa vira frase. |
 | Q9 | Proteções | Não dá para excluir o papel da conexão nem o criado na instalação, nem renomear o papel da conexão. Avisa ao tirar o próprio LOGIN ou CREATEROLE. |
 | Q10 | Sessões ao excluir | Avisa quantas há e oferece encerrá-las na mesma transação, desmarcado por padrão. NOLOGIN não encerra as sessões abertas. |
-| S1 | Histórico | Tela Usuários e permissões › Alterações: cada alteração feita pelo Orynt, aplicada ou recusada, com a conta, o papel da conexão, o banco, quando, os comandos e a resposta do banco. Aprovada. |
+| S1 | Histórico | Tela Usuários e permissões › Alterações: cada alteração feita pelo Quorum, aplicada ou recusada, com a conta, o papel da conexão, o banco, quando, os comandos e a resposta do banco. Aprovada. |
 | S2 | Desfazer | A notificação de sucesso e o detalhe do histórico oferecem o comando inverso, que passa pela revisão. Excluir e trocar a senha não têm desfazer. Aprovada. |
 | S3 | Efeito antes de confirmar | A revisão diz o que muda no acesso de cada papel, junta quem ganha ou perde o mesmo e avisa o que continua por outro caminho. Aprovada. |
 | S4 | Modelos de papel | Em branco, Grupo de leitura, Usuário de aplicação e Leitura de um esquema. Aprovada. |
@@ -820,17 +820,17 @@ Regras:
   (aplicadas, desfeitas, recusadas) e de papel, atalho "N recusadas pelo banco", 15 por página e detalhe com as
   setas, os comandos, a falha com o SQLSTATE e os vínculos entre uma alteração e a que a desfez. A URL é sempre
   `/usuarios-e-permissoes/alteracoes`, com os filtros no histórico do navegador.
-* **Simulação:** as alterações ficam no `localStorage` (`orynt:simulacao:alteracoes`), por conexão, sem senha nem
+* **Simulação:** as alterações ficam no `localStorage` (`quorum:simulacao:alteracoes`), por conexão, sem senha nem
   verificador, e são reaplicadas sobre os dados gerados a cada leitura, em Papéis, Permissões, Sessões e nos donos de
   Tabelas, Views e Funções. As sessões de um papel excluído vão para `loja_app`, para a soma seguir igual às
   conexões ativas do Dashboard. O simulador valida como o PostgreSQL e recusa com o SQLSTATE: papel que já existe,
   falta de permissão, dependências sem herdeiro, ciclo de grupos, excluir ou renomear o papel da conexão.
-  `oryntSimulacao.restaurarPapeis()` volta ao início e `oryntSimulacao.recusarAlteracoes()` recusa tudo (`false`
+  `quorumSimulacao.restaurarPapeis()` volta ao início e `quorumSimulacao.recusarAlteracoes()` recusa tudo (`false`
   desliga).
 
 ## Administração: Usuários e Auditoria
 
-Pedido pelo usuário em 20 de outubro de 2026: uma área para o administrador gerenciar as contas do Orynt (quem entra
+Pedido pelo usuário em 20 de outubro de 2026: uma área para o administrador gerenciar as contas do Quorum (quem entra
 na aplicação, não os papéis do PostgreSQL, que continuam em Usuários e permissões), com as permissões de cada conta,
 e uma tela de auditoria do que cada conta acessou e fez. Os dados continuam no simulador do front ("por enquanto
 deixa os dados mocados pelo front, iremos fazer a api mais tarde"), que faz o papel do servidor também na
@@ -842,7 +842,7 @@ na descoberta.
 | Q1 | Perfil e permissões | Três perfis (Leitor, Analista, Administrador) trazem um conjunto de permissões, e cada permissão pode ser concedida ou revogada à parte. A conta que foge do perfil leva o selo "Personalizado" e "Voltar ao do perfil". |
 | Q2 | Catálogo | Permissões reais por módulo, as que o servidor consegue fazer valer: ver o dashboard, ver os relatórios, ver as consultas, ver os objetos, ver papéis, sessões e permissões do banco, alterar papéis do banco, conceder e revogar no banco, conectar a bancos, gerenciar usuários e ver a auditoria. |
 | Q3 | Senha inicial | Convite: a pessoa recebe um link e define a própria senha. O administrador nunca conhece a senha. O convite vale 7 dias e é de uso único. |
-| Q4 | Contas criadas entram | Sim. O simulador guarda só o hash (PBKDF2-SHA-256, 210.000 iterações, com sal) em `orynt:simulacao:contas`. |
+| Q4 | Contas criadas entram | Sim. O simulador guarda só o hash (PBKDF2-SHA-256, 210.000 iterações, com sal) em `quorum:simulacao:contas`. |
 | Q5 | Excluir | Permitido, com o e-mail digitado. A auditoria guarda o nome e o e-mail de cada evento e não perde nada; as conexões salvas da conta são apagadas; o histórico de Alterações continua. |
 | Q6 | Branch | A ORY-14 foi fechada (PR #12) e a área entrou na ORY-15. |
 | Q7 | Acesso a telas | Um evento por tela aberta, não por troca de filtro ou de página. |
@@ -869,8 +869,8 @@ Regras:
   usuários não pode ser desativada, excluída nem perder a permissão; a conta de demonstração, criada na
   instalação, não pode ser desativada nem excluída; não se encerram as sessões da própria conta pela Administração
   ("Sair" faz isso). Os botões ficam visíveis e bloqueados, com o motivo.
-* **Usuários de banco e contas do Orynt são coisas separadas:** a conta do Orynt decide o que a pessoa pode fazer no
-  Orynt; o papel da conexão decide o que o banco aceita. Papéis e Permissões exigem as duas coisas: a revisão de
+* **Usuários de banco e contas do Quorum são coisas separadas:** a conta do Quorum decide o que a pessoa pode fazer no
+  Quorum; o papel da conexão decide o que o banco aceita. Papéis e Permissões exigem as duas coisas: a revisão de
   uma alteração diz qual permissão da conta falta, e os botões avisam antes.
 * **Situação da conta:** decidida no front, nesta ordem: Desativada, Bloqueada, Convite pendente, Convite expirado,
   Ativa. "Sem acesso há 30 dias" é um atalho de atenção, contado da criação quando a pessoa nunca entrou.
@@ -885,10 +885,10 @@ Regras:
 * **Caixa de entrada simulada:** o link do convite aparece no detalhe da conta pendente, só na memória da aba. Ele
   abre `/ativar-conta#convite=…`, que fica fora do login e funciona com outra conta aberta; o token sai do endereço
   assim que é lido.
-* **Simulação:** as contas e as tentativas de login ficam em `orynt:simulacao:contas` e
-  `orynt:simulacao:tentativas-de-login`, a auditoria em `orynt:simulacao:auditoria` (os 5.000 eventos mais
+* **Simulação:** as contas e as tentativas de login ficam em `quorum:simulacao:contas` e
+  `quorum:simulacao:tentativas-de-login`, a auditoria em `quorum:simulacao:auditoria` (os 5.000 eventos mais
   recentes) e as conexões salvas passaram a ser por conta (a lista antiga foi para a conta de demonstração).
-  `oryntSimulacao.restaurarAdministracao()` volta ao início, só com a conta de demonstração.
+  `quorumSimulacao.restaurarAdministracao()` volta ao início, só com a conta de demonstração.
 
 ## Revisão de interface (20 de outubro de 2026)
 
@@ -899,7 +899,7 @@ Pedida pelo usuário: composição de cada tela, espaços vazios, modais e a ár
 * **Exportação:** a prévia acompanha a altura de "O que exportar" e mostra até 24 linhas de cada arquivo.
 * **Histórico, Por intervalo:** a coluna de execuções vira uma barra larga, e a hora deixa de ocupar metade da tabela.
 * **Comparação de planos:** os dois planos lado a lado têm a mesma altura.
-* **Usuários do Orynt:** as permissões do formulário e do detalhe viram uma lista só, com o grupo à esquerda e uma linha por permissão, e a origem (do perfil, fora do perfil, concedida à parte, revogada do perfil) à direita; o selo "Concedida"/"Negada", que repetia a caixa marcada, sai. O detalhe da conta deixa de repetir o e-mail no topo.
+* **Usuários do Quorum:** as permissões do formulário e do detalhe viram uma lista só, com o grupo à esquerda e uma linha por permissão, e a origem (do perfil, fora do perfil, concedida à parte, revogada do perfil) à direita; o selo "Concedida"/"Negada", que repetia a caixa marcada, sai. O detalhe da conta deixa de repetir o e-mail no topo.
 * **Planos de execução:** "Mudanças de plano" termina na mesma linha do detalhe da etapa.
 * **Sessões, cadeias de bloqueio:** cada cadeia abre com uma frase (quantas sessões, em quantos níveis, a espera mais longa), e cada sessão mostra o que espera e de quem, o que segura e o tempo, alinhado à direita.
 * **Cabeçalho das telas:** a descrição ocupa uma linha ao lado das ações nas telas largas, e trocar entre uma tela curta e uma longa não desloca mais o conteúdo para o lado.
@@ -959,9 +959,9 @@ Pedido pelo usuário no mesmo dia, depois do redesenho das composições.
   da recuperação e do convite (sem elas os fluxos não terminam), o painel de cenários, que só existe em
   desenvolvimento, e a marca dentro dos arquivos exportados e do texto copiado ("Origem dos dados", `-demonstracao`
   no nome, `dadosDemonstrativos` no JSON, "(dados demonstrativos)" nos destaques), para que um arquivo com números
-  fictícios não passe por real fora do Orynt. Nenhuma notificação diz que uma alteração rodou num banco quando a
+  fictícios não passe por real fora do Quorum. Nenhuma notificação diz que uma alteração rodou num banco quando a
   conexão é simulada.
-* **Dicas:** toda informação que aparecia no `title` do navegador vira a dica do Orynt (`Dica`): mesma aparência
+* **Dicas:** toda informação que aparecia no `title` do navegador vira a dica do Quorum (`Dica`): mesma aparência
   nos dois temas, com seta, título opcional, posição que não sai da tela e troca de lado quando falta espaço,
   abertura com o mouse depois de uma pequena espera (sem espera ao passar de uma dica para outra), com o foco do
   teclado e com um toque nos textos que não são botões, e fechamento com Esc, ao rolar ou ao tocar fora. Os nomes
@@ -1013,16 +1013,22 @@ pontos), e a escolhida, entre quatro propostas, foi o terminal psql.
   pela grade; no celular os pulsos somem. Com movimento reduzido, o terminal já aparece completo e o fundo fica
   parado.
 * **404:** o terminal procura o endereço na tabela de telas, devolve `(0 linhas)` e, quando há uma tela parecida
-  com o endereço entre as que a conta pode abrir, mostra "DICA: você quis dizer …?", e o botão principal abre essa
+  com o endereço entre as que a conta pode abrir, mostra "DICA: Você quis dizer …?", e o botão principal abre essa
   tela. A semelhança tolera erros de digitação, acentos, maiúsculas, barras a mais e o grupo que faltou. Sem
   login não há sugestão e a ação é ir para a tela de login.
 * **403:** a página "Sem acesso a esta tela" ocupa a página inteira, como a 404, no lugar do menu e do
   cabeçalho. O terminal tenta ler a tabela da área da tela e recebe "permissão negada". A mensagem não diz qual
-  permissão falta: diz a tela, que quem administra o Orynt pode liberar o acesso e que a tentativa ficou
+  permissão falta: diz a tela, que quem administra o Quorum pode liberar o acesso e que a tentativa ficou
   registrada na auditoria, o que continua valendo. Continua valendo também que a tela some do menu.
-* **Falha geral:** quando o Orynt quebra fora de uma tela, o terminal mostra `FATAL` e a conexão perdida, ou
-  `ERRO` e a explicação da versão nova ou da rede quando uma parte do Orynt não chegou; a ação é "Recarregar a
+* **Falha geral:** quando o Quorum quebra fora de uma tela, o terminal mostra `FATAL` e a conexão perdida, ou
+  `ERRO` e a explicação da versão nova ou da rede quando uma parte do Quorum não chegou; a ação é "Recarregar a
   página". A falha de uma tela só continua dentro do shell, com o menu funcionando.
+* **Revisão de 3 de dezembro de 2026, a pedido do usuário:** os títulos terminam em ponto de exclamação ("Página
+  não encontrada!", "Sem acesso a esta tela!", "O Quorum parou de funcionar!"); o sobretítulo virou um selo maior,
+  vermelho na 403 e na falha; a barra do terminal diz "psql (quorum)", sem o ponto médio; as mensagens depois de
+  `ERRO:`, `DETALHE:`, `DICA:` e `FATAL:` começam com maiúscula; o `WHERE` fica alinhado com o `SELECT`; na falha,
+  "Falha ao montar a tela!" e "A conexão com o Quorum foi perdida. Tentando reiniciar: falhou." formam uma linha
+  só; e o espaço acima da marca é igual ao espaço abaixo do cartão.
 
 ## Backup
 
@@ -1042,7 +1048,7 @@ Pedido pelo usuário em 30 de outubro de 2026: um módulo para fazer e acompanha
 | Q10 | Excluir uma conexão com agendamentos | A confirmação lista os agendamentos, que ficam desativados e marcados "Sem conexão". O histórico é mantido. Vale também para a exclusão em Configurações. |
 | Q11 | Permissão | Uma só, `BACKUP_GERENCIAR`, do perfil Administrador. Exige `CONEXOES_USAR`. |
 | S1 | Retenção | **Revogada** com o backup local: o site não apaga arquivos do computador de ninguém. |
-| Q12 | Agendamentos | Viram lembretes (escolha do usuário): na hora prevista, com o Orynt aberto, o cartão avisa e a pessoa confirma o início. Com o site fechado, nada roda, e o agendamento aparece como atrasado, com "Fazer agora". |
+| Q12 | Agendamentos | Viram lembretes (escolha do usuário): na hora prevista, com o Quorum aberto, o sino de avisos do cabeçalho mostra o lembrete (desde 3 de dezembro de 2026, a pedido do usuário; antes era o cartão de backups) e a pessoa confirma o início no modal dele. Com o site fechado, nada roda, e o agendamento aparece como atrasado, com "Fazer agora". |
 | Q13 | Conta | Login e `BACKUP_GERENCIAR` continuam (escolha do usuário). Nenhum arquivo fica ligado à conta: ela guarda só as conexões salvas e o registro do histórico. |
 | S4 | Próximos lembretes | Aprovada. O formulário e o detalhe do agendamento mostram as 3 próximas datas. |
 | S5 | Alerta de proteção | Aprovada. Quando o último backup falha ou um agendamento atrasa, um ponto de atenção aparece no Resumo e, recolhido, no Dashboard, só para quem tem a permissão. O atraso oferece "Fazer agora". |
@@ -1073,7 +1079,7 @@ no lugar das miniaturas da interface.
 
 | # | Tema | Decisão |
 |---|---|---|
-| Q1 | Onde a escolha fica | Na conta do Orynt, pela API (`GET` e `PUT /conta/telas-ocultas`). Vale em qualquer navegador. O simulador guarda a lista por conta em `orynt:simulacao:telas-ocultas`. |
+| Q1 | Onde a escolha fica | Na conta do Quorum, pela API (`GET` e `PUT /conta/telas-ocultas`). Vale em qualquer navegador. O simulador guarda a lista por conta em `quorum:simulacao:telas-ocultas`. |
 | Q2 | Quais telas | As 17 telas de Relatórios, Consultas SQL, Backup, Objetos do banco e Usuários e permissões, mais Usuários e Auditoria da Administração. Dashboard e Configurações nunca saem do menu. |
 | Q3 | Telas sem permissão | Não aparecem no painel, que mostra só o que o menu poderia mostrar. |
 | Q4 | Endereço de uma tela oculta | Abre, dentro do shell, "Esta tela está oculta", com "Mostrar de novo" e "Ir para o Dashboard" ("Abrir Configurações" para quem não vê o Dashboard). Não redireciona. |

@@ -57,10 +57,10 @@ export default function PaginaBackupAgendamentos() {
     setAlternando(agendamento.id);
     try {
       await servicoBackup.alternarAgendamento(agendamento.id, ativo);
-      notificacoes.sucesso(ativo ? 'Agendamento ativado.' : 'Agendamento desativado.', agendamento.nome);
+      notificacoes.sucesso(`${ativo ? 'Agendamento ativado' : 'Agendamento desativado'}: ${agendamento.nome}!`);
       setVersao((atual) => atual + 1);
     } catch (erro) {
-      notificacoes.erro('Não foi possível mudar o agendamento.', descreverFalha(erro));
+      notificacoes.erro('Não foi possível mudar o agendamento!', descreverFalha(erro));
     } finally {
       setAlternando(null);
     }
@@ -71,10 +71,10 @@ export default function PaginaBackupAgendamentos() {
     setExcluindo(true);
     try {
       await servicoBackup.excluirAgendamento(exclusao.agendamento.id);
-      notificacoes.sucesso('Agendamento excluído.', exclusao.agendamento.nome);
+      notificacoes.sucesso(`Agendamento excluído: ${exclusao.agendamento.nome}!`);
       setVersao((atual) => atual + 1);
     } catch (erro) {
-      notificacoes.erro('Não foi possível excluir o agendamento.', descreverFalha(erro));
+      notificacoes.erro('Não foi possível excluir o agendamento!', descreverFalha(erro));
     } finally {
       setExcluindo(false);
       setExclusao({ ...exclusao, aberta: false });
@@ -103,7 +103,7 @@ export default function PaginaBackupAgendamentos() {
     <>
       <CabecalhoPagina
         titulo="Agendamentos"
-        descricao="Lembretes de backup. Na hora prevista, com o Orynt aberto, você recebe um aviso e confirma o início. Com o site fechado, nada roda."
+        descricao="Lembretes de backup. Na hora prevista, com o Quorum aberto, você recebe um aviso e confirma o início. Com o site fechado, nada roda."
         acoes={
           semConexoes ? undefined : (
             <Botao icone={Plus} onClick={() => abrirNovo('DIARIA')}>
@@ -121,7 +121,7 @@ export default function PaginaBackupAgendamentos() {
                 <EstadoVazio
                   icone={CalendarClock}
                   titulo="Nenhum agendamento ainda"
-                  descricao={semConexoes ? 'Cadastre uma conexão PostgreSQL para poder agendar backups.' : 'Crie um lembrete para o Orynt avisar quando for a hora de fazer o backup.'}
+                  descricao={semConexoes ? 'Cadastre uma conexão PostgreSQL para poder agendar backups.' : 'Crie um lembrete para o Quorum avisar quando for a hora de fazer o backup.'}
                   acao={
                     semConexoes ? (
                       <Botao icone={Plus} onClick={() => setCadastro((atual) => ({ vez: atual.vez + 1, aberto: true }))}>
@@ -166,7 +166,7 @@ export default function PaginaBackupAgendamentos() {
         <DialogoConfirmacao
           aberto={exclusao.aberta}
           titulo={`Excluir ${exclusao.agendamento.nome}?`}
-          descricao="O Orynt deixa de avisar. Os backups já feitos continuam no histórico, e os arquivos no seu computador não são afetados."
+          descricao="O Quorum deixa de avisar. Os backups já feitos continuam no histórico, e os arquivos no seu computador não são afetados."
           textoConfirmar="Excluir"
           destrutivo
           carregando={excluindo}
@@ -196,7 +196,7 @@ export default function PaginaBackupAgendamentos() {
           aoSalvar={(salva) => {
             guardarSalva(salva);
             setCadastro((atual) => ({ ...atual, aberto: false }));
-            notificacoes.sucesso('Conexão salva.', salva.nome);
+            notificacoes.sucesso(`Conexão salva: ${salva.nome}!`);
           }}
         />
       ) : null}

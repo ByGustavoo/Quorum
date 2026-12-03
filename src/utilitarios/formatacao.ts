@@ -100,18 +100,12 @@ export function formatarPercentual(valor: number): string {
   return `${formatarDecimal(valor, 1)}%`;
 }
 
-export function formatarVariacao(valor: number): string {
-  const sinal = valor > 0 ? '+' : valor < 0 ? SINAL_DE_MENOS : '';
-  return `${sinal}${formatarDecimal(Math.abs(valor), 1)}%`;
-}
-
-export function formatarComSinal(valor: number, formatar: (absoluto: number) => string): string {
-  const sinal = valor > 0 ? '+' : valor < 0 ? SINAL_DE_MENOS : '';
-  return `${sinal}${formatar(Math.abs(valor))}`;
+export function sinalDe(valor: number): string {
+  return valor > 0 ? '+' : valor < 0 ? SINAL_DE_MENOS : '';
 }
 
 export function formatarPontosPercentuais(valor: number): string {
-  return `${formatarComSinal(valor, (absoluto) => formatarDecimal(absoluto, 1))} p.p.`;
+  return `${formatarDecimal(valor, 1)} p.p.`;
 }
 
 export function formatarHorario(instante: string): string {

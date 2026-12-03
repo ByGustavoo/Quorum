@@ -35,7 +35,7 @@ export function LinhaDoTempoAuditoria({ eventos, geradoEm, idAberto, aoAbrir }: 
     <LinhaDoTempo
       itens={eventos}
       agora={new Date(geradoEm)}
-      rotulo="Eventos registrados no Orynt, do mais recente ao mais antigo"
+      rotulo="Eventos registrados no Quorum, do mais recente ao mais antigo"
       atributo="evento"
       idAberto={idAberto}
       chave={(evento) => evento.id}

@@ -298,7 +298,7 @@ export function contaComoConexao(sessao: SessaoDTO): boolean {
 }
 
 export function apontavel(sessao: SessaoDTO): boolean {
-  return sessao.tipo === 'CLIENTE' && !sessao.doOrynt;
+  return sessao.tipo === 'CLIENTE' && !sessao.doQuorum;
 }
 
 export function sessoesQueEsperam(sessao: SessaoDTO, sessoes: SessaoDTO[]): SessaoDTO[] {
@@ -452,7 +452,7 @@ function compararPid(a: SessaoDTO, b: SessaoDTO): number {
 function pesoDaUrgencia(sessao: SessaoDTO, sessoes: SessaoDTO[], contexto: ContextoDasSessoes): number {
   const [principal] = situacoesDaSessao(sessao, sessoes, contexto);
   if (principal) return situacoesSessao.length - situacoesSessao.indexOf(principal) + 1;
-  return sessao.tipo === 'CLIENTE' && !sessao.doOrynt ? 1 : 0;
+  return sessao.tipo === 'CLIENTE' && !sessao.doQuorum ? 1 : 0;
 }
 
 function chaveDeTempo(sessao: SessaoDTO, ordenacao: 'TEMPO_NO_ESTADO' | 'TRANSACAO', contexto: ContextoDasSessoes): number | null {
@@ -818,16 +818,16 @@ export function avisosDaSessao(sessao: SessaoDTO, sessoes: SessaoDTO[], contexto
     tom: tomDaSituacaoSessao(situacao),
     texto: fraseDaSituacaoSessao(situacao, sessao, sessoes, contexto),
   }));
-  if (sessao.doOrynt) {
+  if (sessao.doQuorum) {
     avisos.push({
       tom: 'info',
-      texto: 'É a sessão com que o Orynt tirou este retrato. Ela nunca é apontada e não recebe comando.',
+      texto: 'É a sessão com que o Quorum tirou este retrato. Ela nunca é apontada e não recebe comando.',
     });
   }
   if (sessao.tipo === 'REPLICACAO') {
     avisos.push({
       tom: 'info',
-      texto: 'É a conexão de uma réplica. Encerrá-la interrompe a replicação até a réplica reconectar, por isso o Orynt não oferece comando para ela.',
+      texto: 'É a conexão de uma réplica. Encerrá-la interrompe a replicação até a réplica reconectar, por isso o Quorum não oferece comando para ela.',
     });
   }
   return avisos;
@@ -835,13 +835,13 @@ export function avisosDaSessao(sessao: SessaoDTO, sessoes: SessaoDTO[], contexto
 
 function explicacaoDoCancelamento(sessao: SessaoDTO, sessoes: SessaoDTO[]): string {
   const libera = sessoesQueEsperam(sessao, sessoes).length > 0 ? ' Se a consulta segura bloqueios fora de uma transação, eles saem com ela.' : '';
-  return `Interrompe só a consulta em andamento: a sessão continua aberta e a aplicação recebe o erro “canceling statement due to user request”. Dentro de uma transação, a transação fica abortada até a aplicação desfazê-la.${libera} O Orynt não executa nada no banco.`;
+  return `Interrompe só a consulta em andamento: a sessão continua aberta e a aplicação recebe o erro “canceling statement due to user request”. Dentro de uma transação, a transação fica abortada até a aplicação desfazê-la.${libera} O Quorum não executa nada no banco.`;
 }
 
 function explicacaoDoEncerramento(sessao: SessaoDTO, sessoes: SessaoDTO[]): string {
   const esperando = todasQueEsperam(sessao, sessoes).length;
   const libera = esperando > 0 ? ` Libera ${esperando === 1 ? 'a sessão que espera' : `as ${quantasSessoes(esperando)} que esperam`} por ela.` : '';
-  return `Encerra a sessão e desfaz a transação aberta, o que solta os bloqueios que ela segura.${libera} A aplicação perde a conexão e precisa reconectar; o que a transação fez e não confirmou se perde. O Orynt não executa nada no banco.`;
+  return `Encerra a sessão e desfaz a transação aberta, o que solta os bloqueios que ela segura.${libera} A aplicação perde a conexão e precisa reconectar; o que a transação fez e não confirmou se perde. O Quorum não executa nada no banco.`;
 }
 
 function comandoDeCancelar(sessao: SessaoDTO, sessoes: SessaoDTO[]): ComandoDaSessao {
@@ -932,7 +932,7 @@ export function descreverBloqueio(bloqueio: BloqueioDTO): string {
 }
 
 export function descreverSessao(sessao: SessaoDTO): string {
-  if (sessao.tipo === 'CLIENTE') return sessao.doOrynt ? 'Sessão do próprio Orynt.' : 'Sessão de cliente.';
+  if (sessao.tipo === 'CLIENTE') return sessao.doQuorum ? 'Sessão do próprio Quorum.' : 'Sessão de cliente.';
   if (sessao.tipo === 'REPLICACAO') return 'Conexão de replicação.';
   return `Processo do servidor: ${sessao.processo}.`;
 }

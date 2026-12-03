@@ -1,10 +1,10 @@
-export const NOME_APLICACAO = 'Orynt';
+export const NOME_APLICACAO = 'Quorum';
 export const SLOGAN_APLICACAO = 'Toda lentidão tem uma origem.';
-export const DESCRICAO_DA_MARCA = 'Monitoramento de PostgreSQL';
+export const DESCRICAO_DA_MARCA = 'Gestão de Bancos de Dados';
 export const DESCRICAO_APLICACAO =
-  'Acompanhe o seu PostgreSQL e siga o caminho de um número fora do normal até a consulta que o causou.';
+  'Acompanhe os seus bancos de dados e siga o caminho de um número fora do normal até a consulta que o causou.';
 
-export const PREFIXO_ARMAZENAMENTO = 'orynt:';
+export const PREFIXO_ARMAZENAMENTO = 'quorum:';
 export const CHAVE_TEMA = `${PREFIXO_ARMAZENAMENTO}tema`;
 export const CHAVE_MENU_RECOLHIDO = `${PREFIXO_ARMAZENAMENTO}menu-recolhido`;
 

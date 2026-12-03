@@ -67,7 +67,7 @@ describe('solicitarRecuperacao', () => {
     pedir(EMAIL_SEM_CONTA);
     expect(lerCaixaEntradaSimulada()).toMatchObject({ destinatario: EMAIL_SEM_CONTA, codigo: null });
 
-    pedir(' Demo@Orynt.local ');
+    pedir(' Demo@Quorum.local ');
     expect(lerCaixaEntradaSimulada()?.codigo).toMatch(/^\d{6}$/);
   });
 

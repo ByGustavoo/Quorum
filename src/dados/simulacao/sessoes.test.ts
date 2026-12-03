@@ -43,13 +43,13 @@ describe('gerarSessoes', () => {
     }
   });
 
-  it('marca uma única sessão como a do Orynt, do papel da conexão, sem nenhuma situação', () => {
+  it('marca uma única sessão como a do Quorum, do papel da conexão, sem nenhuma situação', () => {
     for (const usuario of ['postgres', 'loja_app', 'ana_dev']) {
       const origem = gerarSessoes(agora, { ...conexao, usuario });
-      const doOrynt = origem.sessoes.filter((sessao) => sessao.doOrynt);
-      expect(doOrynt).toHaveLength(1);
-      expect(doOrynt[0]?.papel).toBe(usuario);
-      expect(situacoes(doOrynt[0] as SessaoDTO, origem)).toEqual([]);
+      const doQuorum = origem.sessoes.filter((sessao) => sessao.doQuorum);
+      expect(doQuorum).toHaveLength(1);
+      expect(doQuorum[0]?.papel).toBe(usuario);
+      expect(situacoes(doQuorum[0] as SessaoDTO, origem)).toEqual([]);
     }
   });
 

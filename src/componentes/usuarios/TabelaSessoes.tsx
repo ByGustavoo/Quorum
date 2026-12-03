@@ -23,7 +23,7 @@ import {
 import type { ContextoDasSessoes } from '@/regras/sessoes';
 import { formatarNumero, pluralizar } from '@/utilitarios/formatacao';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
-import { SeloEstadoSessao, SeloOrynt, SeloSituacaoSessao } from './SeloSituacaoSessao';
+import { SeloEstadoSessao, SeloQuorum, SeloSituacaoSessao } from './SeloSituacaoSessao';
 import proprios from './TabelaSessoes.module.css';
 
 interface OrdenacaoDaTabelaProps {
@@ -133,7 +133,7 @@ function detalheDaSessao(sessao: SessaoDTO, contexto: ContextoDasSessoes): strin
 
 function CelulaSituacao({ sessao, todas, contexto }: { sessao: SessaoDTO; todas: SessaoDTO[]; contexto: ContextoDasSessoes }) {
   const [principal, ...outras] = situacoesDaSessao(sessao, todas, contexto);
-  if (!principal) return <span className={estilos.secundario}>{sessao.tipo === 'CLIENTE' && !sessao.doOrynt ? 'Sem alerta' : 'Não se aplica'}</span>;
+  if (!principal) return <span className={estilos.secundario}>{sessao.tipo === 'CLIENTE' && !sessao.doQuorum ? 'Sem alerta' : 'Não se aplica'}</span>;
   return (
     <span className={juntarClasses(estilos.celulaEmLinhas, estilos.alinhadaAoInicio)}>
       <SeloSituacaoSessao situacao={principal} />
@@ -299,7 +299,7 @@ export function TabelaSessoes({
                         {nomeDaSessao(sessao)}
                       </span>
                     </Dica>
-                    {sessao.doOrynt ? <SeloOrynt /> : null}
+                    {sessao.doQuorum ? <SeloQuorum /> : null}
                   </span>
                   <Dica conteudo={sessao.endereco ?? undefined} soSeCortado>
                     <span className={estilos.descricao}>

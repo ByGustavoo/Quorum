@@ -20,14 +20,32 @@
 }
 
 .etapa {
+  position: relative;
   min-width: 0;
   border-top: 2px solid var(--borda);
-  transition: border-color var(--duracao-base) var(--curva-saida);
 }
 
-.etapaAtual,
-.etapaFeita {
-  border-top-color: var(--destaque);
+.etapa::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--destaque);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duracao-lenta) var(--curva-saida);
+}
+
+.etapaAtual::before,
+.etapaFeita::before {
+  transform: scaleX(1);
+}
+
+.etapaAtual::before {
+  transition-delay: 120ms;
 }
 
 .botaoEtapa {
@@ -89,6 +107,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--espaco-4);
+  animation: var(--animacao-surgir) var(--duracao-lenta) var(--curva-saida) backwards;
 }
 
 .linhaConexao {
@@ -144,18 +163,7 @@
 }
 
 .radio {
-  flex-shrink: 0;
-  width: 1.125rem;
-  height: 1.125rem;
-  margin: 2px 0 0;
-  accent-color: var(--acao);
-  cursor: inherit;
-}
-
-.radio:focus-visible {
-  outline: none;
-  box-shadow: var(--anel-foco);
-  border-radius: var(--raio-pilula);
+  margin-top: 2px;
 }
 
 .textosDoTipo {

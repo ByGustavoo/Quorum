@@ -6,7 +6,7 @@ import type { SituacaoConta } from '@/modelos/administracao';
 import { rotuloSituacaoConta } from '@/regras/contas';
 
 const aparencia: Record<SituacaoConta, { tom: TomSelo; icone: LucideIcon; titulo: string }> = {
-  ATIVA: { tom: 'sucesso', icone: CircleCheck, titulo: 'A pessoa entra no Orynt normalmente.' },
+  ATIVA: { tom: 'sucesso', icone: CircleCheck, titulo: 'A pessoa entra no Quorum normalmente.' },
   CONVITE_PENDENTE: { tom: 'info', icone: Clock, titulo: 'A pessoa ainda não aceitou o convite nem definiu a senha.' },
   CONVITE_EXPIRADO: { tom: 'aviso', icone: MailWarning, titulo: 'O convite venceu sem ser aceito. Reenvie para a pessoa entrar.' },
   BLOQUEADA: { tom: 'erro', icone: LockKeyhole, titulo: 'O login está bloqueado por algumas tentativas erradas seguidas.' },

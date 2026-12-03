@@ -94,7 +94,7 @@ const palavraDoAtributo: Record<keyof AtributosDoPapelDTO, string> = {
 export function podeCriarPapeis(contexto: ContextoDaCapacidade): Capacidade {
   const ator = papelDoAtor(contexto);
   if (ator?.superusuario || ator?.criaPapeis) return PERMITIDO;
-  return negado(`${contexto.ator}, o papel com que o Orynt está conectado, não tem CREATEROLE nem é superusuário.`);
+  return negado(`${contexto.ator}, o papel com que o Quorum está conectado, não tem CREATEROLE nem é superusuário.`);
 }
 
 export function motivoDoAtributo(contexto: ContextoDaCapacidade, atributo: keyof AtributosDoPapelDTO): string | null {
@@ -128,13 +128,13 @@ export function podeAlterarAtributosDoPapel(contexto: ContextoDaCapacidade, alvo
 }
 
 export function podeRenomearPapel(contexto: ContextoDaCapacidade, alvo: string): Capacidade {
-  if (alvo === contexto.ator) return negado('O PostgreSQL não renomeia o papel da sessão em uso, que é o do Orynt.');
+  if (alvo === contexto.ator) return negado('O PostgreSQL não renomeia o papel da sessão em uso, que é o do Quorum.');
   return podeAdministrarPapel(contexto, alvo);
 }
 
 export function podeExcluirPapel(contexto: ContextoDaCapacidade, alvo: string): Capacidade {
   const papel = contexto.papeis.find((candidato) => candidato.nome === alvo);
-  if (alvo === contexto.ator) return negado('Não dá para excluir o papel com que o Orynt está conectado.');
+  if (alvo === contexto.ator) return negado('Não dá para excluir o papel com que o Quorum está conectado.');
   if (papel?.inicial) return negado('O superusuário criado na instalação não pode ser excluído: o servidor depende dele.');
   return podeAdministrarPapel(contexto, alvo);
 }

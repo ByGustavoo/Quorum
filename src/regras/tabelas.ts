@@ -287,14 +287,14 @@ export function textoDaColetaDasTabelas(contexto: ContextoDasTabelas): TextoDaCo
   if (dias >= DIAS_DO_CRESCIMENTO) {
     return {
       curto: `Uso medido desde ${data}`,
-      completo: `O Orynt coleta o uso das tabelas deste banco desde ${data}. As leituras, as gravações e o crescimento são os dos últimos ${DIAS_DO_CRESCIMENTO} dias.`,
+      completo: `O Quorum coleta o uso das tabelas deste banco desde ${data}. As leituras, as gravações e o crescimento são os dos últimos ${DIAS_DO_CRESCIMENTO} dias.`,
       incompleta: false,
     };
   }
   const desde = dias < 1 ? 'hoje' : `há ${formatarNumero(dias)} ${pluralizar(dias, 'dia', 'dias')}`;
   return {
     curto: `Uso medido desde ${data}`,
-    completo: `O Orynt começou a coletar o uso das tabelas deste banco ${desde}. As leituras, as gravações e o crescimento cobrem só os dias desde então.`,
+    completo: `O Quorum começou a coletar o uso das tabelas deste banco ${desde}. As leituras, as gravações e o crescimento cobrem só os dias desde então.`,
     incompleta: true,
   };
 }
@@ -475,7 +475,7 @@ export function comandoDaTabela(tabela: TabelaDTO): ComandoDaTabela | null {
       rotulo: alvos.length === 1 ? 'Comando que congela a partição' : 'Comando que congela a tabela',
       comando: comandos.join('\n'),
       explicacao:
-        'Congela as linhas antigas agora, na hora que você escolher, e devolve a idade para perto de zero. Ele lê tudo e gera muita escrita em disco: rode fora do horário de pico. O Orynt não executa nada no banco.',
+        'Congela as linhas antigas agora, na hora que você escolher, e devolve a idade para perto de zero. Ele lê tudo e gera muita escrita em disco: rode fora do horário de pico. O Quorum não executa nada no banco.',
     };
   }
   if (situacoes.includes('PRECISA_VACUUM')) {
@@ -483,8 +483,8 @@ export function comandoDaTabela(tabela: TabelaDTO): ComandoDaTabela | null {
       rotulo: 'Comando que limpa a tabela',
       comando: `VACUUM (ANALYZE) ${tabela.id};`,
       explicacao: autovacuumDesligado(tabela)
-        ? 'Libera o espaço das linhas mortas para novas gravações e atualiza as estatísticas, sem bloquear leituras nem gravações. Não devolve espaço ao disco. Para o autovacuum voltar a cuidar da tabela, rode também ALTER TABLE com RESET (autovacuum_enabled). O Orynt não executa nada no banco.'
-        : 'Libera o espaço das linhas mortas para novas gravações e atualiza as estatísticas, sem bloquear leituras nem gravações. Não devolve espaço ao disco. O Orynt não executa nada no banco.',
+        ? 'Libera o espaço das linhas mortas para novas gravações e atualiza as estatísticas, sem bloquear leituras nem gravações. Não devolve espaço ao disco. Para o autovacuum voltar a cuidar da tabela, rode também ALTER TABLE com RESET (autovacuum_enabled). O Quorum não executa nada no banco.'
+        : 'Libera o espaço das linhas mortas para novas gravações e atualiza as estatísticas, sem bloquear leituras nem gravações. Não devolve espaço ao disco. O Quorum não executa nada no banco.',
     };
   }
   if (situacoes.includes('ESTATISTICAS_DESATUALIZADAS')) {
@@ -492,7 +492,7 @@ export function comandoDaTabela(tabela: TabelaDTO): ComandoDaTabela | null {
       rotulo: 'Comando que atualiza as estatísticas',
       comando: `ANALYZE ${tabela.id};`,
       explicacao:
-        'Lê uma amostra da tabela e atualiza as estatísticas do planejador. É rápido e não bloqueia leituras nem gravações. O Orynt não executa nada no banco.',
+        'Lê uma amostra da tabela e atualiza as estatísticas do planejador. É rápido e não bloqueia leituras nem gravações. O Quorum não executa nada no banco.',
     };
   }
   return null;

@@ -1,4 +1,4 @@
-const configuracaoExecucao = typeof window === 'undefined' ? undefined : window.__ORYNT_CONFIG__;
+const configuracaoExecucao = typeof window === 'undefined' ? undefined : window.__QUORUM_CONFIG__;
 
 const fonteDados = import.meta.env.VITE_FONTE_DADOS === 'api' ? 'api' : 'simulada';
 

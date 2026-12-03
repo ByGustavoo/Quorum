@@ -114,8 +114,8 @@ export async function criarConta(
     { campo: 'email', mensagem: validarEmailConta(email) },
   ].flatMap(({ campo, mensagem }) => (mensagem ? [{ campo, mensagem }] : []));
   const permissoes = lerPermissoesDoCorpo(corpo.permissoes);
-  if (!ehPerfil(corpo.perfil)) erros.push({ campo: 'perfil', mensagem: 'Escolha um dos perfis do Orynt.' });
-  if (permissoes === null) erros.push({ campo: 'permissoes', mensagem: 'As permissões não estão no catálogo do Orynt.' });
+  if (!ehPerfil(corpo.perfil)) erros.push({ campo: 'perfil', mensagem: 'Escolha um dos perfis do Quorum.' });
+  if (permissoes === null) erros.push({ campo: 'permissoes', mensagem: 'As permissões não estão no catálogo do Quorum.' });
   if (typeof corpo.ativa !== 'boolean') erros.push({ campo: 'ativa', mensagem: 'Informe se a conta começa ativa.' });
   if (erros.length > 0 || !ehPerfil(corpo.perfil) || permissoes === null) return dadosInvalidos(erros);
   if (contaPorEmail(email)) return emailEmUso();
@@ -246,7 +246,7 @@ export function mudarPermissoes(
   const corpo = corpoDe(requisicao);
   const permissoes = lerPermissoesDoCorpo(corpo.permissoes);
   if (!ehPerfil(corpo.perfil) || permissoes === null) {
-    return dadosInvalidos([{ campo: 'permissoes', mensagem: 'Informe um perfil e permissões do catálogo do Orynt.' }]);
+    return dadosInvalidos([{ campo: 'permissoes', mensagem: 'Informe um perfil e permissões do catálogo do Quorum.' }]);
   }
   const perfil: PerfilConta = corpo.perfil;
   const recusa = avaliar(ator, alvo, { tipo: 'PERMISSOES', perfil, permissoes });

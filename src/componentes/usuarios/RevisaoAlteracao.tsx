@@ -121,7 +121,7 @@ export function RevisaoAlteracao({
         texto={comandos.join('\n')}
         copiado="Copiado"
         anuncio="Comandos copiados para a área de transferência."
-        tituloDoErro="Não foi possível copiar os comandos"
+        tituloDoErro="Não foi possível copiar os comandos!"
         descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto dos comandos e copie por lá."
       >
         <p className={estilos.leitura}>

@@ -1,5 +1,5 @@
-import { MarcaOrynt } from '@/componentes/comum/MarcaOrynt';
-import { NomeOrynt } from '@/componentes/comum/NomeOrynt';
+import { MarcaQuorum } from '@/componentes/comum/MarcaQuorum';
+import { NomeQuorum } from '@/componentes/comum/NomeQuorum';
 import type { ConexaoDTO } from '@/modelos/conexao';
 import type { PeriodoRelatorio } from '@/modelos/relatorios';
 import { enderecoConexao } from '@/regras/conexoesSalvas';
@@ -20,8 +20,8 @@ export function CabecalhoImpressao({ documento, periodo, base, conexao, geradoEm
     <header className={estilos.folha}>
       <div className={estilos.topo}>
         <div className={estilos.marca}>
-          <MarcaOrynt tamanho={32} />
-          <NomeOrynt className={estilos.nome} />
+          <MarcaQuorum tamanho={32} />
+          <NomeQuorum className={estilos.nome} />
         </div>
         <p className={estilos.documento}>
           <span className={estilos.secao}>Relatórios</span>

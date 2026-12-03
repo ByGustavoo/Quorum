@@ -100,12 +100,12 @@ export function ProvedorTelas({ children }: { children: ReactNode }) {
     (tela: CodigoTela, oculta: boolean) => {
       const outras = atuais.current.filter((item) => item !== tela);
       const rotulo = rotuloDaTela(tela);
-      salvar(oculta ? [...outras, tela] : outras, oculta ? `Não foi possível ocultar ${rotulo}.` : `Não foi possível mostrar ${rotulo}.`);
+      salvar(oculta ? [...outras, tela] : outras, oculta ? `Não foi possível ocultar a tela: ${rotulo}!` : `Não foi possível mostrar a tela: ${rotulo}!`);
     },
     [salvar],
   );
 
-  const mostrarTodas = useCallback(() => salvar([], 'Não foi possível mostrar as telas ocultas.'), [salvar]);
+  const mostrarTodas = useCallback(() => salvar([], 'Não foi possível mostrar as telas ocultas!'), [salvar]);
 
   const valor = useMemo(
     () => ({ telasOcultas, carregado, erro, estadoGravacao, estaOculta, definirOculta, mostrarTodas, recarregar }),

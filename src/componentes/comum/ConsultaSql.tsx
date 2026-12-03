@@ -94,7 +94,7 @@ export function ConsultaSql({
       return;
     }
     notificacoes.erro(
-      'Não foi possível copiar a consulta',
+      'Não foi possível copiar a consulta!',
       'O navegador bloqueou a área de transferência. Mostre a consulta inteira, selecione o texto e copie por lá.',
     );
   };

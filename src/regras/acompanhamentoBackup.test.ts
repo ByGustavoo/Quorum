@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   TEMPO_NA_BARRA_MS,
+  descreverBancoDoLembrete,
+  descreverObjetosDoLembrete,
   descreverAndamento,
   descreverEntrega,
   descreverPasso,
@@ -117,5 +119,26 @@ describe('resumo de vários backups', () => {
     const resumo = resumirAcompanhamento([{ situacao: 'EM_ANDAMENTO' }, { situacao: 'EM_ANDAMENTO' }, { situacao: 'CONCLUIDO' }, { situacao: 'FALHOU' }]);
     expect(resumo).toEqual({ emAndamento: 2, concluidos: 1, comFalha: 1 });
     expect(fraseDoResumo(resumo, 1)).toBe('2 backups em andamento · 1 concluído · 1 com falha · 1 lembrete');
+  });
+});
+
+describe('lembrete de backup', () => {
+  it('lista os objetos do agendamento, sem o esquema public', () => {
+    expect(descreverObjetosDoLembrete({ modo: 'ESCOLHIDOS', objetos: ['public.pedidos', 'public.itens_pedido', 'public.pagamentos'] })).toBe(
+      'pedidos, itens_pedido e pagamentos',
+    );
+    expect(descreverObjetosDoLembrete({ modo: 'ESCOLHIDOS', objetos: ['auditoria.acoes_recentes', 'public.auditoria'] })).toBe('auditoria.acoes_recentes e auditoria');
+    expect(descreverObjetosDoLembrete({ modo: 'ESCOLHIDOS', objetos: ['public.clientes'] })).toBe('clientes');
+    expect(descreverObjetosDoLembrete({ modo: 'BANCO_INTEIRO' })).toBe('Banco inteiro');
+  });
+
+  it('resume uma seleção longa', () => {
+    const objetos = ['public.a', 'public.b', 'public.c', 'public.d', 'public.e'];
+    expect(descreverObjetosDoLembrete({ modo: 'ESCOLHIDOS', objetos })).toBe('a, b e mais 3');
+    expect(descreverObjetosDoLembrete({ modo: 'ESCOLHIDOS', objetos: objetos.slice(0, 4) })).toBe('a, b e mais 2');
+  });
+
+  it('diz o banco e a conexão', () => {
+    expect(descreverBancoDoLembrete({ banco: 'loja_hml', conexaoNome: 'Loja — homologação' })).toBe('loja_hml (Loja — homologação)');
   });
 });

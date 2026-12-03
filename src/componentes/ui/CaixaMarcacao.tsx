@@ -40,7 +40,7 @@ export function CaixaMarcacao({
       <input
         ref={entrada}
         type="checkbox"
-        className={estilos.entrada}
+        className={`${estilos.entrada} marcacao`}
         checked={marcada}
         disabled={desabilitada}
         aria-describedby={textoAuxiliar ? `${id}-auxiliar` : undefined}

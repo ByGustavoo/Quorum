@@ -1,7 +1,8 @@
 import { forwardRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Menu, Plus, Settings2 } from 'lucide-react';
-import { MarcaOrynt } from '@/componentes/comum/MarcaOrynt';
+import { SinoAvisos } from '@/componentes/avisos/SinoAvisos';
+import { MarcaQuorum } from '@/componentes/comum/MarcaQuorum';
 import { Botao, BotaoIcone } from '@/componentes/ui';
 import { NOME_APLICACAO } from '@/configuracoes/aplicacao';
 import { usePermissao } from '@/ganchos/usePermissao';
@@ -40,7 +41,7 @@ export const Cabecalho = forwardRef<HTMLButtonElement, CabecalhoProps>(function 
               aria-controls="menu-lateral"
             />
             <Link to={caminhos.dashboard} className={estilos.marca} aria-label={`${NOME_APLICACAO}, ir para o Dashboard`}>
-              <MarcaOrynt tamanho={24} />
+              <MarcaQuorum tamanho={24} />
             </Link>
           </div>
         ) : null}
@@ -54,6 +55,7 @@ export const Cabecalho = forwardRef<HTMLButtonElement, CabecalhoProps>(function 
               <BotaoIcone icone={Plus} rotulo="Nova conexão" className={estilos.novaConexaoCompacta} onClick={abrirNovaConexao} />
             </>
           ) : null}
+          <SinoAvisos />
           <BotaoIcone
             icone={Settings2}
             rotulo="Configurações"

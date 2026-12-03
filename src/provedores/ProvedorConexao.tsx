@@ -158,10 +158,10 @@ export function ProvedorConexao({ children }: { children: ReactNode }) {
     async (salva: ConexaoSalvaDTO) => {
       const falha = await ativar(salva);
       if (falha) {
-        notificacoes.erro(`Não foi possível conectar a ${salva.nome}.`, `${falha.descricao} ${falha.orientacao}`);
+        notificacoes.erro(`Não foi possível conectar: ${salva.nome}!`, `${falha.descricao} ${falha.orientacao}`);
         return;
       }
-      notificacoes.sucesso(`Conectado a ${salva.nome}.`);
+      notificacoes.sucesso(`Conectado: ${salva.nome}!`);
     },
     [ativar, notificacoes],
   );

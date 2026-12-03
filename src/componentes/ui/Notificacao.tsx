@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import type { FocusEvent, ReactNode } from 'react';
+import type { CSSProperties, FocusEvent, MouseEvent, PointerEvent, ReactNode } from 'react';
 import { AlertTriangle, Check, Info, X } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { focarConteudoPrincipal } from '@/utilitarios/foco';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
 import estilos from './Notificacao.module.css';
 
@@ -24,6 +25,8 @@ export interface MensagemNotificacao {
   saindo: boolean;
 }
 
+export const DISTANCIA_DESLIZE_DISPENSA_PX = 72;
+
 const iconePorVariante: Record<VarianteNotificacao, LucideIcon> = {
   sucesso: Check,
   erro: X,
@@ -44,11 +47,24 @@ interface ItemNotificacaoProps {
   aoDispensar: (id: string) => void;
 }
 
+function focarVizinha(origem: HTMLButtonElement) {
+  const lista = origem.closest('ol');
+  const vizinhos = [...(lista?.querySelectorAll<HTMLButtonElement>('[data-fechar-notificacao]') ?? [])].filter(
+    (botao) => botao !== origem && !botao.closest('[data-saindo]'),
+  );
+  const proximo = vizinhos[vizinhos.length - 1];
+  if (proximo) proximo.focus();
+  else focarConteudoPrincipal();
+}
+
 export function ItemNotificacao({ notificacao, pausado, aoDispensar }: ItemNotificacaoProps) {
   const { id, titulo, descricao, acao, variante, duracao, versao, saindo } = notificacao;
   const Icone = iconePorVariante[variante];
+  const [pressionado, setPressionado] = useState(false);
+  const [deslize, setDeslize] = useState(0);
   const restante = useRef(duracao);
-  const parado = pausado || saindo;
+  const origemToque = useRef<number | null>(null);
+  const parado = pausado || pressionado || saindo;
 
   useEffect(() => {
     restante.current = duracao;
@@ -64,21 +80,82 @@ export function ItemNotificacao({ notificacao, pausado, aoDispensar }: ItemNotif
     };
   }, [parado, versao, id, aoDispensar]);
 
+  const aoPressionar = (evento: PointerEvent<HTMLDivElement>) => {
+    if (evento.pointerType === 'mouse' || saindo) return;
+    if ((evento.target as HTMLElement).closest('button')) return;
+    origemToque.current = evento.clientX;
+    evento.currentTarget.setPointerCapture(evento.pointerId);
+    setPressionado(true);
+  };
+
+  const aoArrastar = (evento: PointerEvent<HTMLDivElement>) => {
+    if (origemToque.current === null) return;
+    setDeslize(Math.max(0, evento.clientX - origemToque.current));
+  };
+
+  const aoSoltar = () => {
+    if (origemToque.current === null) return;
+    origemToque.current = null;
+    setPressionado(false);
+    if (deslize >= DISTANCIA_DESLIZE_DISPENSA_PX) {
+      aoDispensar(id);
+      return;
+    }
+    setDeslize(0);
+  };
+
+  const aoFechar = (evento: MouseEvent<HTMLButtonElement>) => {
+    const origem = evento.currentTarget;
+    aoDispensar(id);
+    focarVizinha(origem);
+  };
+
+  const aoExecutarAcao = () => {
+    if (!acao) return;
+    acao.aoExecutar();
+    aoDispensar(id);
+  };
+
+  const estiloItem = {
+    '--deslize': `${deslize}px`,
+    '--deslize-fracao': Math.min(deslize / (DISTANCIA_DESLIZE_DISPENSA_PX * 4), 0.5),
+  } as CSSProperties;
+
   return (
-    <li className={juntarClasses(estilos.item, saindo && estilos.saindo)}>
+    <li
+      className={juntarClasses(estilos.item, saindo && estilos.saindo)}
+      style={estiloItem}
+      data-saindo={saindo || undefined}
+    >
       <div className={estilos.recorte}>
         <div
-          className={juntarClasses(estilos.notificacao, estilos[variante])}
+          className={juntarClasses(
+            estilos.notificacao,
+            estilos[variante],
+            parado && estilos.pausada,
+            deslize > 0 && estilos.arrastando,
+          )}
           role={variante === 'erro' ? 'alert' : 'status'}
           aria-atomic="true"
+          onPointerDown={aoPressionar}
+          onPointerMove={aoArrastar}
+          onPointerUp={aoSoltar}
+          onPointerCancel={aoSoltar}
         >
-          <span className={estilos.icone} aria-hidden="true">
-            <Icone size={14} strokeWidth={2.75} />
+          {versao > 0 ? <span key={`pulso-${versao}`} className={estilos.pulso} aria-hidden="true" /> : null}
+          <span key={`selo-${versao}`} className={estilos.selo} aria-hidden="true">
+            <Icone size={16} strokeWidth={2.25} />
           </span>
           <div className={estilos.textos}>
             <p className={estilos.titulo}>
               <span className="visualmente-oculto">{rotuloPorVariante[variante]}: </span>
               {titulo}
+              {versao > 0 ? (
+                <span key={`repeticao-${versao}`} className={juntarClasses(estilos.repeticao, 'numeros')}>
+                  <span aria-hidden="true">{versao + 1}×</span>
+                  <span className="visualmente-oculto">, {versao + 1} vezes</span>
+                </span>
+              ) : null}
             </p>
             {descricao ? <p className={estilos.descricao}>{descricao}</p> : null}
           </div>
@@ -86,10 +163,7 @@ export function ItemNotificacao({ notificacao, pausado, aoDispensar }: ItemNotif
             <button
               type="button"
               className={estilos.acao}
-              onClick={() => {
-                acao.aoExecutar();
-                aoDispensar(id);
-              }}
+              onClick={aoExecutarAcao}
               tabIndex={saindo ? -1 : undefined}
             >
               {acao.rotulo}
@@ -98,9 +172,10 @@ export function ItemNotificacao({ notificacao, pausado, aoDispensar }: ItemNotif
           <button
             type="button"
             className={estilos.fechar}
-            onClick={() => aoDispensar(id)}
+            onClick={aoFechar}
             aria-label="Fechar notificação"
             tabIndex={saindo ? -1 : undefined}
+            data-fechar-notificacao
           >
             <X size={16} strokeWidth={2} aria-hidden="true" />
           </button>

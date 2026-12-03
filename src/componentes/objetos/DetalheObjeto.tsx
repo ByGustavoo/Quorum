@@ -51,7 +51,7 @@ export function DonoDoObjeto({ dono, aoAbrir }: { dono: string; aoAbrir: (dono: 
   );
 }
 
-export function Medida({ rotulo, valor, dica }: { rotulo: string; valor: string; dica?: string }) {
+export function Medida({ rotulo, valor, dica }: { rotulo: string; valor: ReactNode; dica?: string }) {
   return (
     <div className={estilos.medida}>
       <dt className={estilos.rotuloMedida}>{rotulo}</dt>

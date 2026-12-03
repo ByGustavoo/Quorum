@@ -148,10 +148,10 @@ export function ModalPlanoBackup({ aberto, modo, inicial, agendamentoId, aoFecha
     try {
       if (modo === 'EDITAR' && agendamentoId) {
         await servicoBackup.editarAgendamento(agendamentoId, dados);
-        notificacoes.sucesso('Agendamento salvo.', descreverFrequencia(dados.frequencia));
+        notificacoes.sucesso(`Agendamento salvo: ${dados.nome}!`, descreverFrequencia(dados.frequencia));
       } else {
         await servicoBackup.criarAgendamento(dados);
-        notificacoes.sucesso('Agendamento criado.', descreverFrequencia(dados.frequencia));
+        notificacoes.sucesso(`Agendamento criado: ${dados.nome}!`, descreverFrequencia(dados.frequencia));
       }
       aoConcluir();
       aoFechar();
@@ -296,7 +296,7 @@ export function ModalPlanoBackup({ aberto, modo, inicial, agendamentoId, aoFecha
                   <legend className={estilos.legenda}>Tipo de backup</legend>
                   {tiposBackup.map((tipo) => (
                     <label key={tipo} className={juntarClasses(estilos.tipo, campos.tipo === tipo && estilos.tipoEscolhido)}>
-                      <input type="radio" name="tipo-backup" className={estilos.radio} checked={campos.tipo === tipo} onChange={() => mudarTipo(tipo)} />
+                      <input type="radio" name="tipo-backup" className={`${estilos.radio} opcao-radio`} checked={campos.tipo === tipo} onChange={() => mudarTipo(tipo)} />
                       <span className={estilos.textosDoTipo}>
                         <span className={estilos.nomeDoTipo}>{rotuloTipoBackup[tipo]}</span>
                         <span className={estilos.descricaoDoTipo}>{descricaoTipoBackup[tipo]}</span>
@@ -405,7 +405,7 @@ export function ModalPlanoBackup({ aberto, modo, inicial, agendamentoId, aoFecha
                     <PreviaDasExecucoes campos={campos} />
 
                     <Nota>
-                      É um lembrete: na hora prevista, com o Orynt aberto, você recebe um aviso e confirma o início. Com o site fechado, nada roda, e o agendamento aparece como atrasado até você fazer o backup.
+                      É um lembrete: na hora prevista, com o Quorum aberto, você recebe um aviso e confirma o início. Com o site fechado, nada roda, e o agendamento aparece como atrasado até você fazer o backup.
                     </Nota>
 
                     <Interruptor ligado={campos.ativo} aoMudar={(ativo) => mudar({ ativo })}>
@@ -439,7 +439,7 @@ export function ModalPlanoBackup({ aberto, modo, inicial, agendamentoId, aoFecha
             guardarSalva(salva);
             mudar({ conexaoId: salva.id, selecao: { modo: 'BANCO_INTEIRO' } });
             setConexaoNova((atual) => ({ ...atual, aberta: false }));
-            notificacoes.sucesso('Conexão salva.', salva.nome);
+            notificacoes.sucesso(`Conexão salva: ${salva.nome}!`);
           }}
         />
       ) : null}

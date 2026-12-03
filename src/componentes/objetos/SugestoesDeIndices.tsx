@@ -67,7 +67,7 @@ function Sugestao({ sugestao, aoVerPlano, aoVerHistorico }: AcoesDasConsultas & 
       return;
     }
     notificacoes.erro(
-      'Não foi possível copiar o comando',
+      'Não foi possível copiar o comando!',
       'O navegador bloqueou a área de transferência. Selecione o texto do comando e copie por lá.',
     );
   };

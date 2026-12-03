@@ -212,7 +212,7 @@ export function descreverConvite(conta: ContaDTO, agora: Date): string | null {
 
 export function consequenciasDaExclusao(conta: ContaDTO): string[] {
   const itens = [
-    'A pessoa perde o acesso ao Orynt na hora, e as sessões abertas dela terminam.',
+    'A pessoa perde o acesso ao Quorum na hora, e as sessões abertas dela terminam.',
     conta.conexoesSalvas > 0
       ? `As ${formatarNumero(conta.conexoesSalvas)} ${pluralizar(conta.conexoesSalvas, 'conexão salva', 'conexões salvas')} da conta são apagadas, sem mudar nada nos bancos.`
       : 'A conta não tem conexões salvas.',

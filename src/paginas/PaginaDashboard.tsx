@@ -10,7 +10,7 @@ import { ResumoIndicadores } from '@/componentes/dashboard/ResumoIndicadores';
 import { EsqueletoTabelaConsultas, TabelaConsultas } from '@/componentes/dashboard/TabelaConsultas';
 import type { OrdenacaoDaTabela } from '@/componentes/dashboard/TabelaConsultas';
 import { CabecalhoPagina } from '@/componentes/layout/CabecalhoPagina';
-import { CabecalhoPainel, ConteudoAssincrono, Esqueleto, EstadoVazio, GrupoOpcoes, Painel } from '@/componentes/ui';
+import { CabecalhoPainel, ConteudoAssincrono, EsqueletoGrafico, EstadoVazio, GrupoOpcoes, Painel } from '@/componentes/ui';
 import { useDadosAssincronos, useDadosPorChave } from '@/ganchos/useDadosAssincronos';
 import type { ResultadoAssincrono } from '@/ganchos/useDadosAssincronos';
 import { esperaMaximaDaEtapa, useEntradaCoordenada } from '@/ganchos/useEntradaCoordenada';
@@ -50,7 +50,7 @@ function aguardarEtapa<T>(resultado: ResultadoAssincrono<T>, liberada: boolean):
 
 function descreverSemConexao(situacao: SituacaoConexao): string {
   if (situacao === 'DESCONECTADA') return 'Conecte um banco para ver como ele está se comportando.';
-  if (situacao === 'INDISPONIVEL') return 'O Orynt não conseguiu confirmar a conexão com o banco.';
+  if (situacao === 'INDISPONIVEL') return 'O Quorum não conseguiu confirmar a conexão com o banco.';
   return 'Preparando a conexão com o banco.';
 }
 
@@ -139,7 +139,7 @@ function DashboardConectado({ periodo }: { periodo: PeriodoDashboard }) {
                 <span className="visualmente-oculto" role="status">
                   Carregando a atividade…
                 </span>
-                <Esqueleto altura={260} raio="var(--raio-md)" />
+                <EsqueletoGrafico altura={260} />
               </>
             }
             tituloErro="Não foi possível carregar a atividade"

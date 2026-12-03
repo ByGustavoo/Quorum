@@ -263,7 +263,7 @@ describe('crescimento', () => {
   it('avisa quando a coleta ainda não cobre os 30 dias', () => {
     expect(textoDaColetaDasTabelas(contexto).incompleta).toBe(false);
     expect(textoDaColetaDasTabelas({ geradoEm, coletaDesde: '2026-10-10T13:00:00.000Z' }).completo).toBe(
-      'O Orynt começou a coletar o uso das tabelas deste banco há 9 dias. As leituras, as gravações e o crescimento cobrem só os dias desde então.',
+      'O Quorum começou a coletar o uso das tabelas deste banco há 9 dias. As leituras, as gravações e o crescimento cobrem só os dias desde então.',
     );
   });
 });

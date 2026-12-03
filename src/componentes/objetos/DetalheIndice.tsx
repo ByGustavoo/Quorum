@@ -214,7 +214,7 @@ function CorpoDetalhe({
           texto={comando.comando}
           copiado="Copiado"
           anuncio="Comando copiado para a área de transferência."
-          tituloDoErro="Não foi possível copiar o comando"
+          tituloDoErro="Não foi possível copiar o comando!"
           descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto do comando e copie por lá."
         >
           <p className={estilos.leitura}>{comando.explicacao}</p>
@@ -230,7 +230,7 @@ function CorpoDetalhe({
         texto={`${indice.definicao};`}
         copiado="Copiada"
         anuncio="Definição copiada para a área de transferência."
-        tituloDoErro="Não foi possível copiar a definição"
+        tituloDoErro="Não foi possível copiar a definição!"
         descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto da definição e copie por lá."
       />
 

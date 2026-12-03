@@ -59,7 +59,7 @@ export function MenuCopiarPlano({ plano }: MenuCopiarPlanoProps) {
       return;
     }
     notificacoes.erro(
-      'Não foi possível copiar o plano',
+      'Não foi possível copiar o plano!',
       'O navegador bloqueou a área de transferência. Tente de novo depois de clicar na página.',
     );
   };

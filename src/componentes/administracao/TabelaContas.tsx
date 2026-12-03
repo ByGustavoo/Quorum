@@ -27,7 +27,7 @@ function MolduraDaTabela({ children }: { children: ReactNode }) {
     <div className={estilos.conteiner}>
       <table className={estilos.tabela}>
         <caption className="visualmente-oculto">
-          Contas que entram no Orynt, com o perfil, a situação e o último acesso. Abra uma para ver os dados e mudar as permissões.
+          Contas que entram no Quorum, com o perfil, a situação e o último acesso. Abra uma para ver os dados e mudar as permissões.
         </caption>
         <thead>
           <tr>

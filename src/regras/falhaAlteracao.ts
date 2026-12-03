@@ -27,7 +27,7 @@ function motivoDoErro(erro: unknown): MotivoFalhaAlteracao {
 const textos: Record<MotivoFalhaAlteracao, { titulo: string; descricao: string }> = {
   permissaoNegada: {
     titulo: 'O banco recusou por falta de permissão',
-    descricao: 'O papel com que o Orynt está conectado não pode fazer esta alteração. Nada foi mudado.',
+    descricao: 'O papel com que o Quorum está conectado não pode fazer esta alteração. Nada foi mudado.',
   },
   dependencias: {
     titulo: 'Ainda há o que depende do papel',

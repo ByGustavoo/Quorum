@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react';
 import { AreaNotificacoes, ItemNotificacao } from '@/componentes/ui/Notificacao';
 import type { AcaoNotificacao, MensagemNotificacao, VarianteNotificacao } from '@/componentes/ui/Notificacao';
+import { terminarComExclamacao } from '@/regras/tituloNotificacao';
 
 export interface EntradaNotificacao {
   titulo: string;
@@ -22,15 +23,15 @@ interface ValorContextoNotificacoes {
 const ContextoNotificacoes = createContext<ValorContextoNotificacoes | null>(null);
 
 const DURACAO_BASE_MS: Record<VarianteNotificacao, number> = {
-  sucesso: 4000,
+  sucesso: 5000,
   informacao: 5000,
-  aviso: 6500,
+  aviso: 7000,
   erro: 8000,
 };
 const MS_POR_CARACTERE_EXTRA = 45;
-const CARACTERES_LEITURA_BASE = 60;
+const CARACTERES_LEITURA_BASE = 70;
 const DURACAO_MAXIMA_MS = 12000;
-const DURACAO_SAIDA_MS = 360;
+const DURACAO_SAIDA_MS = 500;
 const MAXIMO_VISIVEIS = 3;
 
 function calcularDuracao(entrada: EntradaNotificacao, variante: VarianteNotificacao): number {
@@ -72,7 +73,8 @@ export function ProvedorNotificacoes({ children }: { children: ReactNode }) {
     setNotificacoes((atual) => marcarSaida(atual, new Set([id])));
   }, []);
 
-  const notificar = useCallback((entrada: EntradaNotificacao) => {
+  const notificar = useCallback((pedida: EntradaNotificacao) => {
+    const entrada = { ...pedida, titulo: terminarComExclamacao(pedida.titulo) };
     const variante = entrada.variante ?? 'informacao';
     const duracao = calcularDuracao(entrada, variante);
 

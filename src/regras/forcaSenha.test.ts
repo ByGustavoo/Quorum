@@ -13,7 +13,7 @@ describe('avaliarForcaSenha', () => {
     expect(avaliarForcaSenha('kT9#mQ2')?.orientacao).toBe('Falta 1 caractere para o mínimo de 8.');
   });
 
-  it.each(['12345678', 'aaaaaaaa', 'abcdefgh', 'password123', 'orynt-demo', 'senha2026'])('trata "%s" como fraca', (senha) => {
+  it.each(['12345678', 'aaaaaaaa', 'abcdefgh', 'password123', 'quorum-demo', 'senha2026'])('trata "%s" como fraca', (senha) => {
     expect(nivel(senha)).toBe('FRACA');
   });
 
@@ -72,6 +72,6 @@ describe('termosDoEmail', () => {
   });
 
   it('não repete o usuário quando ele não tem separador', () => {
-    expect(termosDoEmail('demo@orynt.local')).toEqual(['demo']);
+    expect(termosDoEmail('demo@quorum.local')).toEqual(['demo']);
   });
 });

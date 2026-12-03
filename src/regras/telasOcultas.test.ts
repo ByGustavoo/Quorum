@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { navegacaoDaConta, navegacaoPrincipal } from '@/configuracoes/navegacao';
 import { caminhos } from '@/rotas/caminhos';
-import { telasDoOrynt } from './permissoesConta';
+import { telasDoQuorum } from './permissoesConta';
 import {
   caminhoDaTela,
   codigosTela,
@@ -22,8 +22,8 @@ function ocultando(...codigos: string[]) {
 }
 
 describe('caminhoDaTela', () => {
-  it('cobre toda tela do Orynt, menos o Dashboard e Configurações', () => {
-    const esperados = telasDoOrynt
+  it('cobre toda tela do Quorum, menos o Dashboard e Configurações', () => {
+    const esperados = telasDoQuorum
       .map((tela) => tela.caminho)
       .filter((caminho) => caminho !== caminhos.dashboard && caminho !== caminhos.configuracoes);
     expect(codigosTela.map((codigo) => caminhoDaTela[codigo]).sort()).toEqual([...esperados].sort());

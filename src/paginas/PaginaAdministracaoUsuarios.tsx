@@ -131,13 +131,13 @@ export default function PaginaAdministracaoUsuarios() {
     atualizar(conta);
     if (nova) {
       notificacoes.sucesso(
-        `Conta de ${conta.nome} criada`,
+        `Conta criada: ${conta.nome}!`,
         conta.convite ? `O convite foi para ${conta.email} e vale por 7 dias.` : 'Ela fica desativada até alguém ativá-la.',
       );
       setRolarAteAberta(true);
       setIdAberta(conta.id);
     } else {
-      notificacoes.sucesso('Dados da conta salvos', `${conta.nome}, ${conta.email}.`);
+      notificacoes.sucesso(`Dados da conta salvos: ${conta.nome}!`, conta.email);
     }
   };
 
@@ -145,7 +145,7 @@ export default function PaginaAdministracaoUsuarios() {
     setExclusaoAberta(false);
     setIdAberta(null);
     lista.recarregar();
-    notificacoes.sucesso(`Conta de ${conta.nome} excluída`, 'O que ela fez continua na auditoria.');
+    notificacoes.sucesso(`Conta excluída: ${conta.nome}!`, 'O que ela fez continua na auditoria.');
   };
 
   const verAtividade = (conta: ContaDTO) =>
@@ -158,7 +158,7 @@ export default function PaginaAdministracaoUsuarios() {
     <>
       <CabecalhoPagina
         titulo="Usuários"
-        descricao="As contas que entram no Orynt: quem são, o perfil, o que cada uma pode fazer e quando entrou pela última vez."
+        descricao="As contas que entram no Quorum: quem são, o perfil, o que cada uma pode fazer e quando entrou pela última vez."
         acoes={
           <Botao icone={UserPlus} onClick={() => abrirFormulario({ tipo: 'NOVA' })} disabled={!carregado}>
             Novo usuário

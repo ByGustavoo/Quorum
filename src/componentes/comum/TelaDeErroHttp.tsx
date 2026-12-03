@@ -9,10 +9,12 @@ import estilos from './MolduraDeErro.module.css';
 
 interface TelaDeErroHttpProps {
   terminal: ReactNode;
+  tom?: 'destaque' | 'erro';
   sobretitulo: string;
   titulo: string;
   descricao: ReactNode;
   acoes: ReactNode;
+  acoesEmpilhadas?: boolean;
 }
 
 export function TelaDeErroHttp(props: TelaDeErroHttpProps) {

@@ -38,7 +38,7 @@ import type { ContextoDasSessoes, SugestaoDeTempoOcioso } from '@/regras/sessoes
 import { formatarNumero } from '@/utilitarios/formatacao';
 import { juntarClasses } from '@/utilitarios/juntarClasses';
 import locais from './DetalheSessao.module.css';
-import { SeloEstadoSessao, SeloOrynt, SeloSituacaoSessao } from './SeloSituacaoSessao';
+import { SeloEstadoSessao, SeloQuorum, SeloSituacaoSessao } from './SeloSituacaoSessao';
 
 interface AcoesDoDetalhe {
   aoAbrirSessao: (pid: number) => void;
@@ -163,7 +163,7 @@ function CorpoDetalhe({ sessao, sessoes, contexto, sugestao, ...acoes }: CorpoDe
         <div className={estilos.selos}>
           {sessao.tipo !== 'CLIENTE' ? <Selo tom="neutro">{rotuloTipoProcesso[sessao.tipo]}</Selo> : null}
           <SeloEstadoSessao estado={estadoExibido(sessao)} />
-          {sessao.doOrynt ? <SeloOrynt /> : null}
+          {sessao.doQuorum ? <SeloQuorum /> : null}
           {situacoes.map((situacao) => (
             <SeloSituacaoSessao key={situacao} situacao={situacao} />
           ))}
@@ -186,7 +186,7 @@ function CorpoDetalhe({ sessao, sessoes, contexto, sugestao, ...acoes }: CorpoDe
           texto={comando.comando}
           copiado="Copiado"
           anuncio="Comando copiado para a área de transferência."
-          tituloDoErro="Não foi possível copiar o comando"
+          tituloDoErro="Não foi possível copiar o comando!"
           descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto do comando e copie por lá."
         >
           <p className={estilos.leitura}>{comando.explicacao}</p>
@@ -212,7 +212,7 @@ function SecaoSugestao({ sugestao, aoAbrirPapel }: { sugestao: SugestaoDeTempoOc
       texto={sugestao.comando}
       copiado="Copiado"
       anuncio="Comando copiado para a área de transferência."
-      tituloDoErro="Não foi possível copiar o comando"
+      tituloDoErro="Não foi possível copiar o comando!"
       descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto do comando e copie por lá."
     >
       <p className={juntarClasses(estilos.leitura, locais.comIcone)}>
@@ -295,7 +295,7 @@ function SecaoConsulta({
       texto={sessao.consulta}
       copiado="Copiada"
       anuncio="Consulta copiada para a área de transferência."
-      tituloDoErro="Não foi possível copiar a consulta"
+      tituloDoErro="Não foi possível copiar a consulta!"
       descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto da consulta e copie por lá."
     >
       <p className={estilos.leitura}>

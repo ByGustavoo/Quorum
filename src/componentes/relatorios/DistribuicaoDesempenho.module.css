@@ -44,6 +44,20 @@
   display: flex;
   gap: 2px;
   height: 16px;
+  animation: crescerBarra var(--duracao-chegada) var(--curva-saida) 180ms backwards;
+}
+
+.linha + .linha .barra {
+  animation-delay: 300ms;
+}
+
+@keyframes crescerBarra {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 .segmento {

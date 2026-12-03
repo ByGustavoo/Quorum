@@ -1,11 +1,11 @@
 <div align="center"> <br>
-  <img align="center" alt="orynt-react" height="150" width="150" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" />
+  <img align="center" alt="quorum-react" height="150" width="150" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" />
 </div>
 
 <br>
 
 <div align="center">
-  <strong>Orynt</strong> é o frontend de uma aplicação para monitorar, analisar e administrar bancos PostgreSQL, que guia quem desenvolve até a origem de um problema: <em>toda lentidão tem uma origem</em>. Ele reúne o dashboard, os relatórios, as consultas SQL com histórico e planos de execução, os objetos do banco, os papéis, as sessões e as permissões, e a administração das contas que usam o Orynt. O backend ainda não existe: o login, a conexão e os dados são simulados, e só os arquivos exportados e os textos copiados levam a marca de dados demonstrativos.
+  <strong>Quorum</strong> é o frontend de uma aplicação para monitorar, analisar e administrar bancos de dados (hoje, o PostgreSQL), que guia quem desenvolve até a origem de um problema: <em>toda lentidão tem uma origem</em>. Ele reúne o dashboard, os relatórios, as consultas SQL com histórico e planos de execução, os objetos do banco, os papéis, as sessões e as permissões, e a administração das contas que usam o Quorum. O backend ainda não existe: o login, a conexão e os dados são simulados, e só os arquivos exportados e os textos copiados levam a marca de dados demonstrativos.
 </div>
 
 <br> <br>
@@ -34,9 +34,10 @@
 
 ## 🎯 Objetivo
 
-Ajudar quem desenvolve ou administra um banco PostgreSQL a sair de um número fora do normal e chegar
-à causa dele. O nome vem de orientação: o Orynt aponta o caminho entre o que a métrica mostra e a
-consulta que explica.
+Ajudar quem desenvolve ou administra bancos de dados (hoje, o PostgreSQL) a sair de um número fora do
+normal e chegar à causa dele. O nome vem de quórum, o número mínimo de participantes que precisa concordar para
+uma decisão valer; nos bancos de dados, é a maioria das réplicas que confirma uma escrita. O Quorum faz o mesmo com
+um problema: junta a métrica, a consulta e o plano de execução até que as evidências concordem sobre a causa.
 
 <br>
 
@@ -52,11 +53,11 @@ consulta que explica.
 
 * **Usuários e permissões (concluído):** as telas Papéis, Sessões, Alterações e Permissões estão prontas, com dados demonstrativos. Papéis e Permissões criam, alteram e excluem papéis e concedem e revogam acesso, sempre depois de uma revisão.
 
-* **Administração (concluído):** as telas Usuários e Auditoria estão prontas: contas do Orynt com perfil e permissões, convite, bloqueio de login e o registro do que cada conta acessou e fez.
+* **Administração (concluído):** as telas Usuários e Auditoria estão prontas: contas do Quorum com perfil e permissões, convite, bloqueio de login e o registro do que cada conta acessou e fez.
 
 * **Backup (concluído, só no front):** as telas Resumo, Histórico e Agendamentos estão prontas e interativas, com dados demonstrativos. O destino é sempre o computador da pessoa, com um cartão de progresso que acompanha em todas as telas. Nenhum backup real é executado.
 
-* **Pendente:** a API (OryntAPI). O contrato que ela precisa cumprir está em [`docs/api-contrato.md`](docs/api-contrato.md).
+* **Pendente:** a API (QuorumAPI). O contrato que ela precisa cumprir está em [`docs/api-contrato.md`](docs/api-contrato.md).
 
 <br>
 
@@ -100,13 +101,13 @@ consulta que explica.
 
 * Dicas legíveis nos dois temas, abertas pelo mouse, pelo teclado ou pelo toque, que não cobrem a linha que está sendo lida
 
-* Quando uma tela quebra ou uma parte do Orynt não chega ao navegador, uma tela de erro com "Recarregar a página" no lugar da página em branco, com o menu e o cabeçalho funcionando
+* Quando uma tela quebra ou uma parte do Quorum não chega ao navegador, uma tela de erro com "Recarregar a página" no lugar da página em branco, com o menu e o cabeçalho funcionando
 
 * Páginas de erro 404, 403 e de falha geral no mesmo visual: um terminal psql que digita a consulta pelo endereço e mostra a resposta do banco (0 linhas, permissão negada ou conexão perdida), sobre um fundo animado com grade, brilhos e pulsos de luz
 
 * A página 404 sugere a tela mais parecida com o endereço digitado, entre as que a conta pode abrir, tolerando erros de digitação, acentos e o grupo que faltou (`/tabelas` leva a Objetos do banco › Tabelas)
 
-* Versão e data de lançamento do Orynt Web e da Orynt API em Configurações
+* Versão e data de lançamento do Quorum Web e da Quorum API em Configurações
 
 * Painel Telas em Configurações: um interruptor por tela tira a tela do menu da conta, sem apagar nada; o endereço de uma tela oculta explica o que houve e oferece "Mostrar de novo"
 
@@ -292,7 +293,7 @@ consulta que explica.
 
 * Inventário dos usuários e dos grupos do banco, com busca pelo nome ou pela descrição e filtros de tipo, atributo e situação; o papel da conexão em uso leva o selo "Você"
 
-* Sessões abertas agora e o limite de cada usuário, o último uso visto pelo Orynt e a validade da senha, com ordenação pelas colunas e 15 papéis por página
+* Sessões abertas agora e o limite de cada usuário, o último uso visto pelo Quorum e a validade da senha, com ordenação pelas colunas e 15 papéis por página
 
 * Superusuários com login além do criado na instalação, senhas vencidas ou que vencem em até 7 dias, senhas em MD5, usuários com 80% ou mais do limite de conexões, usuários sem nenhuma sessão em 30 dias e grupos vazios em destaque, com atalhos que filtram cada caso
 
@@ -352,7 +353,7 @@ consulta que explica.
 
 * Editar, trocar a senha e excluir um papel; pôr e tirar de um grupo, com as opções de herança, `SET ROLE` e `ADMIN`; conceder e revogar no banco, num esquema, numa tabela (também por coluna), numa sequência, numa função ou em todos os objetos de um esquema; definir e retirar privilégios padrão
 
-* A senha nunca sai do navegador: o Orynt calcula o verificador SCRAM-SHA-256 e só ele vai à API; "Gerar senha forte" e o medidor de força ajudam a escolher
+* A senha nunca sai do navegador: o Quorum calcula o verificador SCRAM-SHA-256 e só ele vai à API; "Gerar senha forte" e o medidor de força ajudam a escolher
 
 * Toda alteração passa por uma revisão: os comandos na ordem em que rodam, numa transação só, o que muda no acesso de cada papel, o que continua por outro caminho e os avisos; excluir, tirar superusuário e revogar de PUBLIC pedem o nome digitado
 
@@ -366,11 +367,11 @@ consulta que explica.
 
 🔹 **Usuários e permissões › Alterações**
 
-* Linha do tempo, agrupada por dia, de tudo o que o Orynt mudou nos papéis e nas permissões do servidor, aplicado, desfeito ou recusado, com a conta, o papel da conexão, quando, os comandos e a resposta do banco, com busca, filtros e desfazer
+* Linha do tempo, agrupada por dia, de tudo o que o Quorum mudou nos papéis e nas permissões do servidor, aplicado, desfeito ou recusado, com a conta, o papel da conexão, quando, os comandos e a resposta do banco, com busca, filtros e desfazer
 
 🔹 **Administração › Usuários**
 
-* As contas que entram no Orynt (não os papéis do banco): nome, e-mail, perfil, situação, último acesso e criação, com busca, filtros, paginação e atalhos para as contas bloqueadas, os convites expirados e as contas sem acesso há 30 dias
+* As contas que entram no Quorum (não os papéis do banco): nome, e-mail, perfil, situação, último acesso e criação, com busca, filtros, paginação e atalhos para as contas bloqueadas, os convites expirados e as contas sem acesso há 30 dias
 
 * Painel "Perfis" ao lado da lista: o que cada perfil pode fazer, quantas contas tem e quantas permissões dá, filtrando a lista com um clique
 
@@ -422,7 +423,7 @@ consulta que explica.
 
 🔹 **Backup › Agendamentos**
 
-* São lembretes: com o Orynt aberto, avisam na hora prevista e a pessoa confirma. Com o site fechado, nada roda
+* São lembretes: com o Quorum aberto, o sino do cabeçalho avisa na hora prevista e a pessoa confirma no modal do lembrete. Com o site fechado, nada roda
 
 * Fazer agora, ver, editar, duplicar, excluir, ativar e desativar, com a situação calculada: ativo, inativo, atrasado ou sem conexão
 
@@ -468,8 +469,8 @@ também aparecem na própria tela de login, com um botão que preenche os campos
 
 | Campo | Valor |
 |---|---|
-| E-mail | `demo@orynt.local` |
-| Senha | `orynt-demo` |
+| E-mail | `demo@quorum.local` |
+| Senha | `quorum-demo` |
 
 Ela é a conta inicial, com perfil de Administrador. Em Administração › Usuários dá para criar outras contas: o convite aparece no detalhe da conta, no cartão "Caixa de entrada simulada", e o link abre a tela onde a pessoa define a senha. Depois disso a conta entra no login com as permissões dela, e as telas que ela não pode abrir somem do menu.
 
@@ -477,10 +478,10 @@ Qualquer outra combinação mostra "E-mail ou senha incorretos". Para voltar à 
 entrar, abra o menu da conta (o círculo com a inicial, no canto superior direito) e use "Sair".
 
 O link "Esqueceu sua senha?" abre a recuperação de senha. Ela também é fictícia: nenhum e-mail é
-enviado. Informe `demo@orynt.local` e o código de verificação aparece no cartão "Caixa de entrada
+enviado. Informe `demo@quorum.local` e o código de verificação aparece no cartão "Caixa de entrada
 simulada", na própria tela, com o botão "Usar código". Qualquer outro e-mail passa pela mesma etapa e
 recebe a mesma resposta, mas só as contas que existem recebem um código. A senha nova vale para as contas
-criadas em Administração › Usuários; a da conta de demonstração continua `orynt-demo`.
+criadas em Administração › Usuários; a da conta de demonstração continua `quorum-demo`.
 
 <br>
 
@@ -495,70 +496,70 @@ O console do navegador tem os mesmos controles e alguns a mais:
 
 ```js
 // Define o resultado da próxima tentativa de conexão
-oryntSimulacao.cenario('SENHA_INCORRETA')
+quorumSimulacao.cenario('SENHA_INCORRETA')
 
 // Faz as rotas que começam assim responderem 503 (false desliga)
-oryntSimulacao.falhar('/dashboard')
+quorumSimulacao.falhar('/dashboard')
 
 // Com '/conexoes', a verificação da conexão falha e o dashboard oferece "Tentar novamente"
-oryntSimulacao.falhar('/conexoes')
+quorumSimulacao.falhar('/conexoes')
 
 // Fixa a latência em milissegundos, para ver os esqueletos (false volta ao normal)
-oryntSimulacao.latencia(8000)
+quorumSimulacao.latencia(8000)
 
 // Com '/relatorios', o resumo, a exportação e a comparação mostram o estado de erro
-oryntSimulacao.falhar('/relatorios')
+quorumSimulacao.falhar('/relatorios')
 
 // Com '/consultas', as telas Todas, Histórico e Planos de execução mostram o estado de erro
-oryntSimulacao.falhar('/consultas')
+quorumSimulacao.falhar('/consultas')
 
 // Com '/sistema', a linha da versão da API em Configurações mostra o estado de erro
-oryntSimulacao.falhar('/sistema')
+quorumSimulacao.falhar('/sistema')
 
 // Com '/conta', o painel Telas de Configurações mostra o estado de erro, e o menu mostra todas as telas
-oryntSimulacao.falhar('/conta')
+quorumSimulacao.falhar('/conta')
 
 // Com '/objetos' ou '/usuarios', as telas de Objetos do banco ou as de Papéis, Sessões, Permissões e Alterações mostram o estado de erro
-oryntSimulacao.falhar('/usuarios')
+quorumSimulacao.falhar('/usuarios')
 
 // Esvazia os dados das telas, para ver os estados vazios (esvaziar(false) restaura)
-oryntSimulacao.esvaziar()
+quorumSimulacao.esvaziar()
 
 // Com '/administracao' ou '/auditoria', as telas de Administração mostram o estado de erro
-oryntSimulacao.falhar('/auditoria')
+quorumSimulacao.falhar('/auditoria')
 
-// Volta as contas do Orynt e a auditoria ao início, só com a conta de demonstração, e sai
-oryntSimulacao.restaurarAdministracao()
+// Volta as contas do Quorum e a auditoria ao início, só com a conta de demonstração, e sai
+quorumSimulacao.restaurarAdministracao()
 
 // Os próximos backups falham no meio (falharBackups(false) desliga)
-oryntSimulacao.falharBackups()
+quorumSimulacao.falharBackups()
 
 // Volta os agendamentos e o histórico de backup ao início
-oryntSimulacao.restaurarBackup()
+quorumSimulacao.restaurarBackup()
 
-// Desfaz todas as alterações de papéis e permissões feitas pelo Orynt no simulador
-oryntSimulacao.restaurarPapeis()
+// Desfaz todas as alterações de papéis e permissões feitas pelo Quorum no simulador
+quorumSimulacao.restaurarPapeis()
 
 // Faz o banco simulado recusar toda alteração por falta de permissão (recusarAlteracoes(false) desliga)
-oryntSimulacao.recusarAlteracoes()
+quorumSimulacao.recusarAlteracoes()
 
 // Muda o track_functions simulado do servidor ('none', 'pl' ou 'all'; o padrão é 'pl')
-oryntSimulacao.rastrearFuncoes('none')
+quorumSimulacao.rastrearFuncoes('none')
 
 // Encerra a conexão simulada com o banco
-oryntSimulacao.encerrarSessao()
+quorumSimulacao.encerrarSessao()
 
 // Na recuperação de senha, faz o código enviado expirar agora
-oryntSimulacao.expirarCodigo()
+quorumSimulacao.expirarCodigo()
 
 // Na etapa da nova senha, faz o prazo da troca acabar agora
-oryntSimulacao.expirarRedefinicao()
+quorumSimulacao.expirarRedefinicao()
 
 // Com '/autenticacao/recuperacao', as três etapas da recuperação mostram o erro do servidor
-oryntSimulacao.falhar('/autenticacao/recuperacao')
+quorumSimulacao.falhar('/autenticacao/recuperacao')
 
 // Encerra o login e a conexão, e recarrega na tela de login
-oryntSimulacao.sair()
+quorumSimulacao.sair()
 ```
 
 <br>
@@ -584,13 +585,13 @@ oryntSimulacao.sair()
 
 Copie `.env.example` para `.env` para alterar os valores.
 
-`public/config.js` define `window.__ORYNT_CONFIG__` e é carregado antes da aplicação, para que o mesmo
+`public/config.js` define `window.__QUORUM_CONFIG__` e é carregado antes da aplicação, para que o mesmo
 build sirva qualquer ambiente. `urlApi` tem prioridade sobre `VITE_URL_API`; `versao` e `dataLancamento`
 aparecem em Configurações › Versões. Sem `versao`, a tela usa o `version` do `package.json`.
 
 ```js
-window.__ORYNT_CONFIG__ = {
-  urlApi: 'https://api.exemplo.com/orynt',
+window.__QUORUM_CONFIG__ = {
+  urlApi: 'https://api.exemplo.com/quorum',
   versao: '1.0.0',
   dataLancamento: '2026-09-29T14:32:05Z',
 };

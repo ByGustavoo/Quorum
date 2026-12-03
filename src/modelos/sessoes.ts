@@ -42,7 +42,7 @@ export interface SessaoDTO {
   consultaId: string | null;
   bloqueadaPor: number[];
   bloqueios: BloqueioDTO[];
-  doOrynt: boolean;
+  doQuorum: boolean;
 }
 
 export interface PapelDasSessoesDTO {

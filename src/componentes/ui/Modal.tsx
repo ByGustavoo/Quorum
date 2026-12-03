@@ -162,7 +162,7 @@ export function Modal({
               </p>
             ) : null}
           </div>
-          <BotaoIcone icone={X} rotulo="Fechar" tamanho="sm" onClick={aoFechar} className={estilos.fechar} />
+          <BotaoIcone icone={X} rotulo="Fechar" tamanho="sm" tom="perigo" onClick={aoFechar} className={estilos.fechar} />
         </header>
 
         {children ? <div className={estilos.conteudo}>{children}</div> : null}

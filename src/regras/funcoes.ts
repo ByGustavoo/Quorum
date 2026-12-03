@@ -383,14 +383,14 @@ export function textoDaColetaDasFuncoes(contexto: ContextoDasFuncoes): TextoDaCo
   if (dias >= DIAS_DE_OBSERVACAO) {
     return {
       curto: `Uso medido desde ${data}`,
-      completo: `O Orynt coleta o uso das funções deste banco desde ${data}. As chamadas e os tempos são os dos últimos ${DIAS_DE_OBSERVACAO} dias.${rastreamento}`,
+      completo: `O Quorum coleta o uso das funções deste banco desde ${data}. As chamadas e os tempos são os dos últimos ${DIAS_DE_OBSERVACAO} dias.${rastreamento}`,
       incompleta: false,
     };
   }
   const desde = dias < 1 ? 'hoje' : `há ${formatarNumero(dias)} ${pluralizar(dias, 'dia', 'dias')}`;
   return {
     curto: `Uso medido desde ${data}`,
-    completo: `O Orynt começou a coletar o uso das funções deste banco ${desde}. Uma função só é marcada sem chamadas depois de ${DIAS_DE_OBSERVACAO} dias de coleta.${rastreamento}`,
+    completo: `O Quorum começou a coletar o uso das funções deste banco ${desde}. Uma função só é marcada sem chamadas depois de ${DIAS_DE_OBSERVACAO} dias de coleta.${rastreamento}`,
     incompleta: true,
   };
 }
@@ -555,7 +555,7 @@ export function avisosDaFuncao(funcao: FuncaoDTO, contexto: ContextoDasFuncoes):
     const quando = desde < 1 ? 'hoje' : `há ${formatarNumero(Math.floor(desde))} ${pluralizar(Math.floor(desde), 'dia', 'dias')}`;
     avisos.push({
       tom: 'aviso',
-      texto: `O Orynt começou a ver ${artigo === 'a' ? 'esta' : 'este'} ${substantivo} ${quando} e ainda não ${artigo} viu ser ${chamada}. Uma rotina só é marcada sem chamadas depois de ${DIAS_DE_OBSERVACAO} dias de coleta, para uma rotina nova não ser tomada por esquecida.`,
+      texto: `O Quorum começou a ver ${artigo === 'a' ? 'esta' : 'este'} ${substantivo} ${quando} e ainda não ${artigo} viu ser ${chamada}. Uma rotina só é marcada sem chamadas depois de ${DIAS_DE_OBSERVACAO} dias de coleta, para uma rotina nova não ser tomada por esquecida.`,
     });
   }
   return avisos;
@@ -585,7 +585,7 @@ export function comandosDaFuncao(funcao: FuncaoDTO, contexto: ContextoDasFuncoes
       situacao: 'RISCO_DE_SEGURANCA',
       rotulo: 'Comando que fixa o caminho de busca',
       comando: comandoDoSearchPath(funcao),
-      explicacao: `Faz ${artigo} ${substantivo} procurar os objetos só no esquema ${funcao.esquema} e, por último, nos temporários. Se o código usa objetos de outro esquema sem o nome do esquema, inclua esse esquema no caminho antes de rodar. O Orynt não executa nada no banco.`,
+      explicacao: `Faz ${artigo} ${substantivo} procurar os objetos só no esquema ${funcao.esquema} e, por último, nos temporários. Se o código usa objetos de outro esquema sem o nome do esquema, inclua esse esquema no caminho antes de rodar. O Quorum não executa nada no banco.`,
     });
   }
   if (situacoes.includes('SEM_CHAMADAS')) {
@@ -594,7 +594,7 @@ export function comandosDaFuncao(funcao: FuncaoDTO, contexto: ContextoDasFuncoes
       situacao: 'SEM_CHAMADAS',
       rotulo: artigo === 'a' ? 'Comando que remove a função' : 'Comando que remove o procedimento',
       comando: comandosDeRemocao(funcao).join('\n'),
-      explicacao: `${desativados ? 'Remove primeiro o gatilho desativado, que impede a remoção, e depois ' : 'Remove '}${artigo} ${substantivo}. Antes, procure o nome no código da aplicação e nos agendamentos: uma rotina mensal ou anual não aparece em 30 dias. O Orynt não executa nada no banco.`,
+      explicacao: `${desativados ? 'Remove primeiro o gatilho desativado, que impede a remoção, e depois ' : 'Remove '}${artigo} ${substantivo}. Antes, procure o nome no código da aplicação e nos agendamentos: uma rotina mensal ou anual não aparece em 30 dias. O Quorum não executa nada no banco.`,
     });
   }
   return comandos;

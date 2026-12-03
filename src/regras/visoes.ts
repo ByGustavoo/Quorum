@@ -383,7 +383,7 @@ export function avisosDaVisao(visao: VisaoDTO, contexto: ContextoDasVisoes): Avi
       tom: 'aviso',
       texto: ultimaAtualizacao
         ? `A última atualização foi ${formatarTempoRelativo(ultimaAtualizacao, new Date(contexto.geradoEm))}, mais de ${HORAS_ATE_DESATUALIZAR} horas atrás. Quem lê a view recebe os dados daquele momento.${lidaNoPeriodo}`
-        : `O Orynt não registrou nenhuma atualização nos últimos 30 dias. Quem lê a view recebe dados de antes disso.${lidaNoPeriodo}`,
+        : `O Quorum não registrou nenhuma atualização nos últimos 30 dias. Quem lê a view recebe dados de antes disso.${lidaNoPeriodo}`,
     });
   }
 

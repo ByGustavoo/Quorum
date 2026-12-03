@@ -6,6 +6,7 @@
   border: 1px solid var(--borda);
   border-radius: var(--raio-lg);
   box-shadow: var(--sombra-flutuante);
+  --deslocamento-de-abertura: -6px;
   animation: abrir var(--duracao-base) var(--curva-saida);
 }
 
@@ -14,6 +15,7 @@
 }
 
 .deBaixo {
+  --deslocamento-de-abertura: 6px;
   transform-origin: bottom left;
 }
 
@@ -25,9 +27,21 @@
   transform-origin: bottom right;
 }
 
+.saindo {
+  pointer-events: none;
+  animation: fechar 140ms var(--curva-entrada) forwards;
+}
+
 @keyframes abrir {
   from {
     opacity: 0;
-    transform: translateY(-4px) scale(0.98);
+    transform: translateY(var(--deslocamento-de-abertura)) scale(0.97);
+  }
+}
+
+@keyframes fechar {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--deslocamento-de-abertura) * 0.5)) scale(0.98);
   }
 }

@@ -1,6 +1,6 @@
-# Contrato da API — OryntAPI
+# Contrato da API — QuorumAPI
 
-Este documento descreve as rotas que o OryntWeb consome e como ele as consome. Foi escrito a
+Este documento descreve as rotas que o QuorumWeb consome e como ele as consome. Foi escrito a
 partir do código do front-end (`src/servicos/`, `src/modelos/`, `src/api/`) e do simulador
 (`src/dados/simulacao/`), que hoje é a implementação de referência.
 
@@ -13,7 +13,7 @@ espera. Onde algo depende de uma decisão do backend, o texto diz **A DEFINIR NO
 
 | Item | Valor |
 |---|---|
-| URL base | `VITE_URL_API`, ou `window.__ORYNT_CONFIG__.urlApi` quando preenchido. Padrão: `http://localhost:8080/api`. A URL definitiva é **A DEFINIR NO BACKEND**. |
+| URL base | `VITE_URL_API`, ou `window.__QUORUM_CONFIG__.urlApi` quando preenchido. Padrão: `http://localhost:8080/api`. A URL definitiva é **A DEFINIR NO BACKEND**. |
 | Formato | JSON em UTF-8. O front envia `Accept: application/json` e, quando há corpo, `Content-Type: application/json`. |
 | Nomes | Campos em português, em camelCase sem acento. Enums em MAIÚSCULAS. Rotas em português, em kebab-case. |
 | Instantes | ISO 8601 em UTC (`2026-10-10T19:15:10.651Z`). |
@@ -27,7 +27,7 @@ ficam salvas na conta do usuário, e uma delas por vez fica ativa na sessão, po
 `POST /conexoes/{id}/ativacao`:
 
 ```http
-Set-Cookie: orynt_sessao=<token opaco>; HttpOnly; Secure; SameSite=Strict; Path=/
+Set-Cookie: quorum_sessao=<token opaco>; HttpOnly; Secure; SameSite=Strict; Path=/
 ```
 
 * O front nunca lê nem guarda o token. Toda requisição sai com `credentials: 'include'`.
@@ -94,7 +94,7 @@ Toda resposta de erro tem este corpo, o mesmo dos outros projetos:
 | `409` | `CONFLITO` | Estado de erro da região |
 | `429` | `LIMITE_EXCEDIDO` | Pede para aguardar antes de tentar de novo; na recuperação de senha, pede um novo código |
 | outros `>= 400` | `SERVIDOR` | Estado de erro com "Tentar novamente"; o `detail` não é exibido |
-| sem resposta | `REDE` | "O Orynt não respondeu" |
+| sem resposta | `REDE` | "O Quorum não respondeu" |
 | 15 s sem resposta | `TEMPO_ESGOTADO` | "O servidor demorou demais para responder" |
 
 ### 2.2 Falhas de conexão com o banco
@@ -147,13 +147,13 @@ ajustar `PROBLEMAS_CONEXAO` em `src/modelos/conexao.ts`.
 | `GET` | `/usuarios/sessoes` | O retrato do `pg_stat_activity` do servidor: cada sessão com o papel, o banco, a aplicação, o estado, a espera, a consulta com os literais trocados, quem a bloqueia e os bloqueios que segura | sim |
 | `GET` | `/usuarios/permissoes` | As permissões de cada objeto do banco (o banco, os esquemas, as tabelas, as visões, as sequências e as funções), os papéis com as participações e os privilégios padrão | sim |
 | `POST` | `/usuarios/alteracoes` | Executa, numa transação, as operações de papéis e de permissões revisadas na tela | sim |
-| `GET` | `/usuarios/alteracoes` | O histórico das alterações feitas pelo Orynt no servidor, aplicadas e recusadas | sim |
+| `GET` | `/usuarios/alteracoes` | O histórico das alterações feitas pelo Quorum no servidor, aplicadas e recusadas | sim |
 | `GET` | `/sistema/versao` | Versão publicada da API e a data de lançamento | não |
 | `GET` | `/conta/telas-ocultas` | As telas que a conta tirou do menu | sim |
 | `PUT` | `/conta/telas-ocultas` | Troca a lista de telas que a conta tirou do menu | sim |
 | `POST` | `/autenticacao/convite/verificacao` | Confere o token de um convite e devolve o nome e o e-mail | não |
 | `POST` | `/autenticacao/convite` | Define a senha pelo convite | não |
-| `GET` | `/administracao/contas` | As contas do Orynt | sim |
+| `GET` | `/administracao/contas` | As contas do Quorum | sim |
 | `POST` | `/administracao/contas` | Cria uma conta e envia o convite | sim |
 | `PATCH` | `/administracao/contas/{id}` | Edita o nome e o e-mail, ativa ou desativa | sim |
 | `PUT` | `/administracao/contas/{id}/permissoes` | Troca o perfil e as permissões | sim |
@@ -1730,7 +1730,7 @@ limita o tamanho, e a tela busca, filtra, ordena e decide a situação de cada s
 * `bloqueadaPor` é o `pg_blocking_pids(pid)`. `bloqueios` são as linhas de `pg_locks` do `pid`: `tipo` traduz
   `locktype` (`relation`, `transactionid`, `tuple`, `advisory`), `alvo` é o nome da tabela, `xid N` ou a tabela
   com a linha, `modo` é o `mode` e `concedido` é o `granted`.
-* `doOrynt` é verdadeiro só na sessão que a API usou para tirar o retrato: a tela nunca a aponta.
+* `doQuorum` é verdadeiro só na sessão que a API usou para tirar o retrato: a tela nunca a aponta.
 
 A tela só lê. Os comandos que ela oferece são `pg_cancel_backend` e `pg_terminate_backend`, prontos para copiar.
 `401` sem conexão ativa, como as outras rotas de dados.
@@ -1795,18 +1795,18 @@ identificadores (`quote_ident`) e os literais (`quote_literal`) e monta o SQL pe
   (`src/regras/inversasAlteracoes.ts`), ou `null` quando não há desfazer (exclusão, troca de senha). A API só as
   guarda e as valida quando chegam de volta como `operacoes`. `desfaz` é o `id` da alteração desfeita: a API marca
   `desfeitaPor` nela e responde `409` quando ela não existe, foi recusada ou já foi desfeita.
-* **Sucesso:** `201` com `AlteracaoDTO`. `conta` é o e-mail da conta do Orynt que fez a alteração.
+* **Sucesso:** `201` com `AlteracaoDTO`. `conta` é o e-mail da conta do Quorum que fez a alteração.
 * **Recusa do banco:** `422`, com o `detail` do PostgreSQL e o `type` pelo SQLSTATE: `database-permission-denied`
   (42501), `database-dependent-objects` (2BP01), `database-duplicate-object` (42710), `database-undefined-object`
   (42704), `database-invalid-grant` (0LP01), `database-object-in-use` (55006) e `database-command-failed` (os
   outros). A recusa também entra no histórico, com `resultado` `RECUSADA` e `falha`. Nenhum comando da transação
   fica aplicado.
-* `400` quando o pedido não segue o formato; `401` sem conexão ativa; `403` quando a conta do Orynt não tem
+* `400` quando o pedido não segue o formato; `401` sem conexão ativa; `403` quando a conta do Quorum não tem
   `BANCO_PAPEIS_ALTERAR` ou `BANCO_PERMISSOES_ALTERAR` (seção 1.1). A recusa do próprio banco continua `422`.
 
 ### 12.5 `GET /usuarios/alteracoes`
 
-Sem parâmetros. Devolve `200` com `ListaAlteracoesDTO`: as alterações feitas pelo Orynt no servidor da conexão
+Sem parâmetros. Devolve `200` com `ListaAlteracoesDTO`: as alterações feitas pelo Quorum no servidor da conexão
 ativa, da mais recente à mais antiga, aplicadas e recusadas, numa resposta só. A tela busca, filtra e pagina no
 navegador. `401` sem conexão ativa.
 
@@ -1814,7 +1814,7 @@ navegador. `401` sem conexão ativa.
 
 ## 13. Administração
 
-Contas do Orynt (quem entra na aplicação), não papéis do PostgreSQL. Todas as rotas desta seção pedem
+Contas do Quorum (quem entra na aplicação), não papéis do PostgreSQL. Todas as rotas desta seção pedem
 `ADMIN_USUARIOS`; sem ela a resposta é `403` e o servidor registra `ACESSO_NEGADO` na auditoria.
 
 ### 13.1 Regras que a API aplica, não o front
@@ -1903,7 +1903,7 @@ período, por módulo e por ação, e as tentativas negadas.
 
 ### 14.2 `POST /auditoria/acessos`
 
-Pede só a sessão. O front avisa a tela que abriu (`AcessoTelaDTO`, um caminho da lista de telas do Orynt). A API
+Pede só a sessão. O front avisa a tela que abriu (`AcessoTelaDTO`, um caminho da lista de telas do Quorum). A API
 confere a permissão da tela e registra `TELA_ACESSADA` (`204`) ou `ACESSO_NEGADO` (`403`); caminho desconhecido
 volta `400`. É um evento por tela aberta: trocar filtros ou páginas não gera eventos.
 

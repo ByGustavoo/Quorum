@@ -168,7 +168,7 @@ function CorpoDetalhe({ alteracao, todas, aoAbrirAlteracao }: CorpoDetalheProps)
         </h3>
         <dl className={estilos.pares}>
           <div>
-            <dt>Conta do Orynt</dt>
+            <dt>Conta do Quorum</dt>
             <dd className={alteracao.conta ? 'codigo' : undefined}>{alteracao.conta || 'Não informada'}</dd>
           </div>
           <div>
@@ -205,7 +205,7 @@ function CorpoDetalhe({ alteracao, todas, aoAbrirAlteracao }: CorpoDetalheProps)
         texto={alteracao.comandos.join('\n')}
         copiado="Copiado"
         anuncio="Comandos copiados para a área de transferência."
-        tituloDoErro="Não foi possível copiar os comandos"
+        tituloDoErro="Não foi possível copiar os comandos!"
         descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto dos comandos e copie por lá."
       >
         {notaDosComandos ? <p className={estilos.leitura}>{notaDosComandos}</p> : null}

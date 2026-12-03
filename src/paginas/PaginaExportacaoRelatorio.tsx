@@ -34,7 +34,7 @@ const TITULO = 'Exportação';
 
 function descreverSemConexao(situacao: SituacaoConexao): string {
   if (situacao === 'DESCONECTADA') return 'Conecte um banco para exportar o resumo de um período.';
-  if (situacao === 'INDISPONIVEL') return 'O Orynt não conseguiu confirmar a conexão com o banco.';
+  if (situacao === 'INDISPONIVEL') return 'O Quorum não conseguiu confirmar a conexão com o banco.';
   return 'Preparando a conexão com o banco.';
 }
 
@@ -185,11 +185,11 @@ function CorpoExportacao({
     void baixarArquivos(arquivos);
     const [primeiro] = arquivos;
     if (arquivos.length === 1 && primeiro) {
-      notificacoes.sucesso('Arquivo gerado', `${primeiro.nome} foi para os downloads do navegador.`);
+      notificacoes.sucesso('Arquivo gerado!', `${primeiro.nome} foi para os downloads do navegador.`);
       return;
     }
     notificacoes.sucesso(
-      `${arquivos.length} arquivos gerados`,
+      `${arquivos.length} arquivos gerados!`,
       'Eles foram para os downloads do navegador. Se só o primeiro chegar, permita vários downloads para este site.',
     );
   };

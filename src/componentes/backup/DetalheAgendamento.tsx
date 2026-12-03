@@ -67,7 +67,7 @@ export function DetalheAgendamento({ agendamento, aoFechar, aoEditar, aoDuplicar
 
           {exibido.situacao === 'ATRASADO' ? (
             <Nota tom="aviso" icone={TriangleAlert} titulo="A hora passou e o backup não foi feito.">
-              O Orynt só avisa com o site aberto: nada roda sozinho. Faça o backup agora, ou salve ou reative o agendamento para a contagem recomeçar.
+              O Quorum só avisa com o site aberto: nada roda sozinho. Faça o backup agora, ou salve ou reative o agendamento para a contagem recomeçar.
             </Nota>
           ) : null}
           {exibido.situacao === 'SEM_CONEXAO' ? (

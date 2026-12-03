@@ -43,18 +43,7 @@
 }
 
 .radio {
-  flex-shrink: 0;
-  width: 1.125rem;
-  height: 1.125rem;
-  margin: 2px 0 0;
-  accent-color: var(--acao);
-  cursor: inherit;
-}
-
-.radio:focus-visible {
-  outline: none;
-  box-shadow: var(--anel-foco);
-  border-radius: var(--raio-pilula);
+  margin-top: 2px;
 }
 
 .iconeOpcao {

@@ -79,11 +79,11 @@
 }
 
 :global([data-travessia]) .marca > svg {
-  view-transition-name: marca-orynt;
+  view-transition-name: marca-quorum;
 }
 
 :global([data-travessia]) .nome {
-  view-transition-name: nome-orynt;
+  view-transition-name: nome-quorum;
 }
 
 @keyframes aparecer {

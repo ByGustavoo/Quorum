@@ -502,14 +502,14 @@ export function textoDaColetaDosPapeis(contexto: Pick<ContextoDosPapeis, 'gerado
   if (dias >= DIAS_DE_OBSERVACAO) {
     return {
       curto: `Sessões acompanhadas desde ${data}`,
-      completo: `O Orynt acompanha as sessões deste banco desde ${data}. O último uso de cada usuário vem dessas amostras, porque o PostgreSQL não registra o último login.`,
+      completo: `O Quorum acompanha as sessões deste banco desde ${data}. O último uso de cada usuário vem dessas amostras, porque o PostgreSQL não registra o último login.`,
       incompleta: false,
     };
   }
   const desde = dias < 1 ? 'hoje' : `há ${diasInteiros(dias)}`;
   return {
     curto: `Sessões acompanhadas desde ${data}`,
-    completo: `O Orynt começou a acompanhar as sessões deste banco ${desde}. Um usuário só é marcado sem uso depois de ${DIAS_DE_OBSERVACAO} dias de coleta.`,
+    completo: `O Quorum começou a acompanhar as sessões deste banco ${desde}. Um usuário só é marcado sem uso depois de ${DIAS_DE_OBSERVACAO} dias de coleta.`,
     incompleta: true,
   };
 }
@@ -541,7 +541,7 @@ function fraseDaValidade(papel: PapelDTO, contexto: ContextoDosPapeis): string {
   const dias = diasAteVencer(papel, contexto) ?? 0;
   const data = papel.validadeSenha ? formatarDia(papel.validadeSenha) : '';
   if (estadoDaSenha(papel, contexto) === 'VENCIDA') {
-    const visto = papel.vistoPorUltimo ? ` O Orynt o viu conectado pela última vez em ${formatarDia(papel.vistoPorUltimo)}.` : '';
+    const visto = papel.vistoPorUltimo ? ` O Quorum o viu conectado pela última vez em ${formatarDia(papel.vistoPorUltimo)}.` : '';
     return `A senha venceu ${haQuantoVenceu(dias)}, em ${data}: o PostgreSQL recusa o login deste usuário até a validade ser renovada.${visto}`;
   }
   return `A senha vence ${quandoVence(dias)}, em ${data}. Depois disso, o PostgreSQL recusa o login de ${papel.nome}, e os serviços que usam este papel deixam de conectar.`;
@@ -559,8 +559,8 @@ function fraseDoLimite(papel: PapelDTO): string {
 
 function fraseSemUso(papel: PapelDTO, contexto: ContextoDosPapeis): string {
   const visto = papel.vistoPorUltimo
-    ? `O Orynt o viu conectado pela última vez em ${formatarDia(papel.vistoPorUltimo)}.`
-    : `O Orynt não o viu conectado nenhuma vez desde ${formatarDia(inicioDaObservacaoDoPapel(papel, contexto))}.`;
+    ? `O Quorum o viu conectado pela última vez em ${formatarDia(papel.vistoPorUltimo)}.`
+    : `O Quorum não o viu conectado nenhuma vez desde ${formatarDia(inicioDaObservacaoDoPapel(papel, contexto))}.`;
   return `Não abriu nenhuma sessão nos últimos ${DIAS_DE_OBSERVACAO} dias. ${visto} Um processo trimestral ou anual não aparece nesse período: confira com quem usa o papel antes de desligar o login.`;
 }
 
@@ -689,7 +689,7 @@ export function avisosDoPapel(papel: PapelDTO, papeis: PapelDTO[], contexto: Con
     const quando = desde < 1 ? 'hoje' : `há ${diasInteiros(desde)}`;
     avisos.push({
       tom: 'aviso',
-      texto: `O Orynt começou a ver este usuário ${quando} e ainda não o viu conectado. Um usuário só é marcado sem uso depois de ${DIAS_DE_OBSERVACAO} dias de coleta, para um papel novo não ser tomado por esquecido.`,
+      texto: `O Quorum começou a ver este usuário ${quando} e ainda não o viu conectado. Um usuário só é marcado sem uso depois de ${DIAS_DE_OBSERVACAO} dias de coleta, para um papel novo não ser tomado por esquecido.`,
     });
   }
 

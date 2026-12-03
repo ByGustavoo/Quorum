@@ -97,7 +97,7 @@ export function DetalheConta({
         aberto={conta !== null}
         aoFechar={() => pedirDescarte(aoFechar)}
         titulo="Detalhes do usuário"
-        descricao={exibida ? `Conta de ${rotuloDoPerfil(exibida.perfil).toLowerCase()} no Orynt, não um papel do banco.` : undefined}
+        descricao={exibida ? `Conta de ${rotuloDoPerfil(exibida.perfil).toLowerCase()} no Quorum, não um papel do banco.` : undefined}
         tamanho="lg"
         focoAoFechar={focoAoFechar}
         rodape={
@@ -167,7 +167,7 @@ export function DetalheConta({
       <DialogoConfirmacao
         aberto={confirmar.tipo === 'DESATIVAR' && exibida !== null}
         titulo={exibida ? `Desativar a conta de ${exibida.nome}?` : 'Desativar a conta?'}
-        descricao="A pessoa sai do Orynt na hora e não consegue entrar até a conta ser ativada de novo. Permissões, conexões salvas e histórico ficam guardados."
+        descricao="A pessoa sai do Quorum na hora e não consegue entrar até a conta ser ativada de novo. Permissões, conexões salvas e histórico ficam guardados."
         textoConfirmar="Desativar"
         destrutivo
         aoConfirmar={() => {
@@ -180,7 +180,7 @@ export function DetalheConta({
       <DialogoConfirmacao
         aberto={confirmar.tipo === 'ENCERRAR_SESSOES' && exibida !== null}
         titulo={exibida ? `Encerrar as sessões de ${exibida.nome}?` : 'Encerrar as sessões?'}
-        descricao="A pessoa sai do Orynt em todos os navegadores e precisa entrar de novo. A conta continua ativa."
+        descricao="A pessoa sai do Quorum em todos os navegadores e precisa entrar de novo. A conta continua ativa."
         textoConfirmar="Encerrar sessões"
         aoConfirmar={() => {
           const depois = confirmar.depois;
@@ -247,7 +247,7 @@ function CorpoDetalhe({
       notificacoes.sucesso(sucesso.titulo, sucesso.descricao);
     } catch (erro) {
       notificacoes.erro(
-        'A conta não foi alterada',
+        'A conta não foi alterada!',
         erro instanceof ErroApi && erro.resposta?.detail ? erro.resposta.detail : descreverFalha(erro),
       );
     } finally {
@@ -257,14 +257,14 @@ function CorpoDetalhe({
 
   const ativar = () =>
     void executar('ATIVAR', () => servicoAdministracao.editarConta(conta.id, { ativa: true }), {
-      titulo: `Conta de ${conta.nome} ativada`,
+      titulo: `Conta ativada: ${conta.nome}!`,
       descricao: conta.convite || situacao === 'DESATIVADA' ? 'Se a pessoa ainda não tem senha, um convite novo foi enviado.' : undefined,
     });
 
   const desativar = () =>
     aoPedirConfirmacao('DESATIVAR', () =>
       void executar('DESATIVAR', () => servicoAdministracao.editarConta(conta.id, { ativa: false }), {
-        titulo: `Conta de ${conta.nome} desativada`,
+        titulo: `Conta desativada: ${conta.nome}!`,
         descricao: 'As sessões abertas foram encerradas.',
       }),
     );
@@ -272,13 +272,13 @@ function CorpoDetalhe({
   const encerrarSessoes = () =>
     aoPedirConfirmacao('ENCERRAR_SESSOES', () =>
       void executar('SESSOES', () => servicoAdministracao.encerrarSessoes(conta.id), {
-        titulo: `Sessões de ${conta.nome} encerradas`,
+        titulo: `Sessões encerradas: ${conta.nome}!`,
         descricao: 'A pessoa precisa entrar de novo.',
       }),
     );
 
   const criadaPor = conta.inicial
-    ? 'Criada na instalação do Orynt.'
+    ? 'Criada na instalação do Quorum.'
     : `Criada em ${formatarInstante(conta.criadaEm)}${conta.criadaPor ? ` por ${conta.criadaPor.nome}` : ''}.`;
 
   return (
@@ -329,7 +329,7 @@ function CorpoDetalhe({
               carregando={emAndamento === 'CONVITE'}
               onClick={() =>
                 void executar('CONVITE', () => servicoAdministracao.reenviarConvite(conta.id), {
-                  titulo: 'Convite reenviado',
+                  titulo: 'Convite reenviado!',
                   descricao: `Um link novo foi para ${conta.email}. O anterior deixou de valer.`,
                 })
               }
@@ -345,7 +345,7 @@ function CorpoDetalhe({
               carregando={emAndamento === 'DESBLOQUEAR'}
               onClick={() =>
                 void executar('DESBLOQUEAR', () => servicoAdministracao.desbloquearConta(conta.id), {
-                  titulo: `Login de ${conta.nome} desbloqueado`,
+                  titulo: `Login desbloqueado: ${conta.nome}!`,
                 })
               }
             >
@@ -472,7 +472,7 @@ function PermissoesDaConta({ conta, contas, ator, aoAtualizar, aoMudarPendencia 
         edicao.diferenca.concedidas.length > 0 ? `concedidas: ${edicao.diferenca.concedidas.map(rotuloDaPermissao).join(', ')}` : '',
         edicao.diferenca.revogadas.length > 0 ? `revogadas: ${edicao.diferenca.revogadas.map(rotuloDaPermissao).join(', ')}` : '',
       ].filter(Boolean);
-      notificacoes.sucesso(`Permissões de ${conta.nome} salvas`, partes.length > 0 ? `${partes.join('; ')}.` : 'O perfil mudou.');
+      notificacoes.sucesso(`Permissões salvas: ${conta.nome}!`, partes.length > 0 ? `${partes.join('; ')}.` : 'O perfil mudou.');
     } catch (erro) {
       setFalha(erro instanceof ErroApi && erro.resposta?.detail ? erro.resposta.detail : descreverFalha(erro));
       setSalvando(false);

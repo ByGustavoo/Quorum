@@ -10,7 +10,7 @@ type JanelaComPasta = Window & {
   showDirectoryPicker?: (opcoes: OpcoesDaPasta) => Promise<FileSystemDirectoryHandle>;
 };
 
-const ID_DA_ESCOLHA = 'orynt-backups';
+const ID_DA_ESCOLHA = 'quorum-backups';
 
 export function navegadorEscolhePasta(): boolean {
   return typeof (window as JanelaComPasta).showDirectoryPicker === 'function';

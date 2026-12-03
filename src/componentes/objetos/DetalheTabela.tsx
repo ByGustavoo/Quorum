@@ -15,7 +15,7 @@ import {
   Waypoints,
   Zap,
 } from 'lucide-react';
-import { Botao, BotaoIcone, Dica, Modal, Nota, Selo } from '@/componentes/ui';
+import { Botao, BotaoIcone, Dica, Modal, Nota, Selo, ValorComSinal } from '@/componentes/ui';
 import type { ConsultaDetalhadaDTO } from '@/modelos/consultas';
 import type { IndiceDaTabelaDTO, ParticaoDTO, TabelaDTO, TipoObjetoBanco } from '@/modelos/objetos';
 import { descreverDisparo } from '@/regras/funcoes';
@@ -40,7 +40,6 @@ import {
 import type { ContextoDasTabelas } from '@/regras/tabelas';
 import { idDoObjeto, rotuloTipoObjeto } from '@/regras/visoes';
 import {
-  formatarComSinal,
   formatarDataHoraCompleta,
   formatarNumero,
   formatarQuantidade,
@@ -199,7 +198,7 @@ function CorpoDetalhe({ tabela, contexto, ...acoes }: CorpoDetalheProps) {
           texto={comando.comando}
           copiado="Copiado"
           anuncio="Comando copiado para a área de transferência."
-          tituloDoErro="Não foi possível copiar o comando"
+          tituloDoErro="Não foi possível copiar o comando!"
           descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto do comando e copie por lá."
         >
           <p className={estilos.leitura}>{comando.explicacao}</p>
@@ -214,13 +213,13 @@ function CorpoDetalhe({ tabela, contexto, ...acoes }: CorpoDetalheProps) {
           texto={sugestao.comando}
           copiado="Copiado"
           anuncio="Comando copiado para a área de transferência."
-          tituloDoErro="Não foi possível copiar o comando"
+          tituloDoErro="Não foi possível copiar o comando!"
           descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto do comando e copie por lá."
         >
           <p className={estilos.leitura}>
             Os planos de execução das consultas que leem {tabela.nome} inteira pedem este índice.
             {sugestao.extensao ? ` Ele precisa da extensão ${sugestao.extensao}.` : ''} CONCURRENTLY cria o índice sem bloquear
-            as gravações. O Orynt não executa nada no banco.
+            as gravações. O Quorum não executa nada no banco.
           </p>
         </SecaoCopiavel>
       ))}
@@ -251,11 +250,11 @@ function SecaoCrescimento({ tabela }: { tabela: TabelaDTO }) {
       {resumo ? (
         <dl className={estilos.medidas}>
           <Medida rotulo="Tamanho hoje" valor={formatarTamanho(resumo.tamanhoFinal)} />
-          <Medida rotulo="No período" valor={formatarComSinal(resumo.variacaoBytes, formatarTamanho)} />
+          <Medida rotulo="No período" valor={<ValorComSinal valor={resumo.variacaoBytes} formatar={formatarTamanho} />} />
           <Medida rotulo="Linhas hoje" valor={formatarNumero(resumo.linhasFinais)} />
           <Medida
             rotulo="Linhas no período"
-            valor={formatarComSinal(resumo.variacaoLinhas, formatarNumero)}
+            valor={<ValorComSinal valor={resumo.variacaoLinhas} formatar={formatarNumero} />}
           />
         </dl>
       ) : null}
@@ -388,13 +387,13 @@ function SecaoAutovacuum({ tabela }: { tabela: TabelaDTO }) {
               texto={restaurar}
               copiado="Copiado"
               anuncio="Comando copiado para a área de transferência."
-              tituloDoErro="Não foi possível copiar o comando"
+              tituloDoErro="Não foi possível copiar o comando!"
               descricaoDoErro="O navegador bloqueou a área de transferência. Selecione o texto do comando e copie por lá."
             >
               <p className={estilos.leitura}>
                 {autovacuumDesligado(tabela)
-                  ? 'Liga de novo o autovacuum nesta tabela. Antes, confira por que ele foi desligado: às vezes foi de propósito, durante uma carga grande. O Orynt não executa nada no banco.'
-                  : 'Apaga os ajustes desta tabela, que passa a seguir a configuração do servidor. O Orynt não executa nada no banco.'}
+                  ? 'Liga de novo o autovacuum nesta tabela. Antes, confira por que ele foi desligado: às vezes foi de propósito, durante uma carga grande. O Quorum não executa nada no banco.'
+                  : 'Apaga os ajustes desta tabela, que passa a seguir a configuração do servidor. O Quorum não executa nada no banco.'}
               </p>
             </SecaoCopiavel>
           ) : null}

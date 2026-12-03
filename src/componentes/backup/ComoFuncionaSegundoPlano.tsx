@@ -14,7 +14,7 @@ export function ComoFuncionaSegundoPlano({ className }: { className?: string }) 
     <Dica
       focavel
       larga
-      titulo="Você pode continuar usando o Orynt"
+      titulo="Você pode continuar usando o Quorum"
       conteudo={
         <>
           {situacoes.map(({ situacao, efeito }) => (

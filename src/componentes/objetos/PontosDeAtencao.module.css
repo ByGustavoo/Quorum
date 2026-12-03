@@ -312,8 +312,18 @@ span.botaoDoPonto {
 }
 
 .maisRecolhido {
-  color: var(--texto-terciario);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding-inline: var(--espaco-2);
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-pilula);
+  background-color: var(--superficie-suave);
+  color: var(--texto);
   font-size: var(--tamanho-xs);
+  font-weight: var(--peso-forte);
+  white-space: nowrap;
 }
 
 .verRecolhido {

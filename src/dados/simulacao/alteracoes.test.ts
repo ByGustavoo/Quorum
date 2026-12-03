@@ -22,7 +22,7 @@ const agora = new Date(2026, 9, 19, 15, 7, 23);
 const contaDaDemonstracao: ContaSimulada = {
   id: 'u1',
   nome: 'Demonstração',
-  email: 'demo@orynt.local',
+  email: 'demo@quorum.local',
   perfil: 'ADMINISTRADOR',
   permissoes: [],
   ativa: true,
@@ -52,10 +52,10 @@ function cookies(): string {
     conectadaEm: new Date(2026, 9, 19, 14, 40).toISOString(),
     simulada: true,
   };
-  const acesso = { id: 'u1', nome: 'Demonstração', email: 'demo@orynt.local' };
+  const acesso = { id: 'u1', nome: 'Demonstração', email: 'demo@quorum.local' };
   return [
-    `orynt_sessao_simulada=${encodeURIComponent(JSON.stringify(sessao))}`,
-    `orynt_acesso_simulado=${encodeURIComponent(JSON.stringify(acesso))}`,
+    `quorum_sessao_simulada=${encodeURIComponent(JSON.stringify(sessao))}`,
+    `quorum_acesso_simulado=${encodeURIComponent(JSON.stringify(acesso))}`,
   ].join('; ');
 }
 
@@ -147,7 +147,7 @@ describe('POST /usuarios/alteracoes', () => {
     expect(situacoesDoPapel(ana!, contexto())).toEqual([]);
     expect(permissoes().papeis.some((papel) => papel.nome === 'ana')).toBe(true);
     expect(historico()).toHaveLength(1);
-    expect(historico()[0]).toMatchObject({ resultado: 'APLICADA', conta: 'demo@orynt.local', papelDaConexao: 'postgres' });
+    expect(historico()[0]).toMatchObject({ resultado: 'APLICADA', conta: 'demo@quorum.local', papelDaConexao: 'postgres' });
   });
 
   it('nunca guarda o verificador da senha, nem no histórico nem no armazenamento do simulador', () => {
