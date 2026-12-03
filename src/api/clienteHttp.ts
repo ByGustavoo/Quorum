@@ -1,10 +1,10 @@
-import { ambiente } from '@/configuracoes/ambiente';
+import { ambiente } from '@/constants/ambiente';
 import { ErroApi, tipoPorStatus } from './ErroApi';
 import { lerErrorResponse, registrarErro } from './tratamentoErros';
 import type { MetodoHttp, Transporte, ValorConsulta } from './transporte';
 import { transporteFetch } from './transporteFetch';
 
-export interface OpcoesRequisicao {
+interface OpcoesRequisicao {
   consulta?: Record<string, ValorConsulta>;
   signal?: AbortSignal;
 }
@@ -32,7 +32,7 @@ let transporteCarregado: Promise<Transporte> | null = null;
 function obterTransporte(): Promise<Transporte> {
   transporteCarregado ??=
     ambiente.fonteDados === 'simulada'
-      ? import('@/dados/simulacao/transporteSimulado').then((modulo) => modulo.transporteSimulado)
+      ? import('@/mocks/transporteSimulado').then((modulo) => modulo.transporteSimulado)
       : Promise.resolve(transporteFetch);
   return transporteCarregado;
 }

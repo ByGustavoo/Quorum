@@ -1,0 +1,8 @@
+export type SituacaoPermissao =
+  | 'DEFINIDOR_ABERTO'
+  | 'TODOS_CRIAM'
+  | 'ESCRITA_NA_LEITURA'
+  | 'REPASSE'
+  | 'SEM_USAGE'
+  | 'SEM_PRIVILEGIO_PADRAO'
+  | 'USAGE_SEM_OBJETOS';

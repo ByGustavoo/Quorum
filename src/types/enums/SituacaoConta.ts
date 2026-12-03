@@ -1,0 +1,1 @@
+export type SituacaoConta = 'ATIVA' | 'CONVITE_PENDENTE' | 'CONVITE_EXPIRADO' | 'BLOQUEADA' | 'DESATIVADA';

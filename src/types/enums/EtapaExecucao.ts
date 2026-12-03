@@ -1,0 +1,1 @@
+export type EtapaExecucao = 'CONECTANDO' | 'LENDO_ESTRUTURA' | 'EXPORTANDO' | 'FINALIZANDO';

@@ -57,7 +57,7 @@ de entrada e a paleta do produto muda.
 | Rota inicial | `/login` é a primeira tela. Sem login, qualquer outra rota leva a ela. |
 | Depois do login | O usuário vai direto para `/dashboard`, com ou sem conexão. Quem já está logado e abre `/login` também vai para lá. |
 | Autenticação | Fictícia nesta fase: um e-mail e uma senha de teste definidos no projeto, conferidos pelo simulador. Sem API. Desde 20 de outubro de 2026 as contas criadas em Administração › Usuários também entram, com a senha que a pessoa definiu pelo convite. A recuperação de senha tem tela e fluxo próprios, também simulados (ver "Recuperação de senha"). Não é apresentada como segura. |
-| Credenciais de teste | `demo@quorum.local` e `quorum-demo`, em `src/dados/simulacao/credenciaisDemonstracao.ts`, no README e na própria tela de login. |
+| Credenciais de teste | `demo@quorum.local` e `quorum-demo`, em `src/mocks/autenticacao/credenciaisDemonstracao.ts`, no README e na própria tela de login. |
 | Campos | E-mail e senha, ambos obrigatórios. A senha tem mostrar e ocultar. |
 | Validação | Campo vazio só é cobrado no envio; formato do e-mail, ao sair do campo; depois de um erro, a cada tecla. No envio, o foco vai ao primeiro campo com problema. |
 | Credenciais incorretas | Mensagem única, que não diz qual dos dois campos errou. O e-mail fica preenchido e a senha fica selecionada para ser redigitada. |
@@ -781,7 +781,7 @@ seis sugestões foram aprovadas.
 |---|---|---|
 | Q1 | Executar no banco | Sim, pela API, depois de revisar o SQL; "Copiar" continua ao lado. Revê Q3 de Papéis e Q6 de Permissões. |
 | Q2 | Onde fica | Nas telas que já existem: "Novo papel" no topo de Papéis; "Editar", "Trocar a senha" e "Excluir" no detalhe do papel; "Conceder ou revogar" no topo e no detalhe de Permissões. A tela nova é só o histórico (S1). |
-| Q3 | Contrato | Operações estruturadas (`OperacaoDTO`), nunca SQL livre. A API monta o SQL com os nomes citados; o front mostra a prévia pela mesma regra (`regras/sqlAlteracoes.ts`). Uma rota só, `POST /usuarios/alteracoes`, porque um modelo, um lote e uma exclusão são vários comandos que rodam numa transação. |
+| Q3 | Contrato | Operações estruturadas (`OperacaoDTO`), nunca SQL livre. A API monta o SQL com os nomes citados; o front mostra a prévia pela mesma regra (`constants/usuario/sqlAlteracoes.ts`). Uma rota só, `POST /usuarios/alteracoes`, porque um modelo, um lote e uma exclusão são vários comandos que rodam numa transação. |
 | Q4 | Senha | O navegador calcula o verificador SCRAM-SHA-256 (PBKDF2 com 4096 iterações e SASLprep, como o `\password` do psql) e só ele vai à API. A senha fica só no estado do formulário. O histórico guarda um marcador no lugar do verificador. |
 | Q5 | Excluir com dependências | A tela mostra o que prende o papel e resolve numa transação: `REASSIGN OWNED BY … TO` o herdeiro escolhido, `DROP OWNED BY` e `DROP ROLE`, avisando que outros bancos do servidor precisam do mesmo. |
 | Q6 | O que o GRANT cobre | Participações (com INHERIT, SET e ADMIN), o banco, os esquemas, as tabelas e visões (também por coluna), as sequências, as funções, "todos de um esquema" e os privilégios padrão. |

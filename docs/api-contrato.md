@@ -1,8 +1,8 @@
 # Contrato da API — QuorumAPI
 
 Este documento descreve as rotas que o QuorumWeb consome e como ele as consome. Foi escrito a
-partir do código do front-end (`src/servicos/`, `src/modelos/`, `src/api/`) e do simulador
-(`src/dados/simulacao/`), que hoje é a implementação de referência.
+partir do código do front-end (`src/services/`, `src/types/`, `src/api/`) e do simulador
+(`src/mocks/`), que hoje é a implementação de referência.
 
 **O backend ainda não existe.** Nada aqui foi implementado no servidor: é o contrato que o front
 espera. Onde algo depende de uma decisão do backend, o texto diz **A DEFINIR NO BACKEND**.
@@ -110,7 +110,7 @@ do PostgreSQL nunca é mostrado à pessoa.
 | `/problems/connection-timeout` | `504` | O banco não respondeu a tempo | nenhum |
 
 Os valores de `type` e os status são provisórios: os definitivos são **A DEFINIR NO BACKEND**, e basta
-ajustar `PROBLEMAS_CONEXAO` em `src/modelos/conexao.ts`.
+ajustar `PROBLEMAS_CONEXAO` em `src/constants/conexao/conexao.ts`.
 
 ---
 
@@ -243,13 +243,13 @@ interface NovaSenhaDTO {
 
 ### 4.11 Administração e auditoria
 
-Os tipos estão em `src/modelos/administracao.ts`: `PerfilConta`, `CodigoPermissao`, `ContaDTO`, `ListaContasDTO`,
+Os tipos estão em `src/types/dto/administracao/` e `src/types/enums/`: `PerfilConta`, `CodigoPermissao`, `ContaDTO`, `ListaContasDTO`,
 `NovaContaDTO`, `EdicaoContaDTO`, `PermissoesContaDTO`, `EventoAuditoriaDTO`, `PaginaAuditoriaDTO`,
 `ResumoContaAuditoriaDTO` e `AcessoTelaDTO`.
 
 * `ContaDTO` nunca traz a senha, o hash, o token do convite nem as sessões; só `sessoesAtivas` e `conexoesSalvas`
   como números. `convite` é `null` quando a senha já foi definida. `bloqueadaAte` vem só enquanto o bloqueio vale.
-* A situação da conta é decidida no front (`regras/contas.ts`): `DESATIVADA`, `BLOQUEADA`, `CONVITE_PENDENTE`,
+* A situação da conta é decidida no front (`constants/administracao/contas.ts`): `DESATIVADA`, `BLOQUEADA`, `CONVITE_PENDENTE`,
   `CONVITE_EXPIRADO` e `ATIVA`, nessa ordem.
 * Os perfis são `LEITOR` (dashboard, relatórios e conexões), `ANALISTA` (o Leitor mais consultas, objetos e a
   leitura de papéis, sessões e permissões do banco) e `ADMINISTRADOR` (todo o catálogo). O perfil é um ponto de
@@ -1009,7 +1009,7 @@ interface ListaAlteracoesDTO {
 ## 5. Autenticação
 
 Nesta fase só o simulador responde a estas rotas. A conta de demonstração
-(`src/dados/simulacao/credenciaisDemonstracao.ts`) é a conta inicial, administradora; as outras são criadas em
+(`src/mocks/autenticacao/credenciaisDemonstracao.ts`) é a conta inicial, administradora; as outras são criadas em
 Administração › Usuários (seção 13) e entram com a senha definida pelo convite. A recuperação de senha (5.4 a 5.6) já tem contrato, porque a tela existe; o
 simulador a cumpre sem enviar e-mail e sem gravar a senha.
 
@@ -1771,7 +1771,7 @@ revisão, para `POST /usuarios/alteracoes`. `401` sem conexão ativa, como as ou
 Recebe `PedidoAlteracaoDTO` e executa as `operacoes`, na ordem, numa transação só, no servidor da conexão ativa. É a
 única rota que muda o banco. O front nunca manda SQL: cada operação é estruturada, a API valida os nomes, cita os
 identificadores (`quote_ident`) e os literais (`quote_literal`) e monta o SQL pela mesma regra de
-`src/regras/sqlAlteracoes.ts`, que o front usa para a prévia. A resposta traz o SQL que rodou, que precisa ser igual
+`src/constants/usuario/sqlAlteracoes.ts`, que o front usa para a prévia. A resposta traz o SQL que rodou, que precisa ser igual
 à prévia.
 
 * **SQL de cada operação:** `CRIAR_PAPEL` é `CREATE ROLE` com `LOGIN` ou `NOLOGIN` e os atributos fora do padrão,
@@ -1792,7 +1792,7 @@ identificadores (`quote_ident`) e os literais (`quote_literal`) e monta o SQL pe
   volta numa resposta nem fica no histórico: lá a operação traz `{ "tipo": "OCULTA" }` e o comando,
   `PASSWORD '<verificador SCRAM omitido>'`.
 * **Inversas:** `inversas` são as operações que desfazem esta, calculadas pelo front com o estado que ele mostrou
-  (`src/regras/inversasAlteracoes.ts`), ou `null` quando não há desfazer (exclusão, troca de senha). A API só as
+  (`src/constants/usuario/inversasAlteracoes.ts`), ou `null` quando não há desfazer (exclusão, troca de senha). A API só as
   guarda e as valida quando chegam de volta como `operacoes`. `desfaz` é o `id` da alteração desfeita: a API marca
   `desfeitaPor` nela e responde `409` quando ela não existe, foi recusada ou já foi desfeita.
 * **Sucesso:** `201` com `AlteracaoDTO`. `conta` é o e-mail da conta do Quorum que fez a alteração.
@@ -1936,7 +1936,7 @@ volta `400`. É um evento por tela aberta: trocar filtros ou páginas não gera 
 
 ## 15. Backup
 
-Todas as rotas `/backup` pedem `BACKUP_GERENCIAR`; sem ela a resposta é `403` e o servidor registra `ACESSO_NEGADO`. Elas não dependem da conexão ativa: valem para todas as conexões salvas da conta, e não respondem `401` por falta de banco conectado. **A API não guarda arquivos de backup.** Ela roda o `pg_dump`, com a senha que guarda, e repassa a saída ao navegador sem gravar em disco, nem em arquivo temporário; o destino é sempre o computador de quem fez o pedido. Os dados passam pela API, e o banco precisa estar acessível a partir dela. Os DTOs estão em `src/modelos/backup.ts`.
+Todas as rotas `/backup` pedem `BACKUP_GERENCIAR`; sem ela a resposta é `403` e o servidor registra `ACESSO_NEGADO`. Elas não dependem da conexão ativa: valem para todas as conexões salvas da conta, e não respondem `401` por falta de banco conectado. **A API não guarda arquivos de backup.** Ela roda o `pg_dump`, com a senha que guarda, e repassa a saída ao navegador sem gravar em disco, nem em arquivo temporário; o destino é sempre o computador de quem fez o pedido. Os dados passam pela API, e o banco precisa estar acessível a partir dela. Os DTOs estão em `src/types/backup.ts`.
 
 ### 15.1 Conexões salvas sem conectar
 
@@ -1979,7 +1979,7 @@ Não há rota de armazenamento: o destino é escolhido e usado só no navegador.
 
 * **Pasta escolhida (File System Access API, Chrome e Edge para computador):** o front grava o fluxo direto na pasta, com `FileSystemWritableFileStream`.
 * **Baixar pelo navegador:** o front junta o fluxo no navegador e oferece "Baixar backup" ao terminar, com um clique da pessoa, porque um download sem clique pode ser bloqueado. Backups grandes pedem o armazenamento privado do navegador (OPFS), não a memória.
-* O simulador entrega hoje um `ArquivoDoBackupDTO` (`nome`, `tipo`, `conteudo`) de uma vez. Ligar a API real pede trocar `servicoBackup.buscarArquivo` por um `fetch` em fluxo, aberto logo depois do `POST`, fora do `clienteHttp` e do limite de 15 segundos dele.
+* O simulador entrega hoje um `ArquivoDoBackupDTO` (`nome`, `tipo`, `conteudo`) de uma vez. Ligar a API real pede trocar `backupService.buscarArquivo` por um `fetch` em fluxo, aberto logo depois do `POST`, fora do `clienteHttp` e do limite de 15 segundos dele.
 
 ---
 

@@ -1,0 +1,7 @@
+export type EstadoSessao =
+  | 'ATIVA'
+  | 'OCIOSA'
+  | 'OCIOSA_EM_TRANSACAO'
+  | 'OCIOSA_EM_TRANSACAO_ABORTADA'
+  | 'CHAMADA_DE_FUNCAO'
+  | 'DESATIVADA';

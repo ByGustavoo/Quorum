@@ -464,7 +464,7 @@ dados válido conecta.
 
 O login desta fase é fictício: não há backend nem autenticação real, e ele não deve ser tratado como
 seguro para produção. As credenciais ficam em
-[`src/dados/simulacao/credenciaisDemonstracao.ts`](src/dados/simulacao/credenciaisDemonstracao.ts) e
+[`src/mocks/autenticacao/credenciaisDemonstracao.ts`](src/mocks/autenticacao/credenciaisDemonstracao.ts) e
 também aparecem na própria tela de login, com um botão que preenche os campos.
 
 | Campo | Valor |
@@ -638,34 +638,37 @@ responder `false`.
 
 ```
 src
-├── api             # Cliente HTTP, rotas da API, erros e transporte fetch
-├── componentes
-│   ├── administracao # Lista, detalhe, editor de permissões e perfis das contas; linha do tempo e detalhe da auditoria
-│   ├── comum         # Marca, SQL com cópia, linha do tempo por dia, terminal psql, páginas 404, 403 e de erro e esqueleto do shell
+├── api               # Cliente HTTP, rotas da API, erros e transporte fetch
+├── components
+│   ├── administracao # Lista, detalhe, editor de permissões e perfis das contas do Quorum
+│   ├── auditoria     # Linha do tempo, filtros e detalhe dos eventos de auditoria
+│   ├── aviso         # Sino do cabeçalho, painel de avisos e lembrete de backup
+│   ├── backup        # Formulário em etapas, cartão de acompanhamento, histórico e agendamentos
+│   ├── comum         # Marca, SQL com cópia, linha do tempo por dia, menu de opções e comando de índice
 │   ├── conexao       # Modal e formulário, URL de conexão, conexões salvas e alerta
-│   ├── configuracoes # Seções de aparência, versões, conexão em uso, conexões salvas e telas do menu
-│   ├── consultas     # Lista de consultas, histórico de uma consulta e planos de execução
+│   ├── configuracao  # Seções de aparência, versões, conexão em uso, conexões salvas e telas do menu
+│   ├── consulta      # Lista de consultas, histórico de uma consulta e planos de execução
 │   ├── dashboard     # Indicadores, gráfico de atividade e tabela de consultas
-│   ├── layout        # Menu lateral, cabeçalho, menu da conta, erro dentro da tela e a página "Sem acesso"
+│   ├── erro          # Páginas 404, 403 e de falha geral, terminal psql e erro dentro da tela
+│   ├── layout        # Menu lateral, cabeçalho, menu da conta e transição entre telas
 │   ├── login         # Formulário de acesso e painel animado de monitoramento
-│   ├── objetos       # Views, Índices, Tabelas e Funções: panoramas, pontos de atenção, tabelas e detalhes
+│   ├── objeto        # Views, Índices, Tabelas e Funções: panoramas, pontos de atenção, tabelas e detalhes
 │   ├── recuperacao   # Etapas da recuperação de senha, medidor de força e cartão de demonstração
-│   ├── relatorios    # Barra de período, blocos do resumo, da exportação e da comparação
+│   ├── relatorio     # Barra de período, blocos do resumo, da exportação e da comparação
+│   ├── tela          # Aviso de tela oculta
 │   ├── ui            # Design system
-│   └── usuarios      # Papéis, Sessões e Permissões, e o formulário, a revisão e o histórico das alterações
-├── configuracoes     # Ambiente, nome da aplicação e navegação
-├── dados
-│   └── simulacao     # Simulador da API e dados demonstrativos
-├── estilos           # Tokens, temas e estilos globais
-├── ganchos           # Fluxos de acesso, de recuperação e de conexão, filtros guardados no histórico, navegação entre telas e permissões
+│   └── usuario       # Papéis, Sessões e Permissões, e o formulário, a revisão e o histórico das alterações
+├── constants         # Ambiente, aplicação e navegação, e por pacote os rótulos e as regras puras com testes
+├── hooks             # Hooks gerais na raiz e, por pacote, filtros guardados no histórico, fluxos e navegação entre telas
 ├── layouts           # Estrutura com menu, cabeçalho e conteúdo, e a do login e da recuperação de senha
-├── modelos           # DTOs, enums e rótulos
-├── paginas           # Uma página por rota
-├── provedores        # Tema, notificações, autenticação, conexões, modal de nova conexão e alterações no banco
-├── regras            # Regras puras de cada tela, com testes: filtros, situações, pontos de atenção, comandos SQL e exportações
-├── rotas             # Caminhos, tabela de rotas e guardas de acesso e de conexão
-├── servicos          # Serviços de cada área, sobre o cliente HTTP
-└── utilitarios       # Formatação, SQL, gráficos, SCRAM, gerador de senha, área de transferência e download
+├── mocks             # Simulador da API: transporte, autorização e, por pacote, dados e manipuladores
+├── pages             # Uma página por rota, separadas por pacote
+├── providers         # Tema, notificações, autenticação, conexões, backup local, telas e alterações no banco
+├── routes            # Caminhos, tabela de rotas e guardas de acesso e de conexão
+├── services          # Um serviço por pacote da API, sobre o cliente HTTP
+├── styles            # Tokens, temas e estilos globais
+├── types             # Um arquivo por DTO em dto/<pacote> e por enum em enums, reexportados por @/types
+└── utils             # Formatação, datas, ordenação, SQL, gráficos, SCRAM, paginação, área de transferência e download
 ```
 
 <br>

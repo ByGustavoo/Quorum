@@ -1,0 +1,6 @@
+export type SituacaoSessao =
+  | 'BLOQUEANDO'
+  | 'ESPERANDO_BLOQUEIO'
+  | 'OCIOSA_EM_TRANSACAO'
+  | 'CONSULTA_LONGA'
+  | 'TRANSACAO_LONGA';

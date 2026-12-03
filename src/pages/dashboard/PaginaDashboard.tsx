@@ -1,0 +1,202 @@
+import { useState } from 'react';
+import type { CSSProperties } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ChartNoAxesColumn, SearchX } from 'lucide-react';
+import { ehErroApi } from '@/api/tratamentoErros';
+import { AlertasDeBackup } from '@/components/backup/AlertasDeBackup';
+import { PainelSemConexao } from '@/components/conexao/PainelSemConexao';
+import { GraficoAtividade } from '@/components/dashboard/GraficoAtividade';
+import { ResumoIndicadores } from '@/components/dashboard/ResumoIndicadores';
+import { EsqueletoTabelaConsultas, TabelaConsultas } from '@/components/dashboard/TabelaConsultas';
+import type { OrdenacaoDaTabela } from '@/components/dashboard/TabelaConsultas';
+import { CabecalhoPagina } from '@/components/layout/CabecalhoPagina';
+import { CabecalhoPainel, ConteudoAssincrono, EsqueletoGrafico, EstadoVazio, GrupoOpcoes, Painel } from '@/components/ui';
+import { useDadosAssincronos, useDadosPorChave } from '@/hooks/useDadosAssincronos';
+import type { ResultadoAssincrono } from '@/hooks/useDadosAssincronos';
+import { esperaMaximaDaEtapa, useEntradaCoordenada } from '@/hooks/dashboard/useEntradaCoordenada';
+import { usePermissao } from '@/hooks/usePermissao';
+import { useTituloDocumento } from '@/hooks/useTituloDocumento';
+import { useVerHistorico } from '@/hooks/consulta/useVerHistorico';
+import { useVerPlano } from '@/hooks/consulta/useVerPlano';
+import type { PeriodoDashboard } from '@/types';
+import { descricaoPeriodo, periodosDashboard, rotuloPeriodo } from '@/constants/dashboard/dashboard';
+import { useSessaoEncerrada } from '@/hooks/conexao/useSessaoEncerrada';
+import { useConexao } from '@/providers/ProvedorConexao';
+import type { SituacaoConexao } from '@/providers/ProvedorConexao';
+import { granularidadeDoDashboard, ultimoPeriodoFechado, ultimoPeriodoNaFrase } from '@/constants/relatorio/periodoRelatorio';
+import { caminhos } from '@/routes/caminhos';
+import { backupService, dashboardService } from '@/services';
+import estilos from './PaginaDashboard.module.css';
+
+const PERIODO_INICIAL: PeriodoDashboard = 'ULTIMAS_24_HORAS';
+
+const opcoesPeriodo = periodosDashboard.map((periodo) => ({ valor: periodo, rotulo: rotuloPeriodo[periodo] }));
+
+const ETAPA_INDICADORES = 1;
+const ETAPA_ATIVIDADE = 2;
+const ETAPA_CONSULTAS = 3;
+const LINHAS_DO_ESQUELETO = 10;
+
+function esperaDoEsqueleto(etapa: number, imediato: boolean): CSSProperties {
+  return { '--espera-esqueleto': `${imediato ? 0 : esperaMaximaDaEtapa(etapa)}ms` } as CSSProperties;
+}
+
+function respondeu(resultado: ResultadoAssincrono<unknown>): boolean {
+  return resultado.dados !== null || resultado.erro !== null;
+}
+
+function aguardarEtapa<T>(resultado: ResultadoAssincrono<T>, liberada: boolean): ResultadoAssincrono<T> {
+  return liberada ? resultado : { ...resultado, dados: null, erro: null, carregando: true };
+}
+
+function descreverSemConexao(situacao: SituacaoConexao): string {
+  if (situacao === 'DESCONECTADA') return 'Conecte um banco para ver como ele está se comportando.';
+  if (situacao === 'INDISPONIVEL') return 'O Quorum não conseguiu confirmar a conexão com o banco.';
+  return 'Preparando a conexão com o banco.';
+}
+
+export default function PaginaDashboard() {
+  useTituloDocumento('Dashboard');
+  const { situacao, conexao } = useConexao();
+  const [periodo, setPeriodo] = useState<PeriodoDashboard>(PERIODO_INICIAL);
+  const idDaConexao = conexao?.id ?? null;
+  const [idAcompanhado, setIdAcompanhado] = useState(idDaConexao);
+
+  if (idAcompanhado !== idDaConexao) {
+    setIdAcompanhado(idDaConexao);
+    setPeriodo(PERIODO_INICIAL);
+  }
+
+  return (
+    <>
+      <CabecalhoPagina
+        titulo="Dashboard"
+        descricao={conexao ? `Como o banco se comportou ${descricaoPeriodo[periodo]}.` : descreverSemConexao(situacao)}
+        acoes={
+          conexao ? <GrupoOpcoes rotulo="Período" opcoes={opcoesPeriodo} valor={periodo} aoMudar={setPeriodo} /> : undefined
+        }
+      />
+      {conexao ? <DashboardConectado key={conexao.id} periodo={periodo} /> : <PainelSemConexao />}
+    </>
+  );
+}
+
+function DashboardConectado({ periodo }: { periodo: PeriodoDashboard }) {
+  const verHistorico = useVerHistorico();
+  const verPlano = useVerPlano();
+
+  const [periodoDeEntrada] = useState(periodo);
+  const [trocouDePeriodo, setTrocouDePeriodo] = useState(false);
+  const [ordenacao, setOrdenacao] = useState<OrdenacaoDaTabela>();
+
+  if (!trocouDePeriodo && periodo !== periodoDeEntrada) setTrocouDePeriodo(true);
+
+  const respostaIndicadores = useDadosPorChave(periodo, dashboardService.buscarIndicadores);
+  const respostaAtividade = useDadosPorChave(periodo, dashboardService.buscarAtividade);
+  const respostaConsultas = useDadosPorChave(periodo, dashboardService.buscarConsultas);
+  const veBackup = usePermissao('BACKUP_GERENCIAR');
+  const respostaAlertas = useDadosAssincronos((signal) => (veBackup ? backupService.listarAlertas(signal) : Promise.resolve(null)), [veBackup]);
+
+  const respostas = [respostaIndicadores, respostaAtividade, respostaConsultas];
+  const etapas = useEntradaCoordenada(respostas.every(respondeu) && respondeu(respostaAlertas), ETAPA_CONSULTAS, periodo);
+  const indicadores = aguardarEtapa(respostaIndicadores, etapas >= ETAPA_INDICADORES);
+  const atividade = aguardarEtapa(respostaAtividade, etapas >= ETAPA_ATIVIDADE);
+  const consultas = aguardarEtapa(respostaConsultas, etapas >= ETAPA_CONSULTAS);
+
+  const granularidadeDoResumo = granularidadeDoDashboard[periodo];
+
+  const sessaoEncerrada = respostas.some((resposta) => ehErroApi(resposta.erro, 'NAO_AUTORIZADO'));
+  useSessaoEncerrada(sessaoEncerrada);
+
+  return (
+    <div className={estilos.blocos} style={esperaDoEsqueleto(ETAPA_INDICADORES, trocouDePeriodo)}>
+      {etapas >= ETAPA_INDICADORES && respostaAlertas.dados ? <AlertasDeBackup alertas={respostaAlertas.dados.alertas} variante="recolhida" /> : null}
+      <ResumoIndicadores resultado={indicadores} />
+
+      <Painel aria-labelledby="titulo-atividade" aria-busy={atividade.carregando}>
+        <CabecalhoPainel
+          titulo={<span id="titulo-atividade">Atividade das consultas</span>}
+          descricao={`Consultas executadas ${descricaoPeriodo[periodo]}`}
+          acao={
+            <Link
+              to={caminhos.relatoriosResumo}
+              state={{ periodo: ultimoPeriodoFechado(granularidadeDoResumo, new Date()) }}
+              className={estilos.atalho}
+            >
+              Ver o resumo {ultimoPeriodoNaFrase[granularidadeDoResumo]}
+              <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          }
+        />
+        <div style={esperaDoEsqueleto(ETAPA_ATIVIDADE, trocouDePeriodo)}>
+          <ConteudoAssincrono
+            resultado={atividade}
+            esqueleto={
+              <>
+                <span className="visualmente-oculto" role="status">
+                  Carregando a atividade…
+                </span>
+                <EsqueletoGrafico altura={260} />
+              </>
+            }
+            tituloErro="Não foi possível carregar a atividade"
+          >
+            {(pontos) =>
+              pontos.length > 0 ? (
+                <GraficoAtividade pontos={pontos} periodo={periodo} />
+              ) : (
+                <EstadoVazio
+                  icone={ChartNoAxesColumn}
+                  titulo="Nenhuma atividade no período"
+                  descricao="Quando o banco executar consultas, o volume aparece aqui ao longo do tempo."
+                />
+              )
+            }
+          </ConteudoAssincrono>
+        </div>
+      </Painel>
+
+      <Painel espacamento="nenhum" aria-labelledby="titulo-consultas" aria-busy={consultas.carregando}>
+        <div className={estilos.cabecalhoTabela}>
+          <CabecalhoPainel
+            titulo={<span id="titulo-consultas">Consultas que mais pesam</span>}
+            descricao="As consultas que mais consumiram tempo do banco no período"
+            acao={
+              <Link to={caminhos.consultasTodas} state={{ lista: { periodo } }} className={estilos.atalho}>
+                Ver todas
+                <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </Link>
+            }
+          />
+        </div>
+        <div style={esperaDoEsqueleto(ETAPA_CONSULTAS, trocouDePeriodo)}>
+          <ConteudoAssincrono
+            resultado={consultas}
+            esqueleto={
+              <EsqueletoTabelaConsultas linhas={LINHAS_DO_ESQUELETO} ordenacao={ordenacao} aoOrdenar={setOrdenacao} />
+            }
+            tituloErro="Não foi possível carregar as consultas"
+          >
+            {(lista) =>
+              lista.length > 0 ? (
+                <TabelaConsultas
+                  consultas={lista}
+                  ordenacao={ordenacao}
+                  aoOrdenar={setOrdenacao}
+                  aoVerHistorico={(consulta) => verHistorico(consulta.id, periodo)}
+                  aoVerPlano={(consulta) => verPlano(consulta.id)}
+                />
+              ) : (
+                <EstadoVazio
+                  icone={SearchX}
+                  titulo="Nenhuma consulta registrada no período"
+                  descricao="Escolha um período maior ou aguarde o banco receber consultas."
+                />
+              )
+            }
+          </ConteudoAssincrono>
+        </div>
+      </Painel>
+    </div>
+  );
+}

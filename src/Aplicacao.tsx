@@ -1,8 +1,8 @@
 import { BrowserRouter } from 'react-router-dom';
-import { LimiteDeErro } from '@/componentes/comum/LimiteDeErro';
-import { TelaDeFalha } from '@/componentes/comum/TelaDeFalha';
-import { ProvedoresAplicacao } from '@/provedores/ProvedoresAplicacao';
-import { RotasAplicacao } from '@/rotas/RotasAplicacao';
+import { LimiteDeErro } from '@/components/erro/LimiteDeErro';
+import { TelaDeFalha } from '@/components/erro/TelaDeFalha';
+import { ProvedoresAplicacao } from '@/providers/ProvedoresAplicacao';
+import { RotasAplicacao } from '@/routes/RotasAplicacao';
 
 export default function Aplicacao() {
   return (

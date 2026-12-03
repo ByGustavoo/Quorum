@@ -1,0 +1,1 @@
+export type TipoObjetoBackup = 'TABELA' | 'VISAO' | 'VISAO_MATERIALIZADA' | 'FUNCAO' | 'PROCEDIMENTO' | 'SEQUENCIA';

@@ -1,0 +1,6 @@
+export type SituacaoTabela =
+  | 'IDADE_ALTA'
+  | 'PRECISA_VACUUM'
+  | 'LIDA_INTEIRA'
+  | 'ESTATISTICAS_DESATUALIZADAS'
+  | 'SEM_CHAVE_PRIMARIA';

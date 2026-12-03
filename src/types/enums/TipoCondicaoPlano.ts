@@ -1,0 +1,8 @@
+export type TipoCondicaoPlano =
+  | 'CONDICAO_INDICE'
+  | 'RECHECAGEM'
+  | 'CONDICAO_HASH'
+  | 'FILTRO'
+  | 'FILTRO_JUNCAO'
+  | 'CHAVE_ORDENACAO'
+  | 'CHAVE_AGRUPAMENTO';

@@ -1,4 +1,4 @@
-import { ambiente } from '@/configuracoes/ambiente';
+import { ambiente } from '@/constants/ambiente';
 import type { RequisicaoTransporte, RespostaTransporte, ValorConsulta } from './transporte';
 
 function montarUrl(caminho: string, consulta: Record<string, ValorConsulta>): string {
