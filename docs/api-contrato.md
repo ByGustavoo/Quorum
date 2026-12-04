@@ -64,6 +64,31 @@ Set-Cookie: quorum_sessao=<token opaco>; HttpOnly; Secure; SameSite=Strict; Path
 | `ADMIN_AUDITORIA` | `GET /auditoria` |
 | só a sessão | `GET` e `DELETE /autenticacao/sessao`, `GET /conexoes`, `GET` e `DELETE /conexoes/atual`, `GET /sistema/versao`, `GET` e `PUT /conta/telas-ocultas`, `POST /auditoria/acessos` |
 
+### 1.2 O que o servidor monitorado precisa ter
+
+A API lê o banco monitorado por uma conexão própria, com o usuário da conexão salva. As rotas de dados
+dependem de recursos do PostgreSQL que não vêm ligados numa instalação nova:
+
+| Recurso | Usado por | Como ligar | Sem ele |
+|---|---|---|---|
+| Extensão `pg_stat_statements` | Dashboard, Relatórios, Consultas SQL e as `consultas` de Views, Índices, Tabelas e Funções | `shared_preload_libraries = 'pg_stat_statements'` (exige reiniciar o servidor) e `CREATE EXTENSION pg_stat_statements` no banco | **A DEFINIR NO BACKEND** (seção 16) |
+| Papel `pg_monitor` (ou `pg_read_all_stats`) no usuário da conexão | O texto das consultas e das sessões de outros papéis | `GRANT pg_monitor TO <usuário>` | O PostgreSQL devolve `<insufficient privilege>` no lugar do texto. **A DEFINIR NO BACKEND** (seção 16) |
+| `compute_query_id` (PostgreSQL 14 ou mais novo) | `consultaId` de `GET /usuarios/sessoes` e a ligação entre um plano e a sua consulta | Padrão `auto`, que já liga com o `pg_stat_statements` | `consultaId` vem `null` |
+| `track_functions` em `pl` ou `all` | `uso` de `GET /objetos/funcoes` | `postgresql.conf` | `uso` vem `null` (seção 11.4) |
+| `auto_explain` com `log_analyze`, `log_buffers`, `log_verbose` e `log_format = json` | Planos de execução, `usos` de `GET /objetos/indices` e `leituras` de `GET /objetos/tabelas` | `shared_preload_libraries` ou `session_preload_libraries`. Os planos vão para o log do servidor, e não para uma view | `plano` vem `null`, com `versoes` vazia (seção 10.3) |
+| Extensão `hypopg` (opcional) | Testar as `sugestoes` de índice antes de oferecê-las | `CREATE EXTENSION hypopg` | Se as sugestões aparecem sem teste é **A DEFINIR NO BACKEND** |
+| Leitura dos objetos copiados | Backup | Dono, `SELECT` ou `pg_read_all_data` (PostgreSQL 14 ou mais novo) | O `pg_dump` para com `permission denied`, e a execução termina `FALHOU` |
+| `CREATEROLE`, ou ser dono do objeto ou ter `WITH GRANT OPTION` | `POST /usuarios/alteracoes` | `ALTER ROLE` e `GRANT` | `422` com `database-permission-denied` (seção 12.4) |
+| Superusuário | Só o `metodoSenha` de `GET /usuarios/papeis`, que lê `pg_authid` | — | `metodoSenha` vem `null` (seção 12.1) |
+
+O `pg_stat_statements` e as views `pg_stat_*` só dão o acumulado desde o último reset, ou o retrato do
+instante. Tudo o que é medido por período depende de **amostras** que a API tira de tempos em tempos e
+guarda no próprio banco: os períodos do Dashboard e de Consultas SQL, o Histórico, os Relatórios, o que
+"cresceu nos últimos 30 dias" em Objetos do banco e os campos de Papéis e Sessões lidos nas amostras de
+`pg_stat_activity` (`vistoPorUltimo`, `ociosasEmTransacao30Dias`). O `coletaDesde` de cada lista é o começo
+dessas amostras. A frequência, a retenção e se a coleta roda sem ninguém conectado são **A DEFINIR NO
+BACKEND** (seção 16).
+
 ---
 
 ## 2. Modelo de erro — `ErrorResponseDTO`
@@ -1985,7 +2010,7 @@ Não há rota de armazenamento: o destino é escolhido e usado só no navegador.
 
 ## 16. Pendências do contrato
 
-* Backup: as raízes de pasta permitidas, o formato do arquivo (o simulador usa `.dump`), o limite de execuções simultâneas, como `pg_dump` é chamado, o fuso do horário dos agendamentos e o que fazer com uma ocorrência perdida quando a API estava fora do ar.
+* Backup: as raízes de pasta permitidas, o formato do arquivo (o simulador usa `.dump`), o limite de execuções simultâneas, como `pg_dump` é chamado (a senha vai pelo ambiente do processo, `PGPASSWORD`, ou por um arquivo de senhas temporário, nunca nos argumentos, que os outros usuários da máquina conseguem ler; e o `pg_dump` precisa ser da mesma versão principal do servidor ou mais novo), o fuso do horário dos agendamentos e o que fazer com uma ocorrência perdida quando a API estava fora do ar.
 * Contas: o algoritmo de hash da senha (Argon2id ou bcrypt), o serviço de e-mail dos convites, a duração e a
   ociosidade máxima da sessão, e se o bloqueio por tentativas também conta por origem.
 * Auditoria: retenção, guarda do IP, exportação para um SIEM e proteção contra alteração no banco da API.
@@ -1998,9 +2023,13 @@ Não há rota de armazenamento: o destino é escolhido e usado só no navegador.
 * Fuso usado para alinhar os intervalos da série e os períodos dos relatórios.
 * Quanto histórico fica disponível para os relatórios.
 * Quantidade de consultas devolvidas por `GET /dashboard/consultas` e por `GET /relatorios/resumo` (o simulador devolve 10). A lista completa, paginada, é `GET /consultas`.
-* De onde vêm o tempo mínimo e o máximo quando o período não cobre a vida inteira das estatísticas do banco.
+* De onde vêm o tempo mínimo e o máximo quando o período não cobre a vida inteira das estatísticas do banco (as diferenças entre amostras não os dão; o PostgreSQL 17 permite zerar só os dois com `pg_stat_statements_reset(..., minmax_only => true)`).
 * Quanto tempo de histórico por consulta a API guarda e com que frequência ela coleta os intervalos (`pg_stat_statements` só dá o acumulado).
 * Formato definitivo do `id` da consulta (o `queryid` do PostgreSQL é um inteiro de 64 bits).
+* Versão mínima do PostgreSQL e se o teste de conexão recusa as anteriores. O `compute_query_id`, o `query_id` de `pg_stat_activity` e o `pg_read_all_data` existem a partir do 14; o `GRANT` de papel com `WITH INHERIT` e `WITH SET`, a partir do 16.
+* O que as rotas respondem quando falta algo da seção 1.2 (`pg_stat_statements` não instalado, usuário sem `pg_monitor`) e se o teste de conexão avisa antes. Nenhum `type` cobre isso hoje, e o front mostraria o estado de erro genérico, com "Tentar novamente".
+* Consultas: o que a API faz depois de um `pg_stat_statements_reset()` e quando uma consulta sai das estatísticas pelo limite `pg_stat_statements.max` (o `dealloc` de `pg_stat_statements_info`), sem gravar uma diferença negativa, e se as consultas da própria coleta entram em `GET /consultas` (em Sessões, a sessão da API vem marcada com `doQuorum`).
+* Coleta: se ela roda para todas as conexões salvas mesmo quando ninguém está conectado (sem isso, o histórico fica com buracos nas horas em que ninguém abriu o Quorum, e a coleta depende da senha guardada da conexão) e quando começa o `coletaDesde` de um banco.
 * `sslmode` em `CredenciaisConexaoDTO`, quando o modo SSL entrar no formulário.
 * Views: como a API liga uma consulta à visão que ela lê (análise do texto ou do plano), se guarda a última
   atualização das materializadas além dos 30 dias e se as visões de extensões entram na lista.
@@ -2014,4 +2043,4 @@ Não há rota de armazenamento: o destino é escolhido e usado só no navegador.
   PostgreSQL 16, que não aceita `WITH INHERIT` e `WITH SET` no `GRANT` de um papel.
 * Papéis: com que frequência a API amostra `pg_stat_activity`, quanto tempo guarda o último uso de cada papel e
   o que mostra quando a conexão dela não pode ler `pg_authid`, além do formato da senha.
-* Planos de execução: como a API captura os planos (`auto_explain` com amostragem, `log_min_duration`), quantos guarda por consulta, como decide que dois planos são a mesma versão e se os valores dos parâmetros (`$1`) entram no plano guardado, o que exigiria cuidado com dados pessoais.
+* Planos de execução: como a API captura os planos (`auto_explain` com amostragem, `log_min_duration`), como lê o log do servidor onde o `auto_explain` os escreve (`pg_read_file`, o próprio arquivo do log ou a API do provedor, num banco gerenciado), quantos guarda por consulta, como decide que dois planos são a mesma versão e se os valores dos parâmetros (`$1`) entram no plano guardado, o que exigiria cuidado com dados pessoais.
