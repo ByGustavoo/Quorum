@@ -100,7 +100,7 @@ export function ProvedorTelas({ children }: { children: ReactNode }) {
     (tela: CodigoTela, oculta: boolean) => {
       const outras = atuais.current.filter((item) => item !== tela);
       const rotulo = rotuloDaTela(tela);
-      salvar(oculta ? [...outras, tela] : outras, oculta ? `Não foi possível ocultar a tela: ${rotulo}!` : `Não foi possível mostrar a tela: ${rotulo}!`);
+      salvar(oculta ? [...outras, tela] : outras, oculta ? `Não foi possível ocultar a tela: ${rotulo}` : `Não foi possível mostrar a tela: ${rotulo}`);
     },
     [salvar],
   );

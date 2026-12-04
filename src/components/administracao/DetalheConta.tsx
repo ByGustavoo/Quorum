@@ -228,14 +228,14 @@ function CorpoDetalhe({
 
   const ativar = () =>
     void executar('ATIVAR', () => administracaoService.editarConta(conta.id, { ativa: true }), {
-      titulo: `Conta ativada: ${conta.nome}!`,
+      titulo: `Conta ativada: ${conta.nome}`,
       descricao: conta.convite || situacao === 'DESATIVADA' ? 'Se a pessoa ainda não tem senha, um convite novo foi enviado.' : undefined,
     });
 
   const desativar = () =>
     aoPedirConfirmacao('DESATIVAR', () =>
       void executar('DESATIVAR', () => administracaoService.editarConta(conta.id, { ativa: false }), {
-        titulo: `Conta desativada: ${conta.nome}!`,
+        titulo: `Conta desativada: ${conta.nome}`,
         descricao: 'As sessões abertas foram encerradas.',
       }),
     );
@@ -243,7 +243,7 @@ function CorpoDetalhe({
   const encerrarSessoes = () =>
     aoPedirConfirmacao('ENCERRAR_SESSOES', () =>
       void executar('SESSOES', () => administracaoService.encerrarSessoes(conta.id), {
-        titulo: `Sessões encerradas: ${conta.nome}!`,
+        titulo: `Sessões encerradas: ${conta.nome}`,
         descricao: 'A pessoa precisa entrar de novo.',
       }),
     );
@@ -316,7 +316,7 @@ function CorpoDetalhe({
               carregando={emAndamento === 'DESBLOQUEAR'}
               onClick={() =>
                 void executar('DESBLOQUEAR', () => administracaoService.desbloquearConta(conta.id), {
-                  titulo: `Login desbloqueado: ${conta.nome}!`,
+                  titulo: `Login desbloqueado: ${conta.nome}`,
                 })
               }
             >
@@ -443,7 +443,7 @@ function PermissoesDaConta({ conta, contas, ator, aoAtualizar, aoMudarPendencia 
         edicao.diferenca.concedidas.length > 0 ? `concedidas: ${edicao.diferenca.concedidas.map(rotuloDaPermissao).join(', ')}` : '',
         edicao.diferenca.revogadas.length > 0 ? `revogadas: ${edicao.diferenca.revogadas.map(rotuloDaPermissao).join(', ')}` : '',
       ].filter(Boolean);
-      notificacoes.sucesso(`Permissões salvas: ${conta.nome}!`, partes.length > 0 ? `${partes.join('; ')}.` : 'O perfil mudou.');
+      notificacoes.sucesso(`Permissões salvas: ${conta.nome}`, partes.length > 0 ? `${partes.join('; ')}.` : 'O perfil mudou.');
     } catch (erro) {
       setFalha(erro instanceof ErroApi && erro.resposta?.detail ? erro.resposta.detail : descreverFalha(erro));
       setSalvando(false);

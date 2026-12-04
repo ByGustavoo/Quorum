@@ -57,7 +57,7 @@ export default function PaginaBackupAgendamentos() {
     setAlternando(agendamento.id);
     try {
       await backupService.alternarAgendamento(agendamento.id, ativo);
-      notificacoes.sucesso(`${ativo ? 'Agendamento ativado' : 'Agendamento desativado'}: ${agendamento.nome}!`);
+      notificacoes.sucesso(`${ativo ? 'Agendamento ativado' : 'Agendamento desativado'}: ${agendamento.nome}`);
       setVersao((atual) => atual + 1);
     } catch (erro) {
       notificacoes.erro('Não foi possível mudar o agendamento!', descreverFalha(erro));
@@ -71,7 +71,7 @@ export default function PaginaBackupAgendamentos() {
     setExcluindo(true);
     try {
       await backupService.excluirAgendamento(exclusao.agendamento.id);
-      notificacoes.sucesso(`Agendamento excluído: ${exclusao.agendamento.nome}!`);
+      notificacoes.sucesso(`Agendamento excluído: ${exclusao.agendamento.nome}`);
       setVersao((atual) => atual + 1);
     } catch (erro) {
       notificacoes.erro('Não foi possível excluir o agendamento!', descreverFalha(erro));
@@ -196,7 +196,7 @@ export default function PaginaBackupAgendamentos() {
           aoSalvar={(salva) => {
             guardarSalva(salva);
             setCadastro((atual) => ({ ...atual, aberto: false }));
-            notificacoes.sucesso(`Conexão salva: ${salva.nome}!`);
+            notificacoes.sucesso(`Conexão salva: ${salva.nome}`);
           }}
         />
       ) : null}

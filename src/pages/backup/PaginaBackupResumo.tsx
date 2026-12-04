@@ -262,7 +262,7 @@ export default function PaginaBackupResumo() {
           aoSalvar={(salva) => {
             guardarSalva(salva);
             setCadastro((atual) => ({ ...atual, aberto: false }));
-            notificacoes.sucesso(`Conexão salva: ${salva.nome}!`);
+            notificacoes.sucesso(`Conexão salva: ${salva.nome}`);
           }}
         />
       ) : null}

@@ -100,10 +100,10 @@ function useEnvioDoPlano({ modo, agendamentoId, aoConcluir, aoFechar, aoFalhar }
   const salvarAgendamento = async (dados: DadosAgendamentoDTO) => {
     if (modo === 'EDITAR' && agendamentoId) {
       await backupService.editarAgendamento(agendamentoId, dados);
-      notificacoes.sucesso(`Agendamento salvo: ${dados.nome}!`, descreverFrequencia(dados.frequencia));
+      notificacoes.sucesso(`Agendamento salvo: ${dados.nome}`, descreverFrequencia(dados.frequencia));
     } else {
       await backupService.criarAgendamento(dados);
-      notificacoes.sucesso(`Agendamento criado: ${dados.nome}!`, descreverFrequencia(dados.frequencia));
+      notificacoes.sucesso(`Agendamento criado: ${dados.nome}`, descreverFrequencia(dados.frequencia));
     }
   };
 
@@ -214,7 +214,7 @@ export function ModalPlanoBackup({ aberto, modo, inicial, agendamentoId, aoFecha
     guardarSalva(salva);
     mudar({ conexaoId: salva.id, selecao: { modo: 'BANCO_INTEIRO' } });
     setConexaoNova((atual) => ({ ...atual, aberta: false }));
-    notificacoes.sucesso(`Conexão salva: ${salva.nome}!`);
+    notificacoes.sucesso(`Conexão salva: ${salva.nome}`);
   };
 
   return (
