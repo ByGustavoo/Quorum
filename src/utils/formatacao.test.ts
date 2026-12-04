@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   formatarDataHoraCompleta,
   formatarDataOpcional,
+  formatarDiaComData,
+  formatarDiaSemana,
   formatarDuracaoExtensa,
   formatarDuracaoMs,
   formatarMedia,
@@ -96,6 +98,17 @@ describe('formatarTempoRelativo', () => {
     expect(formatarTempoRelativo('2026-10-10T12:00:00.000Z', agora)).toBe('há 3 h');
     expect(formatarTempoRelativo('2026-10-09T12:00:00.000Z', agora)).toBe('há 1 dia');
     expect(formatarTempoRelativo('2026-10-07T12:00:00.000Z', agora)).toBe('há 3 dias');
+  });
+});
+
+describe('formatarDiaComData', () => {
+  it('escreve o dia da semana com inicial maiúscula, um travessão e a data', () => {
+    expect(formatarDiaComData('2026-11-23T15:00:00')).toBe('Seg — 23/11');
+    expect(formatarDiaComData('2026-11-28T15:00:00')).toBe('Sáb — 28/11');
+  });
+
+  it('usa a mesma inicial maiúscula no dia sozinho', () => {
+    expect(formatarDiaSemana('2026-11-24T15:00:00')).toBe('Ter');
   });
 });
 

@@ -20,6 +20,12 @@
   user-select: text;
 }
 
+.copiar {
+  flex-shrink: 0;
+  min-width: 7rem;
+  justify-content: center;
+}
+
 .extensao {
   color: var(--texto-secundario);
   font-size: var(--tamanho-sm);

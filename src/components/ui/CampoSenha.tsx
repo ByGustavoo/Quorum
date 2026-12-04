@@ -16,7 +16,7 @@ interface CampoSenhaProps
 }
 
 export const CampoSenha = forwardRef<HTMLInputElement, CampoSenhaProps>(function CampoSenha(
-  { rotulo, dica, erro, sucesso, className, id, disabled, preenchimentoAutomatico, complemento, ...resto },
+  { rotulo, dica, erro, sucesso, className, id, disabled, required, preenchimentoAutomatico, complemento, ...resto },
   ref,
 ) {
   const [visivel, setVisivel] = useState(false);
@@ -32,6 +32,7 @@ export const CampoSenha = forwardRef<HTMLInputElement, CampoSenhaProps>(function
       dica={dica}
       erro={erro}
       sucesso={sucesso}
+      obrigatorio={required}
       className={className}
       complemento={complemento}
     >
@@ -43,6 +44,7 @@ export const CampoSenha = forwardRef<HTMLInputElement, CampoSenhaProps>(function
             type={visivel ? 'text' : 'password'}
             className={estilosCampo.entrada}
             disabled={disabled}
+            required={required}
             autoComplete={preenchimentoAutomatico ?? 'off'}
             autoCapitalize="off"
             autoCorrect="off"

@@ -1,7 +1,7 @@
 import type { DirecaoOrdenacao, GranularidadeRelatorio, HistoricoConsultaDTO, PeriodoDashboard, PontoHistoricoDTO, SelecaoHistorico, TrocaDePlanoDTO } from '@/types';
 import { descricaoPeriodo } from '@/constants/dashboard/dashboard';
 
-import { formatarDiaMes, formatarDiaSemana, formatarDuracaoMs, formatarHorario, formatarNumero, formatarPercentual, pluralizar } from '@/utils/formatacao';
+import { formatarDiaComData, formatarDiaMes, formatarDuracaoMs, formatarHorario, formatarNumero, formatarPercentual, pluralizar } from '@/utils/formatacao';
 import { VARIACAO_DESPREZIVEL, destaqueDoTempo, destaqueDoVolume, quantidadePorExtenso } from '@/constants/relatorio/destaquesRelatorio';
 import type { Destaque } from '@/constants/relatorio/destaquesRelatorio';
 import { filtrosIniciais, lerPeriodoDaLista } from './filtrosConsultas';
@@ -115,10 +115,10 @@ export const textosDoIntervalo: Record<PeriodoDashboard, TextosDoIntervalo> = {
     unidade: 'intervalo de 6 horas',
     artigo: 'os',
     plural: 'intervalos',
-    eixo: (instante) => `${formatarDiaSemana(instante)} ${formatarDiaMes(instante)}`,
-    linha: (instante) => `${formatarDiaSemana(instante)} ${formatarDiaMes(instante)}, ${formatarHorario(instante)}`,
+    eixo: formatarDiaComData,
+    linha: (instante) => `${formatarDiaComData(instante)}, ${formatarHorario(instante)}`,
     completo: (instante) =>
-      `${formatarDiaSemana(instante)}, ${formatarDiaMes(instante)}, ${dasAs(instante, 'ULTIMOS_7_DIAS')}`,
+      `${formatarDiaComData(instante)}, ${dasAs(instante, 'ULTIMOS_7_DIAS')}`,
     quando: (instante) => `em ${formatarDiaMes(instante)}, a partir das ${formatarHorario(instante)}`,
     naFrase: (instante) => `${diaPorExtenso(instante)}, ${entreHorarios(instante, 'ULTIMOS_7_DIAS')}`,
   },
@@ -128,8 +128,8 @@ export const textosDoIntervalo: Record<PeriodoDashboard, TextosDoIntervalo> = {
     artigo: 'os',
     plural: 'dias',
     eixo: formatarDiaMes,
-    linha: (instante) => `${formatarDiaSemana(instante)}, ${formatarDiaMes(instante)}`,
-    completo: (instante) => `${formatarDiaSemana(instante)}, ${formatarDiaMes(instante)}`,
+    linha: formatarDiaComData,
+    completo: formatarDiaComData,
     quando: (instante) => `em ${formatarDiaMes(instante)}`,
     naFrase: diaPorExtenso,
   },

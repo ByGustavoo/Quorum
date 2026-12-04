@@ -54,7 +54,7 @@ function blocos(quantidade: number): ReactNode {
 function Medida({ rotulo, children }: { rotulo: string; children: ReactNode }) {
   return (
     <div className={estilos.medida}>
-      <dt>{rotulo}</dt>
+      <dt>{rotulo}:</dt>
       <dd>{children}</dd>
     </div>
   );

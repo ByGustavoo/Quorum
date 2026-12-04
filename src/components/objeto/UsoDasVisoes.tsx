@@ -9,7 +9,7 @@ import { juntarClasses } from '@/utils/juntarClasses';
 import estilos from './FiguraDoPanorama.module.css';
 import proprios from './UsoDasVisoes.module.css';
 
-const TITULO = 'Frescor e leitura';
+const TITULO = 'Atualização e leitura';
 const DESCRICAO = 'Há quanto tempo cada materializada foi atualizada e quantas vezes cada view foi lida em 30 dias';
 const HORAS_NA_ESCALA = HORAS_ATE_DESATUALIZAR * 3;
 const MS_POR_HORA = 3_600_000;

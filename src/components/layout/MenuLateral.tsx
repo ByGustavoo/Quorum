@@ -16,7 +16,7 @@ import {
 import type { ItemNavegacao } from '@/constants/navegacao';
 import { useAutenticacao } from '@/providers/ProvedorAutenticacao';
 import { useTelas } from '@/providers/ProvedorTelas';
-import { navegacaoVisivel } from '@/constants/tela/telasOcultas';
+import { itemOculto } from '@/constants/tela/telasOcultas';
 import { caminhos } from '@/routes/caminhos';
 import { manterTabDentro } from '@/utils/foco';
 import { juntarClasses } from '@/utils/juntarClasses';
@@ -33,7 +33,7 @@ interface MenuLateralProps {
 export function MenuLateral({ recolhido, emGaveta, abertoEmGaveta, aoAlternarRecolhido, aoFecharGaveta }: MenuLateralProps) {
   const { usuario } = useAutenticacao();
   const { estaOculta } = useTelas();
-  const navegacao = useMemo(() => navegacaoVisivel(navegacaoDaConta(usuario), estaOculta), [usuario, estaOculta]);
+  const navegacao = useMemo(() => navegacaoDaConta(usuario), [usuario]);
   const menuRef = useRef<HTMLElement>(null);
   const botaoFecharRef = useRef<HTMLButtonElement>(null);
   const recolhidoVisivel = recolhido && !emGaveta;
@@ -104,8 +104,15 @@ export function MenuLateral({ recolhido, emGaveta, abertoEmGaveta, aoAlternarRec
         </div>
 
         <nav className={estilos.navegacao} aria-label="Seções">
-          {navegacao.map((secao, indice) => (
-            <div className={estilos.secao} key={secao.titulo ?? `secao-${indice}`}>
+          {navegacao.map((secao, indice) => {
+            const secaoOculta = secao.itens.every((item) => itemOculto(item, estaOculta));
+            return (
+            <div
+              key={secao.titulo ?? `secao-${indice}`}
+              className={juntarClasses(estilos.recolhivel, estilos.recolhivelSecao, secaoOculta && estilos.oculto, secaoOculta && estilos.secaoOculta)}
+              aria-hidden={secaoOculta || undefined}
+            >
+            <div className={estilos.secao}>
               {secao.titulo ? (
                 recolhidoVisivel ? (
                   <span className={estilos.divisor} aria-hidden="true" />
@@ -117,14 +124,25 @@ export function MenuLateral({ recolhido, emGaveta, abertoEmGaveta, aoAlternarRec
                 )
               ) : null}
               <ul className={estilos.itens} aria-label={secao.titulo}>
-                {secao.itens.map((item) => (
-                  <li key={item.destino}>
-                    <ItemMenu item={item} recolhido={recolhidoVisivel} marcarPlanejados={!secaoPlanejada(secao)} />
-                  </li>
-                ))}
+                {secao.itens.map((item) => {
+                  const oculto = itemOculto(item, estaOculta);
+                  return (
+                    <li
+                      key={item.destino}
+                      className={juntarClasses(estilos.recolhivel, oculto && estilos.oculto, oculto && estilos.itemOculto)}
+                      aria-hidden={oculto || undefined}
+                    >
+                      <div>
+                        <ItemMenu item={item} recolhido={recolhidoVisivel} marcarPlanejados={!secaoPlanejada(secao)} estaOculta={estaOculta} />
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
-          ))}
+            </div>
+            );
+          })}
         </nav>
 
         <div className={estilos.rodape}>
@@ -153,13 +171,18 @@ export function MenuLateral({ recolhido, emGaveta, abertoEmGaveta, aoAlternarRec
   );
 }
 
+function nenhumaOculta(): boolean {
+  return false;
+}
+
 interface ItemMenuProps {
   item: ItemNavegacao;
   recolhido: boolean;
+  estaOculta?: (destino: string) => boolean;
   marcarPlanejados?: boolean;
 }
 
-function ItemMenu({ item, recolhido, marcarPlanejados = false }: ItemMenuProps) {
+function ItemMenu({ item, recolhido, marcarPlanejados = false, estaOculta = nenhumaOculta }: ItemMenuProps) {
   const { pathname } = useLocation();
   const idFilhos = useId();
   const filhos = item.filhos ?? [];
@@ -233,7 +256,12 @@ function ItemMenu({ item, recolhido, marcarPlanejados = false }: ItemMenuProps) 
         <div className={estilos.recorteFilhos}>
           <ul className={estilos.listaFilhos} aria-label={item.rotulo}>
             {filhos.map((filho) => (
-              <li key={filho.destino}>
+              <li
+                key={filho.destino}
+                className={juntarClasses(estilos.recolhivel, estaOculta(filho.destino) && estilos.oculto)}
+                aria-hidden={estaOculta(filho.destino) || undefined}
+              >
+                <div>
                 <NavLink
                   to={filho.destino}
                   end
@@ -244,6 +272,7 @@ function ItemMenu({ item, recolhido, marcarPlanejados = false }: ItemMenuProps) 
                     <span className={estilos.marcaPlanejado}>Em breve</span>
                   ) : null}
                 </NavLink>
+                </div>
               </li>
             ))}
           </ul>

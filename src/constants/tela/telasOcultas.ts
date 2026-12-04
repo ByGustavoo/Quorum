@@ -53,6 +53,11 @@ export function listarRotulosDasTelas(telas: readonly CodigoTela[]): string {
   return rotulos.length > 0 ? `${rotulos.join(', ')} e ${ultimo ?? ''}` : (ultimo ?? '');
 }
 
+export function itemOculto(item: ItemNavegacao, estaOculta: (destino: string) => boolean): boolean {
+  if (!item.filhos) return estaOculta(item.destino);
+  return item.filhos.every((filho) => estaOculta(filho.destino));
+}
+
 function itemVisivel(item: ItemNavegacao, estaOculta: (destino: string) => boolean): ItemNavegacao[] {
   if (!item.filhos) return estaOculta(item.destino) ? [] : [item];
   const filhos = item.filhos.filter((filho) => !estaOculta(filho.destino));

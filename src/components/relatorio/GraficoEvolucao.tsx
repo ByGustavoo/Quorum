@@ -16,8 +16,8 @@ import { useLarguraElemento } from '@/hooks/useLarguraElemento';
 import { useLeituraDoGrafico } from '@/hooks/useLeituraDoGrafico';
 import type { GranularidadeRelatorio, PontoAtividadeDTO } from '@/types';
 import {
+  formatarDiaComData,
   formatarDiaMes,
-  formatarDiaSemana,
   formatarDuracaoMs,
   formatarHorario,
   formatarNumero,
@@ -58,7 +58,7 @@ const SINCRONIA = 'evolucao-relatorio';
 const margem = { top: 26, right: 8, bottom: 0, left: 0 };
 
 function descreverDia(instante: string): string {
-  return `${formatarDiaSemana(instante)}, ${formatarDiaMes(instante)}`;
+  return formatarDiaComData(instante);
 }
 
 const formatos: Record<GranularidadeRelatorio, FormatoGranularidade> = {
@@ -68,7 +68,7 @@ const formatos: Record<GranularidadeRelatorio, FormatoGranularidade> = {
     cabecalhoTabela: 'Hora',
   },
   SEMANA: {
-    eixo: (instante) => `${formatarDiaSemana(instante)} ${formatarDiaMes(instante)}`,
+    eixo: formatarDiaComData,
     completo: descreverDia,
     cabecalhoTabela: 'Dia',
   },

@@ -87,11 +87,13 @@ export function SecaoTelas({ id, idTitulo }: SecaoConfiguracaoProps) {
 
           <div className={estilosTelas.resumo}>
             <span className={estilosTelas.iconeResumo} aria-hidden="true">
-              {quantidade > 0 ? <EyeOff size={16} strokeWidth={2} /> : <Eye size={16} strokeWidth={2} />}
+              <span key={quantidade > 0 ? 'ocultas' : 'todas'} className={estilosTelas.trocaResumo}>
+                {quantidade > 0 ? <EyeOff size={16} strokeWidth={2} /> : <Eye size={16} strokeWidth={2} />}
+              </span>
             </span>
             <div className={estilosTelas.textosResumo} aria-live="polite">
               {carregado ? (
-                <>
+                <div key={ocultas.join(',')} className={estilosTelas.trocaResumo}>
                   <p className={estilosTelas.tituloResumo}>
                     {quantidade === 0 ? 'Todas as telas no menu' : quantidade === 1 ? '1 tela oculta' : `${quantidade} telas ocultas`}
                   </p>
@@ -100,7 +102,7 @@ export function SecaoTelas({ id, idTitulo }: SecaoConfiguracaoProps) {
                       ? `${fixas} sempre no menu.`
                       : `${listarRotulosDasTelas(ocultas)} ${quantidade === 1 ? 'está fora' : 'estão fora'} do menu. Nada foi apagado.`}
                   </p>
-                </>
+                </div>
               ) : (
                 <>
                   <Esqueleto largura={140} altura={14} />

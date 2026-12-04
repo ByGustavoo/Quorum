@@ -128,9 +128,9 @@ describe('textos de cada intervalo', () => {
   it('descreve o intervalo de 6 horas com o dia da semana', () => {
     const texto = textosDoIntervalo.ULTIMOS_7_DIAS;
 
-    expect(texto.eixo(instante)).toBe('qua 07/10');
-    expect(texto.linha(instante)).toBe('qua 07/10, 12:00');
-    expect(texto.completo(instante)).toBe('qua, 07/10, das 12:00 às 18:00');
+    expect(texto.eixo(instante)).toBe('Qua — 07/10');
+    expect(texto.linha(instante)).toBe('Qua — 07/10, 12:00');
+    expect(texto.completo(instante)).toBe('Qua — 07/10, das 12:00 às 18:00');
     expect(texto.quando(instante)).toBe('em 07/10, a partir das 12:00');
     expect(texto.naFrase(instante)).toBe('na quarta-feira, 7 de outubro, entre 12:00 e 18:00');
   });
@@ -140,7 +140,7 @@ describe('textos de cada intervalo', () => {
     const dia = new Date(2026, 9, 7).toISOString();
 
     expect(texto.eixo(dia)).toBe('07/10');
-    expect(texto.linha(dia)).toBe('qua, 07/10');
+    expect(texto.linha(dia)).toBe('Qua — 07/10');
     expect(texto.quando(dia)).toBe('em 07/10');
     expect(texto.naFrase(dia)).toBe('na quarta-feira, 7 de outubro');
   });

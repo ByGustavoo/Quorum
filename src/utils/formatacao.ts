@@ -121,11 +121,18 @@ export function formatarDiaMes(instante: string): string {
 }
 
 export function formatarDiaSemana(instante: string): string {
-  return formatadorDiaSemana.format(new Date(instante)).replace('.', '');
+  return iniciarComMaiuscula(formatadorDiaSemana.format(new Date(instante)).replace('.', ''));
+}
+
+export function formatarDiaComData(instante: string): string {
+  return `${formatarDiaSemana(instante)} — ${formatarDiaMes(instante)}`;
 }
 
 export function formatarInstante(instante: string): string {
-  return formatadorInstante.format(new Date(instante)).replace('.', '');
+  return formatadorInstante
+    .format(new Date(instante))
+    .replace('.', '')
+    .replace(/ de (\p{Ll})/u, (_, letra: string) => ` de ${letra.toUpperCase()}`);
 }
 
 export function formatarDataHoraCompleta(instante: Date): string {

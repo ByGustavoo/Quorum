@@ -7,8 +7,7 @@ import type { GranularidadeRelatorio, IndicadoresRelatorioDTO } from '@/types';
 import { periodoAnteriorNaFrase } from '@/constants/relatorio/periodoRelatorio';
 import {
   formatarDecimal,
-  formatarDiaMes,
-  formatarDiaSemana,
+  formatarDiaComData,
   formatarHorario,
   formatarNumero,
   formatarQuantidade,
@@ -23,7 +22,7 @@ interface IndicadoresRelatorioProps {
 
 function descreverMomento(instante: string, granularidade: GranularidadeRelatorio): string {
   if (granularidade === 'DIA') return `às ${formatarHorario(instante)}`;
-  return `${formatarDiaSemana(instante)} ${formatarDiaMes(instante)} às ${formatarHorario(instante)}`;
+  return `${formatarDiaComData(instante)} às ${formatarHorario(instante)}`;
 }
 
 export function IndicadoresRelatorio({ indicadores, granularidade }: IndicadoresRelatorioProps) {

@@ -121,3 +121,17 @@
     width: 100%;
   }
 }
+
+.trocaResumo {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  animation: trocarResumo var(--duracao-base) var(--curva-saida);
+}
+
+@keyframes trocarResumo {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

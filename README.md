@@ -225,7 +225,7 @@ um problema: junta a métrica, a consulta e o plano de execução até que as ev
 
 * Materializadas desatualizadas (mais de 24 horas sem atualizar) e sem dados marcadas na lista, e views que nenhuma consulta leu em 30 dias em destaque, com atalhos que filtram cada caso
 
-* Panorama "Frescor e leitura": há quanto tempo cada materializada foi atualizada, contra o limite de 24 horas, e as leituras de cada view em 30 dias
+* Panorama "Atualização e leitura": há quanto tempo cada materializada foi atualizada, contra o limite de 24 horas, e as leituras de cada view em 30 dias
 
 * Pontos de atenção ao lado do panorama, do mais urgente ao menos urgente, cada um com o atalho para a view ou para a lista filtrada
 

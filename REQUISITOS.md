@@ -922,7 +922,7 @@ onde e como aparecem.
   * **Índices, "Para que serve o espaço dos índices":** o espaço total, o espaço que não ajuda nenhuma consulta
     (sem leitura, duplicados ou redundantes e inválidos) e uma barra por situação; cada situação com problema
     filtra a lista, e as cinco tabelas com mais espaço em índices filtram a lista pela tabela.
-  * **Views, "Frescor e leitura":** há quanto tempo cada materializada foi atualizada, numa escala de 72 h com a
+  * **Views, "Atualização e leitura":** há quanto tempo cada materializada foi atualizada, numa escala de 72 h com a
     marca das 24 h, e as leituras de 30 dias de cada visão, com "Sem leitura" e "Por outra visão".
   * **Funções, "Onde vai o tempo das funções":** o tempo total e as seis funções medidas que mais gastaram, com o
     tempo dentro delas separado do tempo nas funções que elas chamam; as não medidas são contadas no rodapé.
