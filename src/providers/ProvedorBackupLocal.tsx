@@ -261,7 +261,7 @@ export function ProvedorBackupLocal({ children }: { children: ReactNode }) {
       try {
         adicionar(await backupService.iniciarDoAgendamento(id), { tipo: 'AGENDAMENTO', id });
       } catch (erro) {
-        notificacoes.erro(`Não foi possível iniciar o backup: ${nome}!`, descreverFalha(erro));
+        notificacoes.erro(`Não foi possível iniciar o backup: ${nome}`, descreverFalha(erro));
       }
     },
     [adicionar, notificacoes],

@@ -180,13 +180,13 @@ export default function PaginaAdministracaoUsuarios() {
     atualizar(conta);
     if (nova) {
       notificacoes.sucesso(
-        `Conta criada: ${conta.nome}!`,
+        `Conta criada: ${conta.nome}`,
         conta.convite ? `O convite foi para ${conta.email} e vale por 7 dias.` : 'Ela fica desativada até alguém ativá-la.',
       );
       setRolarAteAberta(true);
       setIdAberta(conta.id);
     } else {
-      notificacoes.sucesso(`Dados da conta salvos: ${conta.nome}!`, conta.email);
+      notificacoes.sucesso(`Dados da conta salvos: ${conta.nome}`, conta.email);
     }
   };
 
@@ -194,7 +194,7 @@ export default function PaginaAdministracaoUsuarios() {
     modais.fecharExclusao();
     setIdAberta(null);
     lista.recarregar();
-    notificacoes.sucesso(`Conta excluída: ${conta.nome}!`, 'O que ela fez continua na auditoria.');
+    notificacoes.sucesso(`Conta excluída: ${conta.nome}`, 'O que ela fez continua na auditoria.');
   };
 
   const verAtividade = (conta: ContaDTO) =>

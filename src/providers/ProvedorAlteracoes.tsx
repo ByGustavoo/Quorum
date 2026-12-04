@@ -52,7 +52,7 @@ export function ProvedorAlteracoes({ children }: { children: ReactNode }) {
       const inversas = alteracao.inversas;
       notificacoes.notificar({
         variante: 'sucesso',
-        titulo: `${titulo}!`,
+        titulo,
         descricao: [descricao, noBanco].filter(Boolean).join(' ') || undefined,
         acao: inversas
           ? {

@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react';
 import { AreaNotificacoes, ItemNotificacao } from '@/components/ui/Notificacao';
 import type { AcaoNotificacao, MensagemNotificacao, VarianteNotificacao } from '@/components/ui/Notificacao';
-import { terminarComExclamacao } from '@/utils/tituloNotificacao';
+import { pontuarTituloDaNotificacao } from '@/utils/tituloNotificacao';
 
 interface EntradaNotificacao {
   titulo: string;
@@ -74,7 +74,7 @@ export function ProvedorNotificacoes({ children }: { children: ReactNode }) {
   }, []);
 
   const notificar = useCallback((pedida: EntradaNotificacao) => {
-    const entrada = { ...pedida, titulo: terminarComExclamacao(pedida.titulo) };
+    const entrada = { ...pedida, titulo: pontuarTituloDaNotificacao(pedida.titulo) };
     const variante = entrada.variante ?? 'informacao';
     const duracao = calcularDuracao(entrada, variante);
 
