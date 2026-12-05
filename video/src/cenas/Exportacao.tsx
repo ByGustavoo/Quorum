@@ -10,16 +10,16 @@ import { cenas, exportacao } from '../linhaDoTempo';
 import { cores, fontes } from '../tema';
 
 const blocos = [
-  { rotulo: 'Evolução', descricao: 'Volume e tempo médio em cada dia', linhas: '7 linhas' },
-  { rotulo: 'Consultas', descricao: 'As que mais pesaram, com a variação', linhas: '10 linhas' },
+  { rotulo: 'Evolução', descricao: 'Volume e tempo médio em cada dia ou hora', linhas: '7 linhas' },
+  { rotulo: 'Consultas', descricao: 'As que mais pesaram, com o tempo médio e a variação', linhas: '10 linhas' },
   { rotulo: 'Desempenho', descricao: 'Execuções e tempo do banco por faixa', linhas: '3 linhas' },
-  { rotulo: 'Indicadores', descricao: 'Totais do período e a variação', linhas: '6 linhas' },
+  { rotulo: 'Indicadores', descricao: 'Totais do período e a variação contra o anterior', linhas: '6 linhas' },
 ];
 
 const formatos = [
   { rotulo: 'CSV', descricao: 'Um arquivo por bloco, para abrir em planilha.' },
-  { rotulo: 'JSON', descricao: 'Um arquivo com os campos do relatório.' },
-  { rotulo: 'Markdown', descricao: 'Tabelas para wiki, chamado ou pull request.' },
+  { rotulo: 'JSON', descricao: 'Um arquivo com os campos do relatório, para outros sistemas.' },
+  { rotulo: 'Markdown', descricao: 'Um documento com tabelas, para wiki, chamado ou pull request.' },
 ];
 
 const X_CAIXA = 862;

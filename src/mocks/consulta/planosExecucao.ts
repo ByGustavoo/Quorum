@@ -132,14 +132,14 @@ const planoDoEmail: ModeloPlano = {
   raiz: {
     tipo: 'Seq Scan',
     relacao: 'usuarios',
-    custo: [0, 20600],
+    custo: [0, 39752],
     estimadas: 4120,
     largura: 36,
     linhas: 1,
     removidas: 823_999,
     parte: 0.995,
     condicoes: [['FILTRO', '(lower((email)::text) = lower($1))']],
-    buffers: [2410, 11_388],
+    buffers: [4794, 22_598],
     sugestao: {
       colunas: ['lower(email)'],
       comando: 'CREATE INDEX CONCURRENTLY usuarios_lower_email_idx ON usuarios (lower(email));',

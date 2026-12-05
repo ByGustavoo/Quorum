@@ -132,7 +132,7 @@ export function Comparacao() {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 16, color: cores.textoSecundario }}>
-            <span>Consultas executadas em cada dia</span>
+            <span>Consultas executadas</span>
             <span style={{ display: 'flex', gap: 18 }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ width: 12, height: 12, borderRadius: 3, background: cores.grafico }} /> 23/11 a 29/11

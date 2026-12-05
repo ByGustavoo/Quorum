@@ -8,7 +8,7 @@ import { cores, fontes } from '../tema';
 
 const itens = [
   { hora: '20:41', titulo: 'Concedeu SELECT em public.pedidos a relatorio_bi', comando: 'GRANT SELECT ON TABLE public.pedidos TO relatorio_bi;', desfeita: false },
-  { hora: '20:38', titulo: 'Revogou INSERT em public.categorias de relatorio_bi', comando: 'REVOKE INSERT ON TABLE public.categorias FROM relatorio_bi;', desfeita: false },
+  { hora: '20:38', titulo: 'Revogou UPDATE em public.categorias de relatorio_bi', comando: 'REVOKE UPDATE ON TABLE public.categorias FROM relatorio_bi;', desfeita: false },
   { hora: '20:38', titulo: 'Concedeu UPDATE em public.categorias a relatorio_bi', comando: 'GRANT UPDATE ON TABLE public.categorias TO relatorio_bi;', desfeita: true },
   { hora: '20:37', titulo: 'Excluiu teste_varredura', comando: 'DROP OWNED BY teste_varredura; e mais 1 comando', desfeita: false },
   { hora: '20:36', titulo: 'Criou o usuário teste_varredura e mais 7 mudanças', comando: 'CREATE ROLE teste_varredura LOGIN CONNECTION LIMIT 5; e mais 7 comandos', desfeita: false },
@@ -24,7 +24,7 @@ export function Alteracoes() {
       sobretitulo="USUÁRIOS E PERMISSÕES › ALTERAÇÕES"
       titulo="Toda mudança"
       tituloDestaque="fica registrada."
-      subtitulo="Quem fez, quando, os comandos que rodaram e o que o banco recusou. Para desfazer, basta um clique."
+      subtitulo="Quem fez, quando, os comandos que rodaram e o que o banco recusou. Para desfazer, o comando inverso passa pela mesma revisão."
       inicioTitulo={alteracoes.titulo}
       inicioCartao={alteracoes.cartao}
       larguraTexto={580}

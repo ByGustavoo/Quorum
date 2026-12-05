@@ -37,7 +37,7 @@ export function Tabelas() {
       sobretitulo="OBJETOS DO BANCO › TABELAS"
       titulo="Veja o problema"
       tituloDestaque="antes do VACUUM."
-      subtitulo="Espaço, linhas mortas, tabelas lidas inteiras e a idade das transações, antes do VACUUM obrigatório que ninguém interrompe."
+      subtitulo="Espaço, linhas mortas, tabelas lidas inteiras e a idade das transações, antes que o autovacuum precise forçar um VACUUM."
       inicioTitulo={tabelas.titulo}
       inicioCartao={tabelas.cartao}
       larguraTexto={620}
@@ -89,7 +89,7 @@ export function Tabelas() {
           <Snowflake size={22} color={cores.erro} style={{ flexShrink: 0, marginTop: 2 }} />
           <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
             <span style={{ fontSize: 16, lineHeight: 1.4, color: cores.texto }}>
-              A partição <b style={{ fontFamily: fontes.numero, fontWeight: 600 }}>auditoria_2020</b> chegou a 64% do limite de congelamento. No limite, o autovacuum roda um VACUUM obrigatório que lê a partição inteira.
+              A partição <b style={{ fontFamily: fontes.numero, fontWeight: 600 }}>auditoria_2020</b> chegou a 64% do limite de congelamento. No limite, o autovacuum força um VACUUM que percorre a partição inteira e não para quando outro comando precisa dela.
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <span style={{ flex: 1, height: 10, borderRadius: 5, background: cores.neutroSuave, overflow: 'hidden' }}>

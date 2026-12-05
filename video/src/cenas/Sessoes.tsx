@@ -21,8 +21,8 @@ const SQL_BLOQUEIO = 'UPDATE pedidos SET status = $1, atualizado_em = now() WHER
 const cadeia: { pid: string; papel: string; aplicacao: string; estado: string; tom: Tom; segura?: string; tempo: string; legenda: string; nivel: number; espera?: string }[] = [
   { pid: '17232', papel: 'loja_app', aplicacao: 'loja-admin', estado: 'Ociosa em transação', tom: 'aviso', segura: 'Segura 3 sessões', tempo: '11 min 31 s', legenda: 'parada', nivel: 0 },
   { pid: '48437', papel: 'fila_pedidos', aplicacao: 'fila-pedidos', estado: 'Esperando', tom: 'erro', segura: 'Segura 2 sessões', tempo: '34 s', legenda: 'na espera', nivel: 1, espera: 'Espera ShareLock em xid 48211600, que a 17232 segura' },
-  { pid: '29159', papel: 'loja_app', aplicacao: 'loja-api', estado: 'Esperando', tom: 'erro', tempo: '17 s', legenda: 'na espera', nivel: 2, espera: 'Espera ExclusiveLock em pedidos (linha 4.812.077)' },
-  { pid: '54878', papel: 'fila_pedidos', aplicacao: 'fila-pedidos', estado: 'Esperando', tom: 'erro', tempo: 'menos de 1 s', legenda: 'na espera', nivel: 2, espera: 'Espera ExclusiveLock em pedidos (linha 4.812.077)' },
+  { pid: '29159', papel: 'loja_app', aplicacao: 'loja-api', estado: 'Esperando', tom: 'erro', tempo: '17 s', legenda: 'na espera', nivel: 2, espera: 'Espera ExclusiveLock em pedidos na linha (48120,77), que a 48437 segura' },
+  { pid: '54878', papel: 'fila_pedidos', aplicacao: 'fila-pedidos', estado: 'Esperando', tom: 'erro', tempo: 'menos de 1 s', legenda: 'na espera', nivel: 2, espera: 'Espera ExclusiveLock em pedidos na linha (48120,77), que a 48437 segura' },
 ];
 
 function Tempo({ texto }: { texto: string }) {
@@ -39,7 +39,7 @@ function Tempo({ texto }: { texto: string }) {
 
 export function Sessoes() {
   const passo = usePasso();
-  const total = contar(passo, sessoes.contagem, sessoes.duracaoContagem, 18);
+  const total = contar(passo, sessoes.contagem, sessoes.duracaoContagem, TOTAL_CLIENTES);
   const alerta = progresso(passo, sessoes.alerta, 14);
   const pulso = passo > sessoes.alerta ? 0.5 + 0.5 * Math.sin((passo - sessoes.alerta) / 5) : 0;
 
@@ -50,7 +50,7 @@ export function Sessoes() {
       sobretitulo="USUÁRIOS E PERMISSÕES › SESSÕES"
       titulo="Descubra quem"
       tituloDestaque="trava o banco."
-      subtitulo="As conexões de agora e as cadeias de bloqueio: resolver a sessão do topo libera todas as de baixo."
+      subtitulo="As conexões de agora e as cadeias de bloqueio, com a sessão do topo que segura todas as de baixo."
       inicioTitulo={sessoes.titulo}
       inicioCartao={sessoes.cartao}
       larguraTexto={560}
@@ -60,7 +60,7 @@ export function Sessoes() {
           <span style={{ fontSize: 16, color: cores.textoSecundario }}>Conexões agora</span>
           <span style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
             <Numero tamanho={46}>{Math.round(total)}</Numero>
-            <span style={{ fontSize: 16, color: cores.textoSecundario }}>de 100 permitidas pelo max_connections</span>
+            <span style={{ fontSize: 16, color: cores.textoSecundario }}>de 100 permitidas pelo max_connections, fora 1 de replicação</span>
           </span>
           <div style={{ position: 'relative', height: 12, borderRadius: 4, background: cores.neutroSuave, overflow: 'hidden' }}>
             {estados.map(({ rotulo, valor, cor }, indice) => {
@@ -96,7 +96,7 @@ export function Sessoes() {
         <div style={{ height: 1.5, background: cores.borda }} />
         <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           <span style={{ fontSize: 21, fontWeight: 600, color: cores.texto }}>Cadeias de bloqueio</span>
-          <span style={{ fontSize: 15, color: cores.textoSecundario }}>3 sessões esperam por uma sessão. Resolver a sessão do topo libera as de baixo.</span>
+          <span style={{ fontSize: 15, color: cores.textoSecundario }}>3 sessões esperam por uma sessão. Enquanto ela não terminar, nenhuma das de baixo anda.</span>
         </span>
         <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 10 }}>
           {cadeia.map(({ pid, papel, aplicacao, estado, tom, segura, tempo, legenda, nivel, espera }, indice) => {

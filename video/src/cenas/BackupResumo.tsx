@@ -25,7 +25,7 @@ export function BackupResumo() {
   const concluido = passo >= backupResumo.concluido;
   const fimBackup = progresso(passo, backupResumo.concluido, 10);
   const giro = (passo * 24) % 360;
-  const segundos = Math.max(0, Math.floor((passo - backupResumo.progresso) / 3));
+  const segundos = Math.max(0, Math.floor((passo - backupResumo.progresso) * 0.75));
   const percentual = Math.round(andamento * 100);
 
   return (
@@ -72,8 +72,8 @@ export function BackupResumo() {
             <span style={{ fontSize: 15, color: cores.textoSecundario }}>Backups que pedem atenção, dos mais urgentes aos menos urgentes</span>
           </span>
           {[
-            { icone: CircleX, cor: cores.erro, titulo: 'Estrutura semanal: o último backup falhou', texto: 'O PostgreSQL encerrou a conexão enquanto a estrutura do banco era lida.', acao: 'Ver o backup' },
-            { icone: AlarmClock, cor: cores.aviso, titulo: 'Auditoria toda madrugada: backup atrasado', texto: 'O lembrete passou e o backup não foi feito. Com o site fechado, nada roda sozinho.', acao: 'Fazer agora' },
+            { icone: CircleX, cor: cores.erro, titulo: 'Estrutura semanal: O último backup falhou', texto: 'O PostgreSQL encerrou a conexão enquanto a estrutura do banco era lida.', acao: 'Ver o backup' },
+            { icone: AlarmClock, cor: cores.aviso, titulo: 'Auditoria toda madrugada: Backup atrasado', texto: 'O lembrete de loja passou e o backup não foi feito. Com o site fechado, nada roda sozinho.', acao: 'Fazer agora' },
           ].map(({ icone: Icone, cor, titulo, texto, acao }, indice) => (
             <div key={titulo} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px', borderRadius: 12, background: cores.superficieSuave, ...entradaItem(passo, 34 + indice * 4) }}>
               <Icone size={20} color={cor} style={{ flexShrink: 0 }} />

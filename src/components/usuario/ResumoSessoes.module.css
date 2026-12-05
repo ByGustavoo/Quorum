@@ -40,6 +40,10 @@
   font-size: var(--tamanho-sm);
 }
 
+.replicacao {
+  white-space: nowrap;
+}
+
 .ocupacao {
   display: block;
   height: 6px;

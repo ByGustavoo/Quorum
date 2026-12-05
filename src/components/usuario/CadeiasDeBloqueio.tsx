@@ -153,7 +153,7 @@ export function CadeiasDeBloqueio({ cadeias, contexto, aoAbrir }: CadeiasDeBloqu
     <Painel aria-labelledby="titulo-cadeias-bloqueio">
       <CabecalhoPainel
         titulo={<span id="titulo-cadeias-bloqueio">Cadeias de bloqueio</span>}
-        descricao={`${formatarNumero(esperando)} ${pluralizar(esperando, 'sessão espera', 'sessões esperam')} por ${cadeias.length === 1 ? 'uma sessão' : `${formatarNumero(cadeias.length)} sessões`}. Resolver a sessão do topo libera as de baixo.`}
+        descricao={`${formatarNumero(esperando)} ${pluralizar(esperando, 'sessão espera', 'sessões esperam')} por ${cadeias.length === 1 ? 'uma sessão' : `${formatarNumero(cadeias.length)} sessões`}. ${cadeias.length === 1 ? 'Enquanto ela não terminar' : 'Enquanto as do topo não terminarem'}, nenhuma das de baixo anda.`}
       />
       <ul className={estilos.cadeias}>
         {cadeias.map((cadeia) => (

@@ -23,14 +23,14 @@ const pontos: { icone: LucideIcon; tom: 'erro' | 'aviso'; selo: string; nome: st
     tom: 'erro',
     selo: 'Inválido',
     nome: 'pedidos_cliente_id_idx',
-    texto: 'Um CREATE INDEX CONCURRENTLY ou REINDEX CONCURRENTLY não terminou. O planejador não o usa, mas cada gravação em pedidos ainda o atualiza.',
+    texto: 'Está inválido: um CREATE INDEX CONCURRENTLY ou REINDEX CONCURRENTLY não terminou. O planejador não o usa, mas as gravações em pedidos ainda o atualizam.',
   },
   {
     icone: Copy,
     tom: 'aviso',
     selo: 'Duplicado',
     nome: 'usuarios_email_idx',
-    texto: 'Repete usuarios_email_key: mesma tabela, mesmas colunas e mesmo método. Ocupa 39,5 MB e é atualizado a cada gravação em usuarios.',
+    texto: 'Repete usuarios_email_key: mesma tabela, mesmas colunas e mesmo método. Ocupa 39,5 MB e é atualizado pelas inserções em usuarios e pelas atualizações que não são HOT.',
   },
 ];
 
@@ -46,7 +46,7 @@ export function Indices() {
       sobretitulo="OBJETOS DO BANCO › ÍNDICES"
       titulo="Índice que"
       tituloDestaque="só ocupa espaço."
-      subtitulo="Índices inválidos, duplicados ou sem leitura ocupam espaço, não ajudam nenhuma consulta e ainda pesam em cada gravação."
+      subtitulo="Índices inválidos, duplicados ou sem leitura ocupam espaço, não ajudam nenhuma consulta e ainda pesam nas gravações."
       inicioTitulo={indices.titulo}
       inicioCartao={indices.cartao}
       larguraTexto={580}
@@ -58,7 +58,7 @@ export function Indices() {
             <span style={{ fontSize: 16, color: cores.textoSecundario }}>em 41 índices</span>
           </span>
           <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4, opacity: inutil, transform: `translateY(${misturar(10, 0, inutil)}px)` }}>
-            <Numero tamanho={46} cor={cores.aviso} unidade="MB">457,5</Numero>
+            <Numero tamanho={46} cor={cores.aviso} unidade="MB">457,4</Numero>
             <span style={{ fontSize: 16, color: cores.textoSecundario }}>em 6 índices que não ajudam nenhuma consulta, 32% do total</span>
           </span>
         </div>

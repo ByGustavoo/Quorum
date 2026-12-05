@@ -23,6 +23,7 @@ const grupos: { nome: string; resumo: string; icone: typeof Users; membros: Memb
   },
   { nome: 'loja_admin', resumo: '1 membro, 1 com sessão', icone: Users, membros: [{ nome: 'suporte_dba', sessoes: 1, semHeranca: true }] },
   { nome: 'loja_auditoria', resumo: '1 membro, 1 com sessão', icone: Users, membros: [{ nome: 'auditoria_app', sessoes: 1 }] },
+  { nome: 'Sem membros', resumo: '1 grupo vazio', icone: Users, membros: [{ nome: 'relatorios_antigos' }] },
   {
     nome: 'Sem grupo',
     resumo: '5 usuários, 4 com sessão',
@@ -93,7 +94,7 @@ export function Papeis() {
                   gap: 20,
                   padding: '16px 20px',
                   borderTop: indiceGrupo === 0 ? 'none' : `1.5px solid ${cores.borda}`,
-                  background: nome === 'Sem grupo' ? cores.superficieSuave : 'transparent',
+                  background: nome === 'Sem grupo' || nome === 'Sem membros' ? cores.superficieSuave : 'transparent',
                   opacity: entrada,
                   transform: `translateY(${misturar(16, 0, entrada)}px)`,
                 }}
@@ -103,7 +104,7 @@ export function Papeis() {
                     <Icone size={17} />
                   </span>
                   <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                    <span style={{ fontFamily: nome === 'Sem grupo' ? fontes.interface : fontes.numero, fontSize: 16, fontWeight: 600, color: cores.texto }}>{nome}</span>
+                    <span style={{ fontFamily: nome === 'Sem grupo' || nome === 'Sem membros' ? fontes.interface : fontes.numero, fontSize: 16, fontWeight: 600, color: cores.texto }}>{nome}</span>
                     <span style={{ fontSize: 13, color: cores.textoSecundario }}>{resumo}</span>
                   </span>
                 </span>

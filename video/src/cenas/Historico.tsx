@@ -97,7 +97,7 @@ export function Historico() {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 16, color: cores.textoSecundario }}>
-            <span>Execuções e tempo médio em cada hora</span>
+            <span>Execuções e tempo médio da consulta em cada hora</span>
             <span style={{ display: 'flex', gap: 18 }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ width: 12, height: 12, borderRadius: 3, background: 'rgba(59, 130, 246, 0.45)' }} /> Execuções

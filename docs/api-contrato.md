@@ -74,6 +74,8 @@ dependem de recursos do PostgreSQL que não vêm ligados numa instalação nova:
 | Extensão `pg_stat_statements` | Dashboard, Relatórios, Consultas SQL e as `consultas` de Views, Índices, Tabelas e Funções | `shared_preload_libraries = 'pg_stat_statements'` (exige reiniciar o servidor) e `CREATE EXTENSION pg_stat_statements` no banco | **A DEFINIR NO BACKEND** (seção 16) |
 | Papel `pg_monitor` (ou `pg_read_all_stats`) no usuário da conexão | O texto das consultas e das sessões de outros papéis | `GRANT pg_monitor TO <usuário>` | O PostgreSQL devolve `<insufficient privilege>` no lugar do texto. **A DEFINIR NO BACKEND** (seção 16) |
 | `compute_query_id` (PostgreSQL 14 ou mais novo) | `consultaId` de `GET /usuarios/sessoes` e a ligação entre um plano e a sua consulta | Padrão `auto`, que já liga com o `pg_stat_statements` | `consultaId` vem `null` |
+| `pg_stat_statements.track_planning` (PostgreSQL 13 ou mais novo) | `tempoPlanejamentoMs` de `GET /consultas/{id}/plano`, o "Planejamento médio" | `postgresql.conf` (vem desligado) | **A DEFINIR NO BACKEND** (seção 16) |
+| PostgreSQL 17 ou mais novo, para `pg_stat_statements_reset(..., minmax_only => true)` | O `tempoMaximoMs` de cada ponto de `GET /consultas/{id}/historico`, o "Tempo máximo" do Histórico | A API zera só o mínimo e o máximo a cada amostra; antes do 17, o `max_exec_time` é o maior desde o último reset e não dá o máximo de um intervalo | **A DEFINIR NO BACKEND** (seção 16) |
 | `track_functions` em `pl` ou `all` | `uso` de `GET /objetos/funcoes` | `postgresql.conf` | `uso` vem `null` (seção 11.4) |
 | `auto_explain` com `log_analyze`, `log_buffers`, `log_verbose` e `log_format = json` | Planos de execução, `usos` de `GET /objetos/indices` e `leituras` de `GET /objetos/tabelas` | `shared_preload_libraries` ou `session_preload_libraries`. Os planos vão para o log do servidor, e não para uma view | `plano` vem `null`, com `versoes` vazia (seção 10.3) |
 | Extensão `hypopg` (opcional) | Testar as `sugestoes` de índice antes de oferecê-las | `CREATE EXTENSION hypopg` | Se as sugestões aparecem sem teste é **A DEFINIR NO BACKEND** |
@@ -1184,7 +1186,9 @@ valor desconhecido, `400`. Sem sessão, `401`.
   imediatamente anterior (`8.2` significa +8,2%). `null` quando não há janela anterior.
 * `consultasLentas` conta as consultas **distintas** classificadas como `LENTA` no período, entre as
   `consultasDistintas`.
-* `conexoesAtivas` é o número de agora, e `limiteConexoes` é o `max_connections` do servidor.
+* `conexoesAtivas` é o número de agora, só das sessões de cliente, e `limiteConexoes` é o `max_connections` do
+  servidor. As conexões de replicação ficam fora: desde o PostgreSQL 12, elas ocupam o `max_wal_senders`, e não o
+  `max_connections`.
 
 ### 7.2 `GET /dashboard/atividade`
 
@@ -1473,6 +1477,10 @@ nunca pede que o banco execute nada.
   `ultimoRegistro` a última; `quantidadeExecucoes` e `tempoMedioMs` contam só as execuções dos 30 dias. As
   execuções das versões somam a `quantidadeExecucoes` da consulta.
 * `plano` é a execução mais recente registrada da versão pedida, e `plano.id` é o `id` dessa versão.
+  `tempoExecucaoMs` é o dessa execução. `tempoPlanejamentoMs` é o planejamento **médio** da consulta enquanto
+  a versão valeu, a diferença do `total_plan_time` sobre a dos `plans` do `pg_stat_statements` entre as
+  amostras: o `auto_explain` não registra o planejamento de uma execução, e o `pg_stat_statements` só o mede
+  com `pg_stat_statements.track_planning` ligado. A tela o chama de "Planejamento médio".
   `null`, com `versoes` vazia, quando a consulta não tem plano: comandos que não passam pelo planejador
   (`COMMIT`, `ANALYZE`, `REFRESH MATERIALIZED VIEW`) ou consulta sem execução registrada.
 * `raiz` é a árvore de `NoPlanoDTO`, com os mesmos campos do `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)`
@@ -1510,10 +1518,10 @@ nunca pede que o banco execute nada.
     "raiz": {
       "id": 1, "tipo": "Seq Scan", "operacao": null, "juncao": null, "estrategia": null, "sentidoInverso": false,
       "relacao": "usuarios", "apelido": null, "indice": null,
-      "custoInicial": 0, "custoTotal": 20600, "linhasEstimadas": 4120, "larguraBytes": 36,
+      "custoInicial": 0, "custoTotal": 39752, "linhasEstimadas": 4120, "larguraBytes": 36,
       "tempoInicialMs": 1.003, "tempoTotalMs": 248.064, "linhasReais": 1, "lacos": 1, "linhasRemovidasPeloFiltro": 823999,
       "condicoes": [{ "tipo": "FILTRO", "expressao": "(lower((email)::text) = lower($1))" }],
-      "buffers": { "emCache": 2410, "lidos": 11388, "temporariosLidos": 0, "temporariosEscritos": 0 },
+      "buffers": { "emCache": 4794, "lidos": 22598, "temporariosLidos": 0, "temporariosEscritos": 0 },
       "ordenacao": null, "memoria": null, "filhos": []
     },
     "sugestoes": [
@@ -1740,8 +1748,8 @@ limita o tamanho, e a tela busca, filtra, ordena e decide a situação de cada s
   uma sessão do papel ociosa em transação por 5 minutos ou mais (cada sessão conta uma vez por episódio).
 * `pid` é o `pid`. `tipo` agrupa o `backend_type`: `CLIENTE` (`client backend`), `REPLICACAO` (`walsender`),
   `AUTOVACUUM` (`autovacuum launcher` e `autovacuum worker`) e `SERVIDOR` (os outros); `processo` repete o
-  `backend_type`. As sessões `CLIENTE` e `REPLICACAO` somadas dão as conexões ativas de
-  `GET /dashboard/indicadores` e as `sessoes` de `GET /usuarios/papeis`.
+  `backend_type`. As sessões `CLIENTE` dão as conexões ativas de `GET /dashboard/indicadores`, que a tela compara
+  com o `max_connections`; somadas às `REPLICACAO`, dão as `sessoes` de `GET /usuarios/papeis`.
 * `papel`, `banco`, `aplicacao` e `endereco` são `usename`, `datname`, `application_name` (`null` quando vazio)
   e `client_addr` (`null` num socket local). `iniciadaEm`, `transacaoDesde`, `consultaDesde` e `estadoDesde` são
   `backend_start`, `xact_start`, `query_start` e `state_change`.
@@ -1754,7 +1762,7 @@ limita o tamanho, e a tela busca, filtra, ordena e decide a situação de cada s
   sessão está entre as consultas medidas; senão, `null`.
 * `bloqueadaPor` é o `pg_blocking_pids(pid)`. `bloqueios` são as linhas de `pg_locks` do `pid`: `tipo` traduz
   `locktype` (`relation`, `transactionid`, `tuple`, `advisory`), `alvo` é o nome da tabela, `xid N` ou a tabela
-  com a linha, `modo` é o `mode` e `concedido` é o `granted`.
+  com a linha, escrita pelo `page` e pelo `tuple` de `pg_locks` (`pedidos na linha (48120,77)`), `modo` é o `mode` e `concedido` é o `granted`.
 * `doQuorum` é verdadeiro só na sessão que a API usou para tirar o retrato: a tela nunca a aponta.
 
 A tela só lê. Os comandos que ela oferece são `pg_cancel_backend` e `pg_terminate_backend`, prontos para copiar.
@@ -2020,6 +2028,8 @@ Não há rota de armazenamento: o destino é escolhido e usado só no navegador.
 * URL base, nome do cookie e duração da sessão.
 * Valores definitivos de `type` e dos status das falhas de conexão.
 * Limites de `desempenho` e se eles serão configuráveis.
+* O que `tempoPlanejamentoMs` traz com o `pg_stat_statements.track_planning` desligado, e o que o `tempoMaximoMs` de
+  cada ponto do Histórico traz num servidor anterior ao PostgreSQL 17 (que não zera só o mínimo e o máximo).
 * Fuso usado para alinhar os intervalos da série e os períodos dos relatórios.
 * Quanto histórico fica disponível para os relatórios.
 * Quantidade de consultas devolvidas por `GET /dashboard/consultas` e por `GET /relatorios/resumo` (o simulador devolve 10). A lista completa, paginada, é `GET /consultas`.

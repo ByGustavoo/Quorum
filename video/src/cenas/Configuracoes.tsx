@@ -54,7 +54,7 @@ export function Configuracoes() {
       sobretitulo="CONFIGURAÇÕES"
       titulo="Do seu jeito,"
       tituloDestaque="claro ou escuro."
-      subtitulo="Tema claro, escuro ou automático e as conexões salvas, sem a senha, num só lugar."
+      subtitulo="Tema claro, escuro ou automático e as conexões salvas na sua conta, num só lugar."
       inicioTitulo={configuracoes.titulo}
       inicioCartao={configuracoes.cartao}
       larguraTexto={580}
@@ -122,7 +122,7 @@ export function Configuracoes() {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
               <span style={{ fontSize: 21, fontWeight: 600, color: texto }}>Conexões salvas</span>
-              <span style={{ fontSize: 15, color: secundario }}>Ficam guardadas neste navegador, sem a senha.</span>
+              <span style={{ fontSize: 15, color: secundario }}>Ficam guardadas na sua conta. A senha fica no servidor e nunca volta para o navegador.</span>
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px', borderRadius: 9, border: `1.5px solid ${bordaForte}`, fontSize: 15, fontWeight: 550, color: texto }}>
               <Plus size={16} /> Nova conexão

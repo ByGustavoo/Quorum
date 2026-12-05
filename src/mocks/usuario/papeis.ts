@@ -40,6 +40,8 @@ interface PapelFicticio {
 
 export const PAPEL_DO_RESTO_DAS_SESSOES = 'loja_app';
 
+export const PAPEL_DA_REPLICACAO = 'replicador';
+
 const LIMITE_OCIOSO_DO_SERVIDOR: string | null = null;
 
 const papeisFicticios: PapelFicticio[] = [
@@ -220,7 +222,7 @@ function sessoesPorPapel(ficticios: PapelFicticio[], papelDaConexao: string, ago
   const sessoes = new Map(ficticios.map((papel) => [papel.nome, papel.sessoes ?? 0]));
   if (papelDaConexao !== PAPEL_DO_RESTO_DAS_SESSOES) sessoes.set(papelDaConexao, (sessoes.get(papelDaConexao) ?? 0) + 1);
   const outras = [...sessoes.entries()]
-    .filter(([nome]) => nome !== PAPEL_DO_RESTO_DAS_SESSOES)
+    .filter(([nome]) => nome !== PAPEL_DO_RESTO_DAS_SESSOES && nome !== PAPEL_DA_REPLICACAO)
     .reduce((soma, [, quantidade]) => soma + quantidade, 0);
   sessoes.set(PAPEL_DO_RESTO_DAS_SESSOES, Math.max(0, conexoesNoInstante(agora) - outras));
   return sessoes;

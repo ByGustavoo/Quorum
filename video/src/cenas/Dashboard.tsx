@@ -171,11 +171,11 @@ const indicadores: Indicador[] = [
     icone: Plug,
     tom: 'destaque',
     link: true,
-    valor: (passo, t) => <Troca t={t} antes={<Numero tamanho={38}>{formatarInteiro(contar(passo, dashboard.contagem, dashboard.duracaoContagem, 18))}</Numero>} depois={<Numero tamanho={38}>17</Numero>} />,
-    rodape: (passo, t) => (
+    valor: (passo) => <Numero tamanho={38}>{formatarInteiro(contar(passo, dashboard.contagem, dashboard.duracaoContagem, 17))}</Numero>,
+    rodape: (passo) => (
       <span style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 15, color: cores.textoSecundario }}>
         <span style={{ width: 70, height: 6, borderRadius: 3, background: cores.neutroSuave, overflow: 'hidden' }}>
-          <span style={{ display: 'block', width: `${misturar(18, 17, t) * progresso(passo, dashboard.contagem, dashboard.duracaoContagem)}%`, height: '100%', background: cores.grafico }} />
+          <span style={{ display: 'block', width: `${17 * progresso(passo, dashboard.contagem, dashboard.duracaoContagem)}%`, height: '100%', background: cores.grafico }} />
         </span>
         de 100 permitidas
       </span>
@@ -233,7 +233,7 @@ function Periodo({ passo, t }: { passo: number; t: number }) {
 }
 
 function Dica({ x, y, rotulo, valor, lado }: { x: number; y: number; rotulo: string; valor: string; lado: 'direita' | 'esquerda' }) {
-  const largura = 262;
+  const largura = 336;
   return (
     <>
       <line x1={x} x2={x} y1={0} y2={ALTURA_GRAFICO} stroke={cores.graficoReferencia} strokeWidth={1.5} strokeDasharray="4 5" />
@@ -299,10 +299,10 @@ export function Dashboard() {
                 <span style={{ fontSize: 18, fontWeight: 600, color: cores.texto }}>Pontos de atenção</span>
                 <span style={{ fontFamily: fontes.numero, fontSize: 14, fontWeight: 600, color: cores.aviso, background: cores.avisoSuave, padding: '2px 8px', borderRadius: 6 }}>2</span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '5px 10px', borderRadius: 8, border: `1px solid ${cores.borda}`, fontSize: 15, color: cores.texto }}>
-                  <CircleX size={16} color={cores.erro} /> Estrutura semanal: o último backup falhou
+                  <CircleX size={16} color={cores.erro} /> Estrutura semanal: O último backup falhou
                 </span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '5px 10px', borderRadius: 8, border: `1px solid ${cores.borda}`, fontSize: 15, color: cores.texto }}>
-                  <AlarmClock size={16} color={cores.aviso} /> Auditoria toda madrugada: backup atrasado
+                  <AlarmClock size={16} color={cores.aviso} /> Auditoria toda madrugada: Backup atrasado
                 </span>
                 <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6, fontSize: 15, color: cores.destaque }}>
                   Ver todos <ChevronDown size={15} />
@@ -380,12 +380,12 @@ export function Dashboard() {
                       </g>
                       {dica24 > 0 ? (
                         <g opacity={dica24}>
-                          <Dica x={pico24.x} y={pico24.y} rotulo="03/12, a partir de 15:00" valor="42.031 consultas" lado="direita" />
+                          <Dica x={pico24.x} y={pico24.y} rotulo="03/12, a partir de 15:00, por 1 hora" valor="42.031 consultas" lado="direita" />
                         </g>
                       ) : null}
                       {dica7 > 0 ? (
                         <g opacity={dica7}>
-                          <Dica x={pico7.x} y={pico7.y} rotulo="Ter — 01/12, a partir de 12:00" valor="229.648 consultas" lado="direita" />
+                          <Dica x={pico7.x} y={pico7.y} rotulo="Ter — 01/12, a partir de 12:00, por 6 horas" valor="229.648 consultas" lado="direita" />
                         </g>
                       ) : null}
                     </svg>

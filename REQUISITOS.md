@@ -584,7 +584,7 @@ Regras:
   no histórico do navegador, como nas outras telas.
 * **Sem conexão e demonstração:** o mesmo painel e o mesmo aviso "Dados demonstrativos" das outras telas.
 * **Simulação:** 15 papéis, mais o papel da conexão quando ele não está entre eles. Os donos são os de Tabelas,
-  Views e Funções, e as sessões somadas dão as conexões ativas do Dashboard: `loja_app` fica com o que sobra.
+  Views e Funções, e as sessões de cliente somadas dão as conexões ativas do Dashboard: `loja_app` fica com o que sobra.
   `migracao` faz login como superusuário; a senha de `relatorio_bi` venceu há 12 dias e a de `loja_analise` vence
   em 5; `auditoria_app` guarda a senha em MD5; `fila_pedidos` usa 4 das 5 conexões dele; `integracao_erp` não
   conecta há 41 dias; `relatorios_antigos` é um grupo vazio; `exportacao_temp` foi criado há quatro dias e está em
@@ -625,8 +625,10 @@ Regras:
   gerada, o banco da conexão, o `max_connections`, o `idle_in_transaction_session_timeout` do servidor e, para
   cada papel com sessão, o limite, as configurações próprias e quantas vezes a API o viu parado numa transação
   por 5 min ou mais em 30 dias. A sessão do próprio Quorum vem marcada.
-* **Conexões:** o resumo conta as sessões de cliente e as de replicação, o mesmo número das conexões ativas do
-  Dashboard e da soma das sessões de Papéis. Os outros processos do servidor não contam.
+* **Conexões:** o resumo conta as sessões de cliente, o mesmo número das conexões ativas do Dashboard, e diz à
+  parte quantas são de replicação; somadas, dão as sessões de Papéis. Os outros processos do servidor não contam.
+  Revisto em 4 de dezembro de 2026, com a aprovação do usuário: até então as de replicação entravam na conta
+  comparada com o `max_connections`, mas desde o PostgreSQL 12 elas ocupam o `max_wal_senders`.
 * **Situação de cada sessão**, do mais urgente ao menos urgente, e uma sessão pode ter várias: "Bloqueando" quando
   outra sessão espera por ela e ela mesma não espera; "Esperando bloqueio" quando a consulta espera um bloqueio há
   30 s ou mais; "Transação parada" quando está ociosa com uma transação aberta há 5 min ou mais; "Consulta longa" quando a consulta
@@ -667,8 +669,8 @@ Regras:
 * **URL:** sempre `/usuarios-e-permissoes/sessoes`, sem parâmetros. A busca, os filtros, a ordem, a página e a
   atualização automática ficam no histórico do navegador, como nas outras telas.
 * **Sem conexão e demonstração:** o mesmo painel e o mesmo aviso "Dados demonstrativos" das outras telas.
-* **Simulação:** as sessões de cada papel são as de Papéis, e somadas dão as conexões ativas do Dashboard; o
-  `replicador` é a sessão de replicação. Uma sessão de `loja_app` atualizou um pedido e ficou parada com a
+* **Simulação:** as sessões de cada papel são as de Papéis, e as de cliente somadas dão as conexões ativas do
+  Dashboard; o `replicador` é a sessão de replicação, à parte. Uma sessão de `loja_app` atualizou um pedido e ficou parada com a
   transação aberta, segurando o bloqueio da linha: duas de `fila_pedidos` e outra de `loja_app` esperam por ela.
   `loja_analise` tem uma consulta de relatório rodando há mais de 5 min e outra sessão parada numa transação
   aberta há mais de 30 min; ela fez isso nove vezes em 30 dias e não tem `idle_in_transaction_session_timeout`,

@@ -7,16 +7,16 @@ import { backupHistorico, cenas } from '../linhaDoTempo';
 import { cores, fontes } from '../tema';
 
 const linhas = [
+  { nome: 'Auditoria toda madrugada', conexao: 'Loja — produção', banco: 'loja', data: '03/12/2026', hora: '22:10', duracao: '36,91 s', tamanho: '301,7 MB', tipo: 'Completo', falhou: false },
   { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '03/12/2026', hora: '18:30', duracao: '21,29 s', tamanho: '382,8 MB', tipo: 'Só dados', falhou: false },
   { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '03/12/2026', hora: '12:30', duracao: '21,79 s', tamanho: '387,3 MB', tipo: 'Só dados', falhou: false },
   { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '03/12/2026', hora: '06:30', duracao: '22,02 s', tamanho: '389,3 MB', tipo: 'Só dados', falhou: false },
   { nome: 'Banco inteiro todo dia', conexao: 'Loja — produção', banco: 'loja', data: '03/12/2026', hora: '02:00', duracao: '1 min 23 s', tamanho: '1,5 GB', tipo: 'Completo', falhou: false },
   { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '03/12/2026', hora: '00:30', duracao: '22,03 s', tamanho: '389,4 MB', tipo: 'Só dados', falhou: false },
   { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '02/12/2026', hora: '18:30', duracao: '20,75 s', tamanho: '378,0 MB', tipo: 'Só dados', falhou: false },
-  { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '02/12/2026', hora: '12:30', duracao: '20,89 s', tamanho: '379,3 MB', tipo: 'Só dados', falhou: false },
 ];
 
-const COLUNAS = '1.6fr 0.8fr 1fr 0.6fr 0.9fr 0.8fr 0.9fr 1fr 24px';
+const COLUNAS = 'minmax(0, 1.9fr) minmax(0, 0.75fr) minmax(0, 0.9fr) minmax(0, 0.5fr) minmax(0, 0.9fr) minmax(0, 0.8fr) minmax(0, 0.7fr) minmax(0, 1fr) 24px';
 
 export function BackupHistorico() {
   const passo = usePasso();
@@ -41,7 +41,7 @@ export function BackupHistorico() {
             </span>
           ))}
         </div>
-        <div style={{ padding: '0 26px 12px', fontSize: 15, color: cores.textoSecundario }}>154 backups</div>
+        <div style={{ padding: '0 26px 12px', fontSize: 15, color: cores.textoSecundario }}>155 backups</div>
         <div style={{ display: 'grid', gridTemplateColumns: COLUNAS, gap: 12, padding: '12px 26px', borderTop: `1.5px solid ${cores.borda}`, borderBottom: `1.5px solid ${cores.borda}`, fontSize: 14, color: cores.textoSecundario }}>
           {['Backup', 'Banco', 'Data', 'Horário', 'Duração', 'Tamanho', 'Tipo', 'Status', ''].map((coluna, indice) => (
             <span key={indice}>{coluna}</span>

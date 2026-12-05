@@ -268,7 +268,7 @@ function emAndamento(sessao: SessaoDTO): boolean {
 }
 
 function contaComoConexao(sessao: SessaoDTO): boolean {
-  return sessao.tipo === 'CLIENTE' || sessao.tipo === 'REPLICACAO';
+  return sessao.tipo === 'CLIENTE';
 }
 
 function apontavel(sessao: SessaoDTO): boolean {
@@ -511,6 +511,10 @@ export function contarConexoes(sessoes: SessaoDTO[]): number {
   return sessoes.filter(contaComoConexao).length;
 }
 
+export function contarReplicacoes(sessoes: SessaoDTO[]): number {
+  return sessoes.filter((sessao) => sessao.tipo === 'REPLICACAO').length;
+}
+
 export interface FatiaDaDistribuicao {
   chave: string;
   rotulo: string;
@@ -629,7 +633,7 @@ function fraseDaEspera(sessao: SessaoDTO, sessoes: SessaoDTO[], contexto: Contex
   const espera = `Espera há ${duracao(tempoDaConsultaMs(sessao, contexto))} um bloqueio`;
   if (!raiz) return `${espera} de outra sessão.`;
   if (direta && direta.pid !== raiz.pid) {
-    return `${espera} que a sessão ${rotuloDaSessao(direta)} pegou primeiro, e as duas esperam a sessão ${rotuloDaSessao(raiz)}. Resolver a sessão ${String(raiz.pid)} libera a fila inteira.`;
+    return `${espera} que a sessão ${rotuloDaSessao(direta)} pegou primeiro, e as duas esperam a sessão ${rotuloDaSessao(raiz)}. Enquanto a sessão ${String(raiz.pid)} não terminar, nenhuma das duas anda.`;
   }
   return `${espera} que a sessão ${rotuloDaSessao(raiz)} segura. Resolver a sessão ${String(raiz.pid)} libera esta.`;
 }

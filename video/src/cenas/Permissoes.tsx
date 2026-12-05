@@ -9,7 +9,7 @@ import { Notificacao } from '../componentes/Notificacao';
 import { cenas, permissoes } from '../linhaDoTempo';
 import { cores, fontes } from '../tema';
 
-const PRIVILEGIOS = ['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'TRUNCATE', 'REFERENCES', 'TRIGGER'];
+const PRIVILEGIOS = ['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'TRUNCATE', 'REFERENCES', 'TRIGGER', 'MAINTAIN'];
 const COMANDO = 'GRANT SELECT ON TABLE public.pedidos TO relatorio_bi;';
 
 function CampoSelecao({ rotulo, icone: Icone, valor }: { rotulo: string; icone: typeof User; valor: string }) {
@@ -68,11 +68,11 @@ export function Permissoes() {
         <div style={{ position: 'relative', height: 420, overflow: 'hidden' }}>
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', gap: 20, padding: '24px 32px', opacity: 1 - revisao, transform: `translateX(${-80 * revisao}px)` }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <span style={{ fontSize: 16, fontWeight: 600, color: cores.texto }}>Ação</span>
+              <span style={{ fontSize: 16, fontWeight: 600, color: cores.texto }}>O que fazer</span>
               <Segmentado opcoes={['Conceder', 'Revogar']} ativo={0} tamanho={16} estilo={{ alignSelf: 'flex-start' }} />
             </div>
             <div style={{ display: 'flex', gap: 20, ...entradaItem(passo, permissoes.campos[0] ?? 0, 8) }}>
-              <CampoSelecao rotulo="Papel" icone={User} valor="relatorio_bi" />
+              <CampoSelecao rotulo="Para quem" icone={User} valor="relatorio_bi" />
               <CampoSelecao rotulo="Objeto" icone={Table2} valor="public.pedidos" />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, ...entradaItem(passo, permissoes.campos[1] ?? 0, 8) }}>
@@ -104,20 +104,17 @@ export function Permissoes() {
                 })}
               </span>
             </div>
-            <span style={{ fontSize: 15, color: cores.textoSecundario, ...entradaItem(passo, permissoes.campos[2] ?? 0, 8) }}>
-              relatorio_bi passa a ler public.pedidos. Nada roda antes da revisão.
-            </span>
           </div>
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', gap: 16, padding: '24px 32px', opacity: revisao, transform: `translateX(${80 * (1 - revisao)}px)` }}>
-            <span style={{ fontSize: 19, fontWeight: 600, color: cores.texto }}>O que vai mudar</span>
+            <span style={{ fontSize: 19, fontWeight: 600, color: cores.texto }}>O que muda</span>
             <span style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', borderRadius: 12, background: cores.sucessoSuave, border: `1.5px solid ${cores.sucesso}44`, fontSize: 17, color: cores.texto }}>
-              <Check size={19} color={cores.sucesso} strokeWidth={2.6} /> Concede SELECT em public.pedidos a relatorio_bi
+              <Check size={19} color={cores.sucesso} strokeWidth={2.6} /> relatorio_bi passa a ter SELECT em public.pedidos.
             </span>
             <span style={{ fontSize: 17, fontWeight: 600, color: cores.texto, marginTop: 6 }}>Comando</span>
             <div style={{ padding: '16px 18px', borderRadius: 10, background: cores.fundo, border: `1.5px solid ${cores.borda}` }}>
               <Sql texto={COMANDO} tamanho={18} cortarEm={Math.round(COMANDO.length * progresso(passo, permissoes.comando, 20, (t) => t))} />
             </div>
-            <span style={{ fontSize: 15, color: cores.textoSecundario }}>Fica em Alterações, com quem fez, quando e o comando que rodou.</span>
+            <span style={{ fontSize: 15, color: cores.textoSecundario }}>A alteração fica registrada em Alterações, com quem fez e quando.</span>
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '18px 32px', borderTop: `1.5px solid ${cores.borda}` }}>

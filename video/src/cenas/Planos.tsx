@@ -9,10 +9,10 @@ import { cenas, COMANDO_INDICE, planos } from '../linhaDoTempo';
 import { cores, fontes } from '../tema';
 
 const indicadores: { rotulo: string; icone: LucideIcon; valor: string; unidade?: string; apoio: string }[] = [
-  { rotulo: 'Tempo de execução', icone: Timer, valor: '272', unidade: 'ms', apoio: 'Em 3 de dezembro, às 21:41' },
-  { rotulo: 'Tempo de planejamento', icone: Workflow, valor: '0,21', unidade: 'ms', apoio: 'Menos de 0,1% da execução' },
-  { rotulo: 'Linhas devolvidas', icone: Rows3, valor: '1', apoio: 'O planejador esperava 4.120' },
-  { rotulo: 'Dados lidos', icone: DatabaseZap, valor: '107,8', unidade: 'MB', apoio: '17,5% já estavam no cache' },
+  { rotulo: 'Tempo de execução', icone: Timer, valor: '272', unidade: 'ms', apoio: 'Registrado em 3 de dezembro, às 21:41' },
+  { rotulo: 'Planejamento médio', icone: Workflow, valor: '0,21', unidade: 'ms', apoio: 'Menos de 0,1% da execução' },
+  { rotulo: 'Linhas devolvidas', icone: Rows3, valor: '1', apoio: 'O planejador esperava 4.120 linhas' },
+  { rotulo: 'Dados lidos', icone: DatabaseZap, valor: '214,0', unidade: 'MB', apoio: '17,5% já estavam no cache' },
 ];
 
 const detalhes = [
@@ -24,7 +24,7 @@ const detalhes = [
 const COLUNAS_ETAPA = 'minmax(0, 1fr) 300px 130px';
 
 const diagnostico = [
-  'Seq Scan em usuarios é a etapa que mais pesa: 99,5% do tempo de execução, 271 ms de 272 ms.',
+  'Seq Scan em usuarios é a etapa que mais pesa: 99,6% do tempo de execução, 271 ms de 272 ms.',
   'Seq Scan em usuarios lê a tabela inteira, 824.000 linhas, e o filtro descarta 99,9% delas.',
 ];
 
@@ -39,7 +39,7 @@ export function Planos() {
     <CenaDividida
       duracao={cenas.planos.duracao}
       ladoTexto="esquerda"
-      sobretitulo="CONSULTAS SQL › PLANOS"
+      sobretitulo="CONSULTAS SQL › PLANOS DE EXECUÇÃO"
       titulo="Onde o tempo"
       tituloDestaque="é gasto e por quê."
       subtitulo="A árvore do plano mostra a etapa que pesa, explica o motivo e sugere o índice que resolve."
@@ -82,10 +82,10 @@ export function Planos() {
               </span>
               <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 12, height: 28 }}>
                 <span style={{ width: 130, height: 8, borderRadius: 4, background: cores.neutroSuave, overflow: 'hidden' }}>
-                  <span style={{ display: 'block', width: `${99.5 * barra}%`, height: '100%', borderRadius: 4, background: cores.grafico }} />
+                  <span style={{ display: 'block', width: `${99.6 * barra}%`, height: '100%', borderRadius: 4, background: cores.grafico }} />
                 </span>
                 <span style={{ fontFamily: fontes.numero, fontSize: 17, fontWeight: 600, color: cores.texto, minWidth: 62, textAlign: 'right' }}>{Math.round(271 * barra)} ms</span>
-                <span style={{ fontFamily: fontes.numero, fontSize: 15, color: cores.textoSecundario, minWidth: 54, textAlign: 'right' }}>{(99.5 * barra).toFixed(1).replace('.', ',')}%</span>
+                <span style={{ fontFamily: fontes.numero, fontSize: 15, color: cores.textoSecundario, minWidth: 54, textAlign: 'right' }}>{(99.6 * barra).toFixed(1).replace('.', ',')}%</span>
               </span>
               <span style={{ fontFamily: fontes.numero, fontSize: 17, fontWeight: 600, color: cores.texto, lineHeight: '28px', textAlign: 'right' }}>1</span>
             </div>

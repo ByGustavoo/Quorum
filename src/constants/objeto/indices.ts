@@ -393,8 +393,8 @@ function custoDeManter(indice: IndiceDTO): string {
   const tamanho = `Ocupa ${formatarTamanho(indice.tamanhoBytes)}`;
   const quantidade = gravacoesNoIndice(indice);
   if (quantidade === 0) return `${tamanho} e não recebeu gravações nos últimos 30 dias.`;
-  const condicao = indice.predicado ? ', das que atendem à condição dele,' : '';
-  return `${tamanho} e é atualizado a cada gravação em ${indice.tabela.nome}${condicao}: ${gravacoes(quantidade)} nos últimos 30 dias.`;
+  const condicao = indice.predicado ? ', das que atendem à condição dele' : '';
+  return `${tamanho} e é atualizado pelas inserções em ${indice.tabela.nome} e pelas atualizações que não são HOT${condicao}: ${gravacoes(quantidade)} nos últimos 30 dias.`;
 }
 
 function usoAnterior(indice: IndiceDTO, geradoEm: string): string {
@@ -409,7 +409,7 @@ function usoAnterior(indice: IndiceDTO, geradoEm: string): string {
 function fraseDoPonto(tipo: Exclude<TipoPontoDeAtencaoIndice, 'SUGERIDOS'>, indice: IndiceDTO, contexto: ContextoDosIndices): string {
   const sobreposicao = contexto.sobreposicoes.get(indice.id);
   if (tipo === 'INVALIDO') {
-    return `Está inválido: um CREATE INDEX CONCURRENTLY ou REINDEX CONCURRENTLY não terminou. O planejador não o usa, mas cada gravação em ${indice.tabela.nome} ainda o atualiza.${usoAnterior(indice, contexto.geradoEm)}`;
+    return `Está inválido: um CREATE INDEX CONCURRENTLY ou REINDEX CONCURRENTLY não terminou. O planejador não o usa, mas as gravações em ${indice.tabela.nome} ainda o atualizam.${usoAnterior(indice, contexto.geradoEm)}`;
   }
   if (tipo === 'DUPLICADO' && sobreposicao) {
     return `Repete ${sobreposicao.cobertoPor.nome}: mesma tabela, mesmas colunas e mesmo método. ${custoDeManter(indice)}`;
@@ -436,7 +436,7 @@ function custoDoGrupo(indices: IndiceDTO[]): string {
 
 const fraseDoGrupo: Record<Exclude<TipoPontoDeAtencaoIndice, 'SUGERIDOS'>, (indices: IndiceDTO[]) => string> = {
   INVALIDO: (indices) =>
-    `${listarNomes(indices)} estão inválidos: o planejador não os usa, mas cada gravação nas tabelas ainda os atualiza.`,
+    `${listarNomes(indices)} estão inválidos: o planejador não os usa, mas as gravações nas tabelas ainda os atualizam.`,
   DUPLICADO: (indices) =>
     `${listarNomes(indices)} repetem outro índice da mesma tabela, com as mesmas colunas. ${custoDoGrupo(indices)}`,
   REDUNDANTE: (indices) =>
@@ -509,7 +509,7 @@ export function avisosDoIndice(indice: IndiceDTO, contexto: ContextoDosIndices):
     return [
       {
         tom: 'erro',
-        texto: `O índice está inválido: um CREATE INDEX CONCURRENTLY ou REINDEX CONCURRENTLY não terminou, e ele ficou pela metade. O planejador não o usa, mas cada gravação em ${indice.tabela.nome} ainda o atualiza.${usoAnterior(indice, contexto.geradoEm)}`,
+        texto: `O índice está inválido: um CREATE INDEX CONCURRENTLY ou REINDEX CONCURRENTLY não terminou, e ele ficou pela metade. O planejador não o usa, mas as gravações em ${indice.tabela.nome} ainda o atualizam.${usoAnterior(indice, contexto.geradoEm)}`,
       },
     ];
   }

@@ -61,7 +61,7 @@ export const abertura = {
   legenda: 70,
 } as const;
 
-export const SERIE_GANCHO = [592, 604, 588, 611, 597, 583, 606, 618, 595, 601, 612, 596, 603, 590, 608, 621, 664, 812, 1240, 1840] as const;
+export const SERIE_GANCHO = [39.6, 40.2, 39.4, 40.5, 39.9, 39.2, 40.3, 40.9, 39.8, 40, 40.6, 39.8, 40.1, 39.5, 40.4, 41, 43.1, 50.4, 71.5, 101] as const;
 export const INDICE_PICO_GANCHO = 19;
 
 export const gancho = {
@@ -242,7 +242,7 @@ export const papeis = {
   titulo: 6,
   cartao: 10,
   contadores: [16, 20, 24, 28],
-  grupos: [30, 40, 48, 56],
+  grupos: [30, 40, 48, 54, 60],
   intervaloMembros: 3,
   sessoes: 76,
 } as const;

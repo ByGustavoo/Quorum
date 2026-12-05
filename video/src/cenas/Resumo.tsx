@@ -72,7 +72,7 @@ export function Resumo() {
         </div>
         <Divisoria />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
-          <span style={{ fontSize: 17, color: cores.textoSecundario }}>Consultas executadas por dia</span>
+          <span style={{ fontSize: 17, color: cores.textoSecundario }}>Consultas executadas</span>
           <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', height: ALTURA_BARRAS, padding: '0 29px', borderBottom: `1.5px solid ${cores.borda}` }}>
             {dias.map(({ rotulo, valor }, indice) => {
               const t = progresso(passo, resumo.barras + indice * resumo.intervaloBarras, resumo.duracaoBarra);
@@ -95,7 +95,7 @@ export function Resumo() {
                         whiteSpace: 'nowrap',
                       }}
                     >
-                      511,2 mil
+                      Pico: 511,2 mil
                     </span>
                   ) : null}
                 </div>

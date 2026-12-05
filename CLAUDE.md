@@ -40,6 +40,7 @@ aqui:
 | `docs/notas/backup.md` | Resumo, Histórico e Agendamentos, o backup local e os limites do navegador, o cartão persistente (`ProvedorBackupLocal`), o formulário em etapas, os lembretes, os alertas no Dashboard e como o simulador faz o papel do servidor |
 | `docs/notas/relatorios.md` | Resumo, Exportação e Comparação, períodos, impressão, arquivos CSV/JSON/Markdown |
 | `docs/notas/desenvolvimento.md` | Dados simulados × API, controles de console `window.quorumSimulacao`, armadilhas do hot reload do Vite, verificação no Chrome |
+| `docs/notas/video.md` | O vídeo de apresentação em `video/`: comandos, quadros parados, a história que as cenas contam juntas e as contas que precisam fechar |
 
 ## Estrutura
 Organizada como o PrismaWeb: cada camada leva o nome que tem no PrismaWeb e, dentro dela, há uma pasta por pacote da
@@ -62,6 +63,7 @@ função (`ui`, `comum`, `erro`, `layout`, `login`, `recuperacao`, `configuracao
 | `src/routes/` | `caminhos` (todos os caminhos das telas), `RotasAplicacao` (a tabela de rotas) e as guardas `RotaVisitante`, `RotaAutenticada` e `RotaProtegida` |
 | `src/styles/` | `tokens.css` (escala), `temas.css` (cores por tema), `global.css` |
 | `src/utils/` | Formatação em pt-BR, datas, ordenação (`ORDEM_ALFABETICA`, `ordenarPelaChave`), realce de SQL, gráficos e traçados, SCRAM, paginação local, área de transferência, download, foco, título da aba e a transição do shell |
+| `video/` | O vídeo de apresentação em Remotion, com `package.json` próprio e fora do build do app: as cenas em `src/cenas/`, a linha do tempo em `src/linhaDoTempo.ts`, a trilha sintetizada em `scripts/` e o `apresentacao.gif` do README |
 
 Arquivo por arquivo: `docs/notas/estrutura.md`.
 
@@ -74,6 +76,7 @@ Arquivo por arquivo: `docs/notas/estrutura.md`.
 | Checar tipos | `npm run typecheck` (`tsc -b`) |
 | Gerar o build | `npm run build` |
 | Pré-visualizar | `npm run preview` (porta 4176) |
+| Renderizar o vídeo | `npm run render --prefix video` (4K), `npm run render:previa --prefix video` (1080p) e `npm run gif --prefix video` |
 
 Não há linter nem formatador configurados. Antes de dar uma tarefa por concluída, rode `npm run typecheck` e
 `npm test`.

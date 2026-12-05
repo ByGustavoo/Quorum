@@ -9,11 +9,11 @@ import { cores, fontes } from '../tema';
 
 const LARGURA_GRAFICO = 640;
 const ALTURA_GRAFICO = 210;
-const TETO = 2100;
+const TETO = 115;
 const ESQUERDA_GRAFICO = 230;
 const TOPO_GRAFICO = 470;
 
-const LINHAS_ORIGEM = ['SELECT c.nome, count(p.id)', 'FROM clientes c', 'JOIN pedidos p ON p.cliente_id = c.id'];
+const LINHAS_ORIGEM = ['SELECT c.nome, count(p.id)', 'FROM clientes c', 'JOIN pedidos p ON p.cliente_id = c.id', 'GROUP BY c.nome'];
 
 const PONTOS = SERIE_GANCHO.map((valor, indice) => ({
   x: (indice / (SERIE_GANCHO.length - 1)) * LARGURA_GRAFICO,
@@ -93,8 +93,8 @@ export function Gancho() {
             <span style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 20, color: cores.textoSecundario }}>
               <Activity size={20} strokeWidth={2.1} /> Tempo médio de execução
             </span>
-            <Numero tamanho={46} cor={interpolateColors(valorAtual, [800, 1300], [cores.texto, cores.erro])} unidade={valorAtual > 1000 ? 's' : 'ms'} estilo={{ minWidth: 220 }}>
-              {valorAtual > 1000 ? (valorAtual / 1000).toFixed(2).replace('.', ',') : Math.round(valorAtual)}
+            <Numero tamanho={46} cor={interpolateColors(valorAtual, [55, 85], [cores.texto, cores.erro])} unidade="ms" estilo={{ minWidth: 220 }}>
+              {Math.round(valorAtual)}
             </Numero>
           </div>
           <div style={{ position: 'relative', marginTop: 4 }}>
@@ -102,7 +102,7 @@ export function Gancho() {
               <Selo tom="erro" ponto tamanho={18}>Pico de latência</Selo>
             </span>
             <span style={{ opacity: encontrada ? progresso(passo, gancho.origem + 4, 8) : 0 }}>
-              <Selo tom="sucesso" ponto tamanho={18}>Origem encontrada</Selo>
+              <Selo tom="sucesso" ponto tamanho={18}>Consulta encontrada</Selo>
             </span>
           </div>
         </div>
@@ -128,12 +128,12 @@ export function Gancho() {
             <circle cx={PICO.x} cy={PICO.y} r={8 + 10 * ((passo - gancho.alerta) % 30) / 30} fill="none" stroke={cores.erro} strokeWidth={2} opacity={1 - ((passo - gancho.alerta) % 30) / 30} />
             <circle cx={PICO.x} cy={PICO.y} r={7} fill={cores.superficie} stroke={cores.erro} strokeWidth={3} />
             <text x={PICO.x - 16} y={PICO.y + 6} textAnchor="end" fill={cores.texto} style={{ fontFamily: fontes.numero, fontSize: 19, fontWeight: 600 }}>
-              1,84
-              <tspan dx={19 * 0.25}>s</tspan>
+              101
+              <tspan dx={19 * 0.25}>ms</tspan>
             </text>
           </g>
           <text x={0} y={ALTURA_GRAFICO + 28} fill={cores.textoTerciario} style={{ fontFamily: fontes.numero, fontSize: 16 }}>
-            há 20 s
+            há 1h
           </text>
           <text x={LARGURA_GRAFICO} y={ALTURA_GRAFICO + 28} textAnchor="end" fill={cores.textoTerciario} style={{ fontFamily: fontes.numero, fontSize: 16 }}>
             agora
@@ -166,7 +166,7 @@ export function Gancho() {
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 20, color: cores.textoSecundario }}>
-            <Crosshair size={20} strokeWidth={2.1} /> Origem do pico
+            <Crosshair size={20} strokeWidth={2.1} /> A consulta que mais pesa
           </span>
           <SeloDesempenho desempenho="LENTA" tamanho={17} />
         </div>
@@ -202,7 +202,7 @@ export function Gancho() {
         <TextoRevelado
           inicio={gancho.conclusao}
           intervalo={1.6}
-          trechos={[{ texto: 'O Quorum rastreia cada pico até a consulta que o causou.' }]}
+          trechos={[{ texto: 'O Quorum mostra qual consulta mais pesa no tempo do banco.' }]}
           estilo={{ fontFamily: fontes.interface, fontSize: 38, fontWeight: 500, letterSpacing: '-0.01em', color: cores.texto, whiteSpace: 'nowrap' }}
         />
       </div>

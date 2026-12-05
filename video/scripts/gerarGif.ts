@@ -10,9 +10,9 @@ const CORES_PALETA = 48;
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const cli = join(raiz, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
-const video = join(raiz, 'out', 'prisma-apresentacao.mp4');
+const video = join(raiz, 'out', 'quorum-apresentacao.mp4');
 const gif = join(raiz, 'apresentacao.gif');
-const quadros = mkdtempSync(join(tmpdir(), 'prisma-gif-'));
+const quadros = mkdtempSync(join(tmpdir(), 'quorum-gif-'));
 
 function ffmpeg(argumentos: string[]): void {
   execFileSync(process.execPath, [cli, 'ffmpeg', '-y', '-v', 'error', ...argumentos], { stdio: 'inherit' });

@@ -21,14 +21,14 @@ const pontos: { icone: LucideIcon; tom: 'erro' | 'aviso'; selo: string; nome: st
     tom: 'erro',
     selo: 'Risco de segurança',
     nome: 'arquivar_pedidos_antigos(integer)',
-    texto: 'Roda com os privilégios de postgres e não fixa o search_path: quem criar um objeto no caminho de busca consegue fazê-lo usar o objeto dele.',
+    texto: 'Roda com os privilégios de postgres e não fixa o search_path. Quem puder criar uma tabela ou uma função num esquema do caminho de busca de quem o chama consegue fazer o procedimento usar o objeto dele, com os privilégios de postgres.',
   },
   {
     icone: Hourglass,
     tom: 'aviso',
     selo: 'Pesada',
     nome: 'avisar_sessoes_expiradas()',
-    texto: 'Cada chamada leva 1,10 s em média, dentro de cada comando que dispara o gatilho sessoes_avisar_expiradas.',
+    texto: 'Cada chamada leva 1,10 s em média. Foram 2.503 chamadas nos últimos 30 dias, 45 min 53 s no total. Ela roda dentro de cada comando que dispara o gatilho sessoes_avisar_expiradas, em sessoes, e esse tempo entra no tempo do comando.',
   },
 ];
 

@@ -112,7 +112,7 @@ export function Conexao() {
             <Campo rotulo="Nome da conexão" valor="Loja — produção" mono={false} obrigatorio={false} />
           </div>
           <div style={{ display: 'flex', gap: 20 }}>
-            <Campo rotulo="Host" valor="db.empresa.com" revelado={campo(0)} apoio="Um domínio ou um IP." />
+            <Campo rotulo="Host" valor="db.empresa.com" revelado={campo(0)} />
             <Campo rotulo="Porta" valor="5432" revelado={campo(1)} largura={130} />
             <Campo rotulo="Banco de dados" valor="loja" revelado={campo(2)} />
           </div>

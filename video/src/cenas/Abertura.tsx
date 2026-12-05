@@ -5,7 +5,7 @@ import { abertura, cenas } from '../linhaDoTempo';
 import { cores, fontes } from '../tema';
 
 const NOME = 'Quorum';
-const LEGENDA = 'Gestão de bancos de dados';
+const LEGENDA = 'Gestão de Bancos de Dados';
 const LARGURA_NOME = 490;
 
 export function Abertura() {

@@ -311,8 +311,8 @@ function SecaoManutencao({ tabela, contexto }: { tabela: TabelaDTO; contexto: Co
         })}
       </dl>
       <p className={estilos.leitura}>
-        A idade das transações é a distância até o limite em que o autovacuum congela a tabela à força: {percentualDaIdade} do
-        limite de {formatarQuantidade(tabela.limiteCongelamento)}.
+        A idade das transações, contada desde o último congelamento, está em {percentualDaIdade} do limite de{' '}
+        {formatarQuantidade(tabela.limiteCongelamento)}, a partir do qual o autovacuum congela a tabela à força.
         {ultimoAnalyze
           ? ` O último ANALYZE, que atualiza as estatísticas do planejador, foi ${formatarTempoRelativo(ultimoAnalyze, new Date(contexto.geradoEm))}.`
           : ' Não há registro de ANALYZE nesta tabela.'}

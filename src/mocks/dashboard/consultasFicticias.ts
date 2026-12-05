@@ -40,7 +40,7 @@ export const consultasFicticias: ConsultaFicticia[] = [
   },
   {
     id: 'q-faturamento-30-dias',
-    sql: "SELECT sum(total) FROM pedidos WHERE status = $1 AND criado_em >= now() - interval '30 days'",
+    sql: 'SELECT sum(total) FROM pedidos WHERE status = $1 AND criado_em >= now() - interval $2',
     tempoMedioMs: 742,
     participacaoExecucoes: 0.004,
     linhasPorExecucao: 1,
@@ -54,7 +54,7 @@ export const consultasFicticias: ConsultaFicticia[] = [
   },
   {
     id: 'q-ranking-clientes',
-    sql: 'SELECT c.id, c.nome, count(p.id) AS total_pedidos FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id GROUP BY c.id ORDER BY total_pedidos DESC LIMIT 50',
+    sql: 'SELECT c.id, c.nome, count(p.id) AS total_pedidos FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id GROUP BY c.id ORDER BY total_pedidos DESC LIMIT $1',
     tempoMedioMs: 1840,
     participacaoExecucoes: 0.0009,
     linhasPorExecucao: 50,

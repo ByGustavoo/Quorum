@@ -12,10 +12,10 @@ import { cores, fontes } from '../tema';
 const linhas: { sql: string; medio: string; execucoes: string; peso: number; desempenho: Desempenho }[] = [
   { sql: 'SELECT id, email FROM usuarios WHERE lower(email) = lower($1)', medio: '275 ms', execucoes: '23.851', peso: 34.4, desempenho: 'MODERADA' },
   { sql: 'SELECT * FROM pedidos WHERE cliente_id = $1 ORDER BY criado_em DESC', medio: '189 ms', execucoes: '28.621', peso: 28.4, desempenho: 'MODERADA' },
-  { sql: 'SELECT p.*, e.quantidade FROM produtos p JOIN estoque e ON e.produto_id = p.id', medio: '365 ms', execucoes: '5.724', peso: 11, desempenho: 'MODERADA' },
-  { sql: "SELECT sum(total) FROM pedidos WHERE status = $1 AND criado_em >= now() - interval '30 days'", medio: '761 ms', execucoes: '1.908', peso: 7.6, desempenho: 'LENTA' },
-  { sql: 'SELECT p.id, p.nome, p.preco FROM produtos p WHERE p.categoria_id = $1 AND p.ativo', medio: '12,7 ms', execucoes: '100.173', peso: 6.7, desempenho: 'RAPIDA' },
-  { sql: 'SELECT c.id, c.nome, count(p.id) AS total_pedidos FROM clientes c LEFT JOIN pedidos p', medio: '1,89 s', execucoes: '429', peso: 4.3, desempenho: 'LENTA' },
+  { sql: 'SELECT p.*, e.quantidade FROM produtos p JOIN estoque e ON e.produto_id = p.id WHERE p.nome ILIKE $1', medio: '365 ms', execucoes: '5.724', peso: 11, desempenho: 'MODERADA' },
+  { sql: 'SELECT sum(total) FROM pedidos WHERE status = $1 AND criado_em >= now() - interval $2', medio: '761 ms', execucoes: '1.908', peso: 7.6, desempenho: 'LENTA' },
+  { sql: 'SELECT p.id, p.nome, p.preco FROM produtos p WHERE p.categoria_id = $1 AND p.ativo ORDER BY p.criado_em DESC LIMIT $2', medio: '12,7 ms', execucoes: '100.173', peso: 6.7, desempenho: 'RAPIDA' },
+  { sql: 'SELECT c.id, c.nome, count(p.id) AS total_pedidos FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id GROUP BY c.id ORDER BY total_pedidos DESC LIMIT $1', medio: '1,89 s', execucoes: '429', peso: 4.3, desempenho: 'LENTA' },
   { sql: 'UPDATE estoque SET quantidade = quantidade - $1 WHERE produto_id = $2', medio: '6,3 ms', execucoes: '42.931', peso: 1.4, desempenho: 'RAPIDA' },
   { sql: 'DELETE FROM sessoes WHERE expira_em < now()', medio: '2,37 s', execucoes: '95', peso: 1.2, desempenho: 'LENTA' },
 ];

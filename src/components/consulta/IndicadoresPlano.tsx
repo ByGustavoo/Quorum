@@ -65,7 +65,7 @@ export function IndicadoresPlano({ plano }: { plano: PlanoExecucaoDTO }) {
         />
         <IndicadorNumerico
           icone={Workflow}
-          rotulo="Tempo de planejamento"
+          rotulo="Planejamento médio"
           valor={planejamento.valor}
           casasDecimais={planejamento.casas}
           formatar={(valor) => formatarDecimal(valor, planejamento.casas)}

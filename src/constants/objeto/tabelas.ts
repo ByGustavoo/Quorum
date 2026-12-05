@@ -297,7 +297,7 @@ function fraseDaIdade(tabela: TabelaDTO): string {
   const [particao] = particoesComIdadeAlta(tabela);
   const idade = particao?.idadeTransacoes ?? tabela.idadeTransacoes;
   const sujeito = particao ? `A partição ${particao.nome} chegou` : 'Chegou';
-  return `${sujeito} a ${percentual(parteDoLimite(idade, tabela.limiteCongelamento))} do limite de congelamento (${formatarQuantidade(idade)} de ${formatarQuantidade(tabela.limiteCongelamento)} transações). No limite, o autovacuum roda um VACUUM obrigatório que lê ${particao ? 'a partição' : 'a tabela'} inteira e não pode ser interrompido, e ele pode cair na hora de mais movimento.`;
+  return `${sujeito} a ${percentual(parteDoLimite(idade, tabela.limiteCongelamento))} do limite de congelamento (${formatarQuantidade(idade)} de ${formatarQuantidade(tabela.limiteCongelamento)} transações). No limite, o autovacuum força um VACUUM que percorre ${particao ? 'a partição' : 'a tabela'} inteira e não para quando outro comando precisa dela, e ele pode cair na hora de mais movimento.`;
 }
 
 function fraseDoVacuum(tabela: TabelaDTO, geradoEm: string): string {
@@ -372,7 +372,7 @@ const tituloDoGrupo: Record<SituacaoTabela, (quantidade: string) => string> = {
 function fraseDoGrupo(situacao: SituacaoTabela, tabelas: TabelaDTO[]): string {
   const nomes = listarNomes(tabelas);
   if (situacao === 'IDADE_ALTA') {
-    return `${nomes} passaram da metade do limite de congelamento. No limite, o autovacuum roda um VACUUM obrigatório em cada uma.`;
+    return `${nomes} passaram da metade do limite de congelamento. No limite, o autovacuum força um VACUUM em cada uma.`;
   }
   if (situacao === 'PRECISA_VACUUM') {
     const mortas = tabelas.reduce((soma, tabela) => soma + tabela.linhasMortas, 0);

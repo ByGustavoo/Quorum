@@ -1,4 +1,4 @@
-import { AlarmClock, CircleCheck, CirclePause, Copy, Pencil, Play, Plus, Trash2 } from 'lucide-react';
+import { CircleCheck, CirclePause, Copy, Pencil, Play, Plus, Trash2 } from 'lucide-react';
 import { entradaItem, mola, progresso, usePasso } from '../animacao';
 import { Cartao } from '../componentes/Cartao';
 import { CenaDividida } from '../componentes/CenaDividida';
@@ -11,7 +11,7 @@ import { cores, fontes } from '../tema';
 const linhas = [
   { nome: 'Pedidos a cada 6 horas', regra: 'A cada 6 horas, a partir das 00:30', banco: 'loja_hml', proximo: '04 de Dez, 00:30', ultimo: 'há 3h', desfecho: 'Concluído', status: 'ATIVO' },
   { nome: 'Banco inteiro todo dia', regra: 'Todo dia às 02:00', banco: 'loja', proximo: '04 de Dez, 02:00', ultimo: 'há 20h', desfecho: 'Concluído', status: 'ATIVO' },
-  { nome: 'Auditoria toda madrugada', regra: 'Todo dia às 04:00', banco: 'loja', proximo: '04 de Dez, 04:00', ultimo: 'Nenhum ainda', desfecho: '', status: 'ATRASADO' },
+  { nome: 'Auditoria toda madrugada', regra: 'Todo dia às 04:00', banco: 'loja', proximo: '04 de Dez, 04:00', ultimo: 'agora há pouco', desfecho: 'Concluído', status: 'ATIVO' },
   { nome: 'Estrutura semanal', regra: 'Todo domingo às 03:00', banco: 'loja', proximo: '06 de Dez, 03:00', ultimo: 'há 4 dias', desfecho: 'Falhou', status: 'ATIVO' },
   { nome: 'Fechamento do mês', regra: 'Todo dia 1 às 01:30', banco: 'loja', proximo: '—', ultimo: 'Nenhum ainda', desfecho: '', status: 'INATIVO' },
 ] as const;
@@ -76,9 +76,7 @@ export function Agendamentos() {
                 {desfecho ? <span style={{ fontSize: 13, color: desfecho === 'Falhou' ? cores.erro : cores.textoSecundario }}>{desfecho}</span> : null}
               </span>
               <span style={{ position: 'relative', height: 26 }}>
-                {status === 'ATRASADO' ? (
-                  <Selo tom="aviso" icone={AlarmClock} tamanho={14}>Atrasado</Selo>
-                ) : ultimaLinha ? (
+                {ultimaLinha ? (
                   <>
                     <span style={{ position: 'absolute', opacity: 1 - ligado }}>
                       <Selo icone={CirclePause} tamanho={14}>Inativo</Selo>

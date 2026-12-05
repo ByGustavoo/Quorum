@@ -279,7 +279,7 @@ export function nomeDaCopia(nome: string): string {
 }
 
 export function tituloDoAlerta(alerta: AlertaBackupDTO): string {
-  return alerta.tipo === 'ULTIMO_BACKUP_FALHOU' ? `${alerta.nome}: o último backup falhou` : `${alerta.nome}: backup atrasado`;
+  return alerta.tipo === 'ULTIMO_BACKUP_FALHOU' ? `${alerta.nome}: O último backup falhou` : `${alerta.nome}: Backup atrasado`;
 }
 
 export function textoDoAlerta(alerta: AlertaBackupDTO): string {

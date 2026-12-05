@@ -7,7 +7,7 @@ import { cenas, confianca } from '../linhaDoTempo';
 import { cores, fontes } from '../tema';
 
 const selos = [
-  { icone: KeyRound, rotulo: 'A senha do banco nunca é gravada' },
+  { icone: KeyRound, rotulo: 'A senha do banco nunca fica no navegador' },
   { icone: HardDriveDownload, rotulo: 'Backup só no seu computador' },
   { icone: ListChecks, rotulo: 'Toda alteração passa por revisão' },
   { icone: ScrollText, rotulo: 'Auditoria que ninguém apaga' },
