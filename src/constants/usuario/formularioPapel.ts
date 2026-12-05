@@ -191,7 +191,7 @@ export function hojeComoData(agora: Date = new Date()): string {
 export function validarNomeDoPapel(nome: string, papeis: { nome: string }[], original: string | null): string | undefined {
   const limpo = nome.trim();
   if (!limpo) return 'Informe o nome do papel.';
-  if (CODIFICADOR.encode(limpo).length > BYTES_DO_NOME) return `Use até ${BYTES_DO_NOME} caracteres: o PostgreSQL corta o resto.`;
+  if (CODIFICADOR.encode(limpo).length > BYTES_DO_NOME) return `Use até ${BYTES_DO_NOME} caracteres, contando cada letra acentuada como 2: o PostgreSQL corta o resto.`;
   if (papelDoSistema(limpo)) return 'Nomes que começam por pg_ são reservados aos papéis do PostgreSQL.';
   if (NOMES_RESERVADOS.has(limpo.toLowerCase())) return `“${limpo}” é uma palavra reservada do PostgreSQL. Escolha outro nome.`;
   if (!lerNomeDoPapel(limpo)) {

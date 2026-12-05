@@ -251,7 +251,7 @@ describe('pontosDeAtencaoIndices', () => {
     expect(pontos.map((ponto) => ponto.tipo)).toEqual(['INVALIDO', 'SEM_USO', 'SUGERIDOS']);
     expect(pontos[0]?.tom).toBe('erro');
     expect(pontos[1]?.texto).toBe(
-      'Nenhuma consulta o leu nos últimos 30 dias. Ocupa 1,0 MB e é atualizado a cada gravação em pedidos: 170 gravações nos últimos 30 dias.',
+      'Nenhuma consulta o leu nos últimos 30 dias. Ocupa 1,0 MB e é atualizado pelas inserções em pedidos e pelas atualizações que não são HOT: 170 gravações nos últimos 30 dias.',
     );
     expect(pontos[2]).toMatchObject({ titulo: 'Um índice sugerido pelos planos', alvo: { tipo: 'SUGESTOES' } });
   });

@@ -58,10 +58,12 @@ describe('validarCampo', () => {
     expect(validarCampo('porta', '70000')).toContain('entre 1 e 65535');
   });
 
-  it('limita banco e usuário aos 63 caracteres de um identificador do PostgreSQL', () => {
+  it('limita banco e usuário aos 63 bytes de um identificador do PostgreSQL', () => {
     expect(validarCampo('banco', 'a'.repeat(63))).toBeUndefined();
     expect(validarCampo('banco', 'a'.repeat(64))).toContain('até 63');
     expect(validarCampo('usuario', 'a'.repeat(64))).toContain('até 63');
+    expect(validarCampo('banco', 'ç'.repeat(31))).toBeUndefined();
+    expect(validarCampo('banco', 'ç'.repeat(32))).toContain('acentuada como 2');
   });
 
   it('não corta espaços da senha, que podem fazer parte dela', () => {

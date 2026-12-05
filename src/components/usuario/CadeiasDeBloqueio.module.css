@@ -149,6 +149,10 @@
   font-weight: var(--peso-medio);
 }
 
+.travessao {
+  margin-right: var(--espaco-2);
+}
+
 .totalDaRaiz {
   color: var(--erro);
 }

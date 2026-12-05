@@ -74,11 +74,13 @@ dependem de recursos do PostgreSQL que não vêm ligados numa instalação nova:
 | Extensão `pg_stat_statements` | Dashboard, Relatórios, Consultas SQL e as `consultas` de Views, Índices, Tabelas e Funções | `shared_preload_libraries = 'pg_stat_statements'` (exige reiniciar o servidor) e `CREATE EXTENSION pg_stat_statements` no banco | **A DEFINIR NO BACKEND** (seção 16) |
 | Papel `pg_monitor` (ou `pg_read_all_stats`) no usuário da conexão | O texto das consultas e das sessões de outros papéis | `GRANT pg_monitor TO <usuário>` | O PostgreSQL devolve `<insufficient privilege>` no lugar do texto. **A DEFINIR NO BACKEND** (seção 16) |
 | `compute_query_id` (PostgreSQL 14 ou mais novo) | `consultaId` de `GET /usuarios/sessoes` e a ligação entre um plano e a sua consulta | Padrão `auto`, que já liga com o `pg_stat_statements` | `consultaId` vem `null` |
+| `pg_stat_statements.track_planning` (PostgreSQL 13 ou mais novo) | `tempoPlanejamentoMs` de `GET /consultas/{id}/plano`, o "Planejamento médio" | `postgresql.conf` (vem desligado) | **A DEFINIR NO BACKEND** (seção 16) |
+| PostgreSQL 17 ou mais novo, para `pg_stat_statements_reset(..., minmax_only => true)` | O `tempoMinimoMs` e o `tempoMaximoMs` de `GET /consultas` no período e o `tempoMaximoMs` de cada ponto de `GET /consultas/{id}/historico`, o "Tempo máximo" do Histórico | A API zera só o mínimo e o máximo a cada amostra; antes do 17, o `min_exec_time` e o `max_exec_time` são os de desde o último reset e não dão os de um intervalo. Só o superusuário chama `pg_stat_statements_reset` sem um `GRANT EXECUTE ON FUNCTION pg_stat_statements_reset(oid, oid, bigint, boolean) TO <usuário>`, e o reset vale para o servidor inteiro: zera o mínimo e o máximo também para qualquer outra ferramenta que leia o `pg_stat_statements` | **A DEFINIR NO BACKEND** (seção 16) |
 | `track_functions` em `pl` ou `all` | `uso` de `GET /objetos/funcoes` | `postgresql.conf` | `uso` vem `null` (seção 11.4) |
 | `auto_explain` com `log_analyze`, `log_buffers`, `log_verbose` e `log_format = json` | Planos de execução, `usos` de `GET /objetos/indices` e `leituras` de `GET /objetos/tabelas` | `shared_preload_libraries` ou `session_preload_libraries`. Os planos vão para o log do servidor, e não para uma view | `plano` vem `null`, com `versoes` vazia (seção 10.3) |
 | Extensão `hypopg` (opcional) | Testar as `sugestoes` de índice antes de oferecê-las | `CREATE EXTENSION hypopg` | Se as sugestões aparecem sem teste é **A DEFINIR NO BACKEND** |
 | Leitura dos objetos copiados | Backup | Dono, `SELECT` ou `pg_read_all_data` (PostgreSQL 14 ou mais novo) | O `pg_dump` para com `permission denied`, e a execução termina `FALHOU` |
-| `CREATEROLE`, ou ser dono do objeto ou ter `WITH GRANT OPTION` | `POST /usuarios/alteracoes` | `ALTER ROLE` e `GRANT` | `422` com `database-permission-denied` (seção 12.4) |
+| `CREATEROLE`, ou ser dono do objeto ou ter `WITH GRANT OPTION` | `POST /usuarios/alteracoes` | `ALTER ROLE` e `GRANT`. Desde o PostgreSQL 16, o `CREATEROLE` só altera, exclui e põe em grupos os papéis sobre os quais o usuário tem `ADMIN OPTION`, que ele recebe sozinho nos papéis que cria; nos outros, é preciso `GRANT <papel> TO <usuário> WITH ADMIN OPTION` | `422` com `database-permission-denied` (seção 12.4) |
 | Superusuário | Só o `metodoSenha` de `GET /usuarios/papeis`, que lê `pg_authid` | — | `metodoSenha` vem `null` (seção 12.1) |
 
 O `pg_stat_statements` e as views `pg_stat_*` só dão o acumulado desde o último reset, ou o retrato do
@@ -1129,8 +1131,8 @@ Validações que o front já aplica e a API deve repetir:
 | `nome` | Opcional, até 60 caracteres |
 | `host` | Obrigatório, até 253 caracteres; domínio, `localhost`, IPv4 ou IPv6; sem protocolo, espaço ou caminho |
 | `porta` | Obrigatória, inteiro de 1 a 65535 |
-| `banco` | Obrigatório, até 63 caracteres |
-| `usuario` | Obrigatório, até 63 caracteres |
+| `banco` | Obrigatório, até 63 bytes em UTF-8, o limite de nomes do PostgreSQL (uma letra acentuada ocupa 2) |
+| `usuario` | Obrigatório, até 63 bytes em UTF-8, pelo mesmo motivo |
 | `senha` | Obrigatória; não é aparada |
 
 ### 6.3 `GET /conexoes`
@@ -1184,7 +1186,9 @@ valor desconhecido, `400`. Sem sessão, `401`.
   imediatamente anterior (`8.2` significa +8,2%). `null` quando não há janela anterior.
 * `consultasLentas` conta as consultas **distintas** classificadas como `LENTA` no período, entre as
   `consultasDistintas`.
-* `conexoesAtivas` é o número de agora, e `limiteConexoes` é o `max_connections` do servidor.
+* `conexoesAtivas` é o número de agora, só das sessões de cliente, e `limiteConexoes` é o `max_connections` do
+  servidor. As conexões de replicação ficam fora: desde o PostgreSQL 12, elas ocupam o `max_wal_senders`, e não o
+  `max_connections`.
 
 ### 7.2 `GET /dashboard/atividade`
 
@@ -1287,8 +1291,10 @@ diferenças no front. Não existe rota de comparação.
   chega ao mesmo número que o Resumo mostra para o período anterior.
 * `evolucao` tem um ponto por hora quando a granularidade é `DIA` (24 pontos) e um ponto por dia nas
   outras, em ordem crescente. `indicadores.totalConsultas` é a soma dos pontos.
-* `picoConexoes` é o maior número de conexões abertas no período e `instantePicoConexoes`, o momento
-  em que ele ocorreu (`null` quando não houve atividade).
+* `picoConexoes` é o maior número de conexões de cliente abertas no período, contadas como `conexoesAtivas` (as de
+  replicação ficam de fora), e `instantePicoConexoes`, o momento em que ele ocorreu (`null` quando não houve
+  atividade). O PostgreSQL só mostra as conexões do momento (`pg_stat_activity`), então o pico é o maior número
+  entre as amostras do período, e um pico que comece e termine entre duas amostras não aparece.
 * `desempenho` tem as três faixas, na ordem `RAPIDA`, `MODERADA`, `LENTA`. A soma de `consultasDistintas`
   é `indicadores.consultasDistintas`, a de `quantidadeExecucoes` é `indicadores.totalConsultas`, e os
   dois percentuais somam 100 cada. `indicadores.consultasLentas` é o `consultasDistintas` da faixa `LENTA`.
@@ -1473,6 +1479,10 @@ nunca pede que o banco execute nada.
   `ultimoRegistro` a última; `quantidadeExecucoes` e `tempoMedioMs` contam só as execuções dos 30 dias. As
   execuções das versões somam a `quantidadeExecucoes` da consulta.
 * `plano` é a execução mais recente registrada da versão pedida, e `plano.id` é o `id` dessa versão.
+  `tempoExecucaoMs` é o dessa execução. `tempoPlanejamentoMs` é o planejamento **médio** da consulta enquanto
+  a versão valeu, a diferença do `total_plan_time` sobre a dos `plans` do `pg_stat_statements` entre as
+  amostras: o `auto_explain` não registra o planejamento de uma execução, e o `pg_stat_statements` só o mede
+  com `pg_stat_statements.track_planning` ligado. A tela o chama de "Planejamento médio".
   `null`, com `versoes` vazia, quando a consulta não tem plano: comandos que não passam pelo planejador
   (`COMMIT`, `ANALYZE`, `REFRESH MATERIALIZED VIEW`) ou consulta sem execução registrada.
 * `raiz` é a árvore de `NoPlanoDTO`, com os mesmos campos do `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)`
@@ -1510,10 +1520,10 @@ nunca pede que o banco execute nada.
     "raiz": {
       "id": 1, "tipo": "Seq Scan", "operacao": null, "juncao": null, "estrategia": null, "sentidoInverso": false,
       "relacao": "usuarios", "apelido": null, "indice": null,
-      "custoInicial": 0, "custoTotal": 20600, "linhasEstimadas": 4120, "larguraBytes": 36,
+      "custoInicial": 0, "custoTotal": 39752, "linhasEstimadas": 4120, "larguraBytes": 36,
       "tempoInicialMs": 1.003, "tempoTotalMs": 248.064, "linhasReais": 1, "lacos": 1, "linhasRemovidasPeloFiltro": 823999,
       "condicoes": [{ "tipo": "FILTRO", "expressao": "(lower((email)::text) = lower($1))" }],
-      "buffers": { "emCache": 2410, "lidos": 11388, "temporariosLidos": 0, "temporariosEscritos": 0 },
+      "buffers": { "emCache": 4794, "lidos": 22598, "temporariosLidos": 0, "temporariosEscritos": 0 },
       "ordenacao": null, "memoria": null, "filhos": []
     },
     "sugestoes": [
@@ -1563,7 +1573,9 @@ coleta, contados a partir do mais recente entre `coletaDesde` e `observadoDesde`
 * `id` é `esquema.nome`; o esquema de um índice é sempre o da sua tabela.
 * `metodo` é o `amname` de `pg_am`. `colunas` são as expressões da chave na ordem do índice, como
   `pg_get_indexdef(indexrelid, n, true)` as escreve, com `DESC`, `NULLS FIRST` e a classe de operador quando não
-  são as padrão (`criado_em DESC`, `lower(email)`, `nome gin_trgm_ops`). `incluidas` são as colunas do `INCLUDE`,
+  são as padrão (`criado_em DESC`, `lower(email)`, `nome gin_trgm_ops`). Com o número da coluna, o
+  `pg_get_indexdef` devolve só a coluna ou a expressão: a API acrescenta `DESC` e `NULLS FIRST` pelos bits de
+  `pg_index.indoption` e a classe de operador pelo `pg_index.indclass` quando `pg_opclass.opcdefault` é falso. `incluidas` são as colunas do `INCLUDE`,
   e `predicado` é a condição de um índice parcial, como `pg_get_expr(indpred, indrelid)` a escreve, ou `null`.
 * `unico` é o `indisunique`, `restricao` diz se o índice sustenta uma chave primária, uma restrição única ou
   de exclusão (`pg_constraint.conindid`), ou `null`, e `valido` é o `indisvalid`. Um `CREATE INDEX
@@ -1576,7 +1588,8 @@ coleta, contados a partir do mais recente entre `coletaDesde` e `observadoDesde`
   criado). Um índice recriado é outro objeto e começa do zero.
 * `tabela` traz o tamanho (`pg_relation_size`), as linhas (`reltuples`) e quanto `n_tup_ins`, `n_tup_upd` e
   `n_tup_hot_upd` de `pg_stat_user_tables` cresceram nos 30 dias. Cada inserção e cada atualização que não é
-  HOT grava em todos os índices da tabela; é com isso que a tela mostra o custo de manter um índice.
+  HOT grava em todos os índices da tabela (num índice parcial, só nas linhas que atendem à condição); é com isso
+  que a tela mostra o custo de manter um índice.
 * `usos` são as consultas dos 30 dias cujo plano registrado (`GET /consultas/{id}/plano`) tem uma etapa que lê
   o índice, com os números que `GET /consultas?periodo=ULTIMOS_30_DIAS` devolve para elas. `etapa` é o `Node
   Type` dessa etapa, `leiturasPorExecucao` são os `Actual Loops` dela, `versao` é a versão do plano que a contém
@@ -1604,7 +1617,9 @@ cada tabela no navegador. `geradoEm` e `coletaDesde` têm o mesmo sentido de `GE
   `attnotnull`) e o `padrao` como `pg_get_expr(adbin, adrelid)` o escreve. `chavePrimaria` são as colunas da
   chave primária, na ordem dela, ou `null` quando a tabela não tem uma.
 * `tamanhoDadosBytes` é `pg_relation_size` da tabela, `tamanhoIndicesBytes` é `pg_indexes_size` e
-  `tamanhoToastBytes` é `pg_total_relation_size` menos os dois. Numa tabela particionada, os três são a soma
+  `tamanhoToastBytes` é o `pg_total_relation_size` da tabela TOAST dela (`reltoastrelid`, com o índice da TOAST),
+  ou `0` sem TOAST. A diferença entre o `pg_total_relation_size` da tabela e os três são os mapas de espaço livre
+  e de visibilidade, que a tela não mostra. Numa tabela particionada, os três são a soma
   das partições.
 * `linhas` é `n_live_tup`, `linhasMortas` é `n_dead_tup` e `alteracoesDesdeAnalyze` é `n_mod_since_analyze`
   de `pg_stat_user_tables`. `insercoes`, `atualizacoes`, `atualizacoesHot` e `exclusoes` são quanto
@@ -1616,9 +1631,10 @@ cada tabela no navegador. `geradoEm` e `coletaDesde` têm o mesmo sentido de `GE
 * `ultimoVacuum`, `ultimoAutovacuum`, `ultimoAnalyze` e `ultimoAutoanalyze` são `last_vacuum`,
   `last_autovacuum`, `last_analyze` e `last_autoanalyze`, ou `null` quando o PostgreSQL não tem registro. Numa
   tabela particionada, `ultimoVacuum` e `ultimoAutovacuum` são os mais recentes entre as partições.
-* `idadeTransacoes` é `age(relfrozenxid)`; numa tabela particionada, a maior entre as partições.
-  `limiteCongelamento` é o `autovacuum_freeze_max_age` que vale para a tabela: o dela, quando definido, ou o do
-  servidor.
+* `idadeTransacoes` é a maior entre `age(relfrozenxid)` da tabela e o da tabela TOAST dela, que o autovacuum também
+  congela à força; numa tabela particionada, a maior entre as partições. `limiteCongelamento` é o
+  `autovacuum_freeze_max_age` que vale para a tabela: o menor entre o dela, quando definido, e o do servidor,
+  porque o PostgreSQL ignora um valor da tabela maior que o do servidor.
 * `autovacuum` são só os parâmetros de autovacuum definidos na própria tabela (`reloptions`), com o `valor`
   dela e o `padrao` do servidor (`pg_settings`). Uma tabela sem ajustes traz a lista vazia.
 * `particionamento` é `null` numa tabela comum. Numa particionada, traz a estratégia, a chave como
@@ -1667,8 +1683,9 @@ paginação: a tela busca, filtra, ordena e decide a situação de cada função
 * `descricao` é o `COMMENT` da função e `definicao` é `pg_get_functiondef`, com o cabeçalho e o corpo.
   `observadaDesde` é quando a API viu a função pela primeira vez: uma função medida e sem chamadas só é marcada
   sem chamadas depois de 30 dias de coleta, contados do mais recente entre `coletaDesde` e `observadaDesde`.
-* `uso` é `null` quando o servidor não mede a função: sempre com `track_functions = none`, e com `pl` nas
-  funções em `sql`, `c` e `internal`. Quando medida, `chamadas`, `tempoTotalMs` e `tempoProprioMs` são quanto
+* `uso` é `null` quando o servidor não mede a função: sempre com `track_functions = none`, com `pl` nas
+  funções em `sql`, `c` e `internal`, e sempre nas funções em `internal`, que o PostgreSQL não mede nem com
+  `all`. Uma função em SQL que o planejador embute na consulta também não é contada, mesmo com `all`. Quando medida, `chamadas`, `tempoTotalMs` e `tempoProprioMs` são quanto
   `calls`, `total_time` e `self_time` de `pg_stat_user_functions` cresceram nos 30 dias. Uma função medida que
   não aparece em `pg_stat_user_functions` não foi chamada e vem com zeros.
 * `gatilhos` são os gatilhos que chamam a função, no formato de `gatilhos` de `GET /objetos/tabelas`, com a
@@ -1712,7 +1729,7 @@ conexão que a API usa, que a tela marca com "Você".
   citar papéis predefinidos, que não estão na lista.
 * `sessoes` são as linhas de `pg_stat_activity` do papel com `backend_type` `client backend` ou `walsender`
   no instante de `geradoEm`, incluindo a da própria API: somadas, dão as conexões ativas de
-  `GET /dashboard/indicadores`. `vistoPorUltimo` é o instante da última amostra em que o papel tinha uma sessão,
+  `GET /dashboard/indicadores` mais as de replicação, que as conexões ativas não contam. `vistoPorUltimo` é o instante da última amostra em que o papel tinha uma sessão,
   ou `null` quando a API nunca o viu conectado; o PostgreSQL não registra o último login. `observadoDesde` é
   quando a API viu o papel pela primeira vez: um usuário sem sessão só é marcado sem uso depois de 30 dias de
   coleta, contados do mais recente entre `coletaDesde` e `observadoDesde`. `ociosasEmTransacao30Dias` tem o
@@ -1740,8 +1757,8 @@ limita o tamanho, e a tela busca, filtra, ordena e decide a situação de cada s
   uma sessão do papel ociosa em transação por 5 minutos ou mais (cada sessão conta uma vez por episódio).
 * `pid` é o `pid`. `tipo` agrupa o `backend_type`: `CLIENTE` (`client backend`), `REPLICACAO` (`walsender`),
   `AUTOVACUUM` (`autovacuum launcher` e `autovacuum worker`) e `SERVIDOR` (os outros); `processo` repete o
-  `backend_type`. As sessões `CLIENTE` e `REPLICACAO` somadas dão as conexões ativas de
-  `GET /dashboard/indicadores` e as `sessoes` de `GET /usuarios/papeis`.
+  `backend_type`. As sessões `CLIENTE` dão as conexões ativas de `GET /dashboard/indicadores`, que a tela compara
+  com o `max_connections`; somadas às `REPLICACAO`, dão as `sessoes` de `GET /usuarios/papeis`.
 * `papel`, `banco`, `aplicacao` e `endereco` são `usename`, `datname`, `application_name` (`null` quando vazio)
   e `client_addr` (`null` num socket local). `iniciadaEm`, `transacaoDesde`, `consultaDesde` e `estadoDesde` são
   `backend_start`, `xact_start`, `query_start` e `state_change`.
@@ -1750,11 +1767,13 @@ limita o tamanho, e a tela busca, filtra, ordena e decide a situação de cada s
   call`) e `DESATIVADA` (`disabled`); `null` num processo sem estado. `espera` é `{ tipo, evento }` com
   `wait_event_type` e `wait_event`, ou `null`.
 * `consulta` é o `query` com os literais trocados por `$1`, `$2`…, como o `pg_stat_statements` faz: os valores
-  das consultas nunca chegam ao navegador. `consultaId` é o `id` de `GET /consultas` quando o `query_id` da
+  das consultas nunca chegam ao navegador. O `pg_stat_activity` traz o texto com os valores: a API usa o texto
+  normalizado do `pg_stat_statements` com o mesmo `query_id` e, sem ele, troca os literais ela mesma. O PostgreSQL
+  corta o `query` em `track_activity_query_size` (1.024 bytes por padrão). `consultaId` é o `id` de `GET /consultas` quando o `query_id` da
   sessão está entre as consultas medidas; senão, `null`.
 * `bloqueadaPor` é o `pg_blocking_pids(pid)`. `bloqueios` são as linhas de `pg_locks` do `pid`: `tipo` traduz
   `locktype` (`relation`, `transactionid`, `tuple`, `advisory`), `alvo` é o nome da tabela, `xid N` ou a tabela
-  com a linha, `modo` é o `mode` e `concedido` é o `granted`.
+  com a linha, escrita pelo `page` e pelo `tuple` de `pg_locks` (`pedidos na linha (48120,77)`), `modo` é o `mode` e `concedido` é o `granted`.
 * `doQuorum` é verdadeiro só na sessão que a API usou para tirar o retrato: a tela nunca a aponta.
 
 A tela só lê. Os comandos que ela oferece são `pg_cancel_backend` e `pg_terminate_backend`, prontos para copiar.
@@ -1821,6 +1840,9 @@ identificadores (`quote_ident`) e os literais (`quote_literal`) e monta o SQL pe
   guarda e as valida quando chegam de volta como `operacoes`. `desfaz` é o `id` da alteração desfeita: a API marca
   `desfeitaPor` nela e responde `409` quando ela não existe, foi recusada ou já foi desfeita.
 * **Sucesso:** `201` com `AlteracaoDTO`. `conta` é o e-mail da conta do Quorum que fez a alteração.
+* **Excluir um papel:** `REASSIGN OWNED` e `DROP OWNED` valem só no banco da conexão. Com objetos ou permissões
+  em outro banco do servidor, o `DROP ROLE` falha com 2BP01 (`database-dependent-objects`), e a transação inteira
+  é desfeita.
 * **Recusa do banco:** `422`, com o `detail` do PostgreSQL e o `type` pelo SQLSTATE: `database-permission-denied`
   (42501), `database-dependent-objects` (2BP01), `database-duplicate-object` (42710), `database-undefined-object`
   (42704), `database-invalid-grant` (0LP01), `database-object-in-use` (55006) e `database-command-failed` (os
@@ -2020,6 +2042,8 @@ Não há rota de armazenamento: o destino é escolhido e usado só no navegador.
 * URL base, nome do cookie e duração da sessão.
 * Valores definitivos de `type` e dos status das falhas de conexão.
 * Limites de `desempenho` e se eles serão configuráveis.
+* O que `tempoPlanejamentoMs` traz com o `pg_stat_statements.track_planning` desligado, e o que o `tempoMaximoMs` de
+  cada ponto do Histórico traz num servidor anterior ao PostgreSQL 17 (que não zera só o mínimo e o máximo).
 * Fuso usado para alinhar os intervalos da série e os períodos dos relatórios.
 * Quanto histórico fica disponível para os relatórios.
 * Quantidade de consultas devolvidas por `GET /dashboard/consultas` e por `GET /relatorios/resumo` (o simulador devolve 10). A lista completa, paginada, é `GET /consultas`.
@@ -2041,6 +2065,9 @@ Não há rota de armazenamento: o destino é escolhido e usado só no navegador.
 * Alterações: quanto tempo o histórico fica guardado, se ele é por conta ou por servidor (o simulador guarda por
   conexão), se a API recalcula as inversas em vez de guardar as do front e como trata um servidor anterior ao
   PostgreSQL 16, que não aceita `WITH INHERIT` e `WITH SET` no `GRANT` de um papel.
+* Sessões: se a API devolve o `backend_xid` e o `backend_xmin` de cada sessão. Com eles, a tela diria com certeza
+  quando uma transação aberta segura o VACUUM (ela segura se tem um dos dois); sem eles, a tela diz que segura "se já
+  alterou dados ou guarda um retrato do banco".
 * Papéis: com que frequência a API amostra `pg_stat_activity`, quanto tempo guarda o último uso de cada papel e
   o que mostra quando a conexão dela não pode ler `pg_authid`, além do formato da senha.
 * Planos de execução: como a API captura os planos (`auto_explain` com amostragem, `log_min_duration`), como lê o log do servidor onde o `auto_explain` os escreve (`pg_read_file`, o próprio arquivo do log ou a API do provedor, num banco gerenciado), quantos guarda por consulta, como decide que dois planos são a mesma versão e se os valores dos parâmetros (`$1`) entram no plano guardado, o que exigiria cuidado com dados pessoais.

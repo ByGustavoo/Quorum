@@ -289,7 +289,7 @@ function Etapa({ linha, ordem, selecionada, alterada, recolhida, trilha, aoSelec
           </span>
           <span className={juntarClasses(estilos.esperadas, errada && estilos.errada)}>
             {errada ? <TriangleAlert size={12} strokeWidth={2.25} aria-hidden="true" /> : null}
-            esperava <span className="numeros">{formatarNumero(linhasEsperadas(no))}</span>
+            Esperava <span className="numeros">{formatarNumero(linhasEsperadas(no))}</span>
           </span>
         </span>
       </span>

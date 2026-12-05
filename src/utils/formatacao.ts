@@ -121,11 +121,18 @@ export function formatarDiaMes(instante: string): string {
 }
 
 export function formatarDiaSemana(instante: string): string {
-  return formatadorDiaSemana.format(new Date(instante)).replace('.', '');
+  return iniciarComMaiuscula(formatadorDiaSemana.format(new Date(instante)).replace('.', ''));
+}
+
+export function formatarDiaComData(instante: string): string {
+  return `${formatarDiaSemana(instante)} — ${formatarDiaMes(instante)}`;
 }
 
 export function formatarInstante(instante: string): string {
-  return formatadorInstante.format(new Date(instante)).replace('.', '');
+  return formatadorInstante
+    .format(new Date(instante))
+    .replace('.', '')
+    .replace(/ de (\p{Ll})/u, (_, letra: string) => ` de ${letra.toUpperCase()}`);
 }
 
 export function formatarDataHoraCompleta(instante: Date): string {
@@ -150,7 +157,7 @@ export function formatarTempoRelativo(instante: string, agora: Date = new Date()
   if (minutos < 1) return 'agora há pouco';
   if (minutos < MINUTOS_POR_HORA) return `há ${minutos} min`;
   const horas = Math.floor(minutos / MINUTOS_POR_HORA);
-  if (horas < HORAS_POR_DIA) return `há ${horas} h`;
+  if (horas < HORAS_POR_DIA) return `há ${horas}h`;
   const dias = Math.floor(horas / HORAS_POR_DIA);
   return `há ${dias} ${pluralizar(dias, 'dia', 'dias')}`;
 }
@@ -160,7 +167,7 @@ export function formatarTempoAte(instante: string, agora: Date = new Date()): st
   if (minutos < 1) return 'agora';
   if (minutos < MINUTOS_POR_HORA) return `em ${minutos} min`;
   const horas = Math.floor(minutos / MINUTOS_POR_HORA);
-  if (horas < HORAS_POR_DIA) return `em ${horas} h`;
+  if (horas < HORAS_POR_DIA) return `em ${horas}h`;
   const dias = Math.floor(horas / HORAS_POR_DIA);
   return `em ${dias} ${pluralizar(dias, 'dia', 'dias')}`;
 }

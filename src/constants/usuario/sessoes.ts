@@ -268,7 +268,7 @@ function emAndamento(sessao: SessaoDTO): boolean {
 }
 
 function contaComoConexao(sessao: SessaoDTO): boolean {
-  return sessao.tipo === 'CLIENTE' || sessao.tipo === 'REPLICACAO';
+  return sessao.tipo === 'CLIENTE';
 }
 
 function apontavel(sessao: SessaoDTO): boolean {
@@ -511,6 +511,10 @@ export function contarConexoes(sessoes: SessaoDTO[]): number {
   return sessoes.filter(contaComoConexao).length;
 }
 
+export function contarReplicacoes(sessoes: SessaoDTO[]): number {
+  return sessoes.filter((sessao) => sessao.tipo === 'REPLICACAO').length;
+}
+
 export interface FatiaDaDistribuicao {
   chave: string;
   rotulo: string;
@@ -629,14 +633,14 @@ function fraseDaEspera(sessao: SessaoDTO, sessoes: SessaoDTO[], contexto: Contex
   const espera = `Espera há ${duracao(tempoDaConsultaMs(sessao, contexto))} um bloqueio`;
   if (!raiz) return `${espera} de outra sessão.`;
   if (direta && direta.pid !== raiz.pid) {
-    return `${espera} que a sessão ${rotuloDaSessao(direta)} pegou primeiro, e as duas esperam a sessão ${rotuloDaSessao(raiz)}. Resolver a sessão ${String(raiz.pid)} libera a fila inteira.`;
+    return `${espera} que a sessão ${rotuloDaSessao(direta)} pegou primeiro, e as duas esperam a sessão ${rotuloDaSessao(raiz)}. Enquanto a sessão ${String(raiz.pid)} não terminar, nenhuma das duas anda.`;
   }
   return `${espera} que a sessão ${rotuloDaSessao(raiz)} segura. Resolver a sessão ${String(raiz.pid)} libera esta.`;
 }
 
 function fraseOciosa(sessao: SessaoDTO, contexto: ContextoDasSessoes): string {
   const desde = sessao.transacaoDesde ? formatarInicio(sessao.transacaoDesde, contexto) : '';
-  return `Está parada há ${duracao(tempoNoEstadoMs(sessao, contexto))} com uma transação aberta desde ${desde}. A transação segura os bloqueios que já pegou e impede o VACUUM de limpar as linhas mortas mais novas que ela.`;
+  return `Está parada há ${duracao(tempoNoEstadoMs(sessao, contexto))} com uma transação aberta desde ${desde}. A transação segura os bloqueios que já pegou e, se já alterou dados ou guarda um retrato do banco, impede o VACUUM de limpar as linhas mortas mais novas que ela.`;
 }
 
 function fraseDaConsultaLonga(sessao: SessaoDTO, contexto: ContextoDasSessoes): string {
@@ -645,7 +649,7 @@ function fraseDaConsultaLonga(sessao: SessaoDTO, contexto: ContextoDasSessoes): 
 }
 
 function fraseDaTransacaoLonga(sessao: SessaoDTO, contexto: ContextoDasSessoes): string {
-  return `A transação está aberta há ${duracao(tempoDaTransacaoMs(sessao, contexto))}: enquanto ela não terminar, o VACUUM não remove as linhas mortas criadas depois do início dela, em nenhuma tabela do banco.`;
+  return `A transação está aberta há ${duracao(tempoDaTransacaoMs(sessao, contexto))}. Se ela já alterou dados ou guarda um retrato do banco, o VACUUM não remove as linhas mortas criadas depois do início dela, em nenhuma tabela do banco, enquanto ela não terminar.`;
 }
 
 function fraseDaSituacaoSessao(
@@ -729,7 +733,7 @@ function fraseDoGrupo(situacao: SituacaoSessao, sessoes: SessaoDTO[]): string {
     return `As sessões ${lista} estão paradas há ${MINUTOS_OCIOSA_EM_TRANSACAO} min ou mais com uma transação aberta.`;
   }
   if (situacao === 'CONSULTA_LONGA') return `As sessões ${lista} rodam a mesma consulta há ${MINUTOS_CONSULTA_LONGA} min ou mais.`;
-  return `As sessões ${lista} têm uma transação aberta há ${MINUTOS_TRANSACAO_LONGA} min ou mais, o que segura o VACUUM.`;
+  return `As sessões ${lista} têm uma transação aberta há ${MINUTOS_TRANSACAO_LONGA} min ou mais, o que pode segurar o VACUUM.`;
 }
 
 function tituloDaSessao(sessao: SessaoDTO): string {

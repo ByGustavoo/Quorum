@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { ChevronRight, KeyRound, LockKeyhole } from 'lucide-react';
 import { TrechoSql } from '@/components/comum/TrechoSql';
 import { CabecalhoPainel, Painel } from '@/components/ui';
@@ -26,6 +27,19 @@ interface CadeiasDeBloqueioProps {
 }
 
 const BLOQUEIOS_A_CITAR = 2;
+
+function ValorComUnidades({ texto }: { texto: string }) {
+  return (
+    <>
+      {texto.split(' ').map((parte, indice) => (
+        <Fragment key={indice}>
+          {indice > 0 ? ' ' : null}
+          {/^[\d.,]+$/.test(parte) ? <span className="numeros">{parte}</span> : parte}
+        </Fragment>
+      ))}
+    </>
+  );
+}
 
 function tempoDoNo(sessao: SessaoDTO, raiz: boolean, contexto: ContextoDasSessoes): { valor: string; rotulo: string } {
   if (raiz) {
@@ -73,12 +87,14 @@ function Ramo({ no, pai, contexto, aoAbrir }: RamoProps) {
           <SeloEstadoSessao estado={estadoExibido(sessao)} />
           {no.total > 0 ? (
             <span className={juntarClasses(estilos.total, raiz && estilos.totalDaRaiz)}>
-              segura <span className="numeros">{formatarNumero(no.total)}</span> {pluralizar(no.total, 'sessão', 'sessões')}
+              <span aria-hidden="true" className={estilos.travessao}>—</span>Segura <span className="numeros">{formatarNumero(no.total)}</span> {pluralizar(no.total, 'sessão', 'sessões')}
             </span>
           ) : null}
         </span>
         <span className={estilos.tempo}>
-          <span className={`${estilos.valorTempo} numeros`}>{tempo.valor}</span>
+          <span className={estilos.valorTempo}>
+            <ValorComUnidades texto={tempo.valor} />
+          </span>
           <span className={estilos.rotuloTempo}>{tempo.rotulo}</span>
         </span>
         {sessao.consulta ? <TrechoSql sql={sessao.consulta} className={estilos.sql} /> : null}
@@ -137,7 +153,7 @@ export function CadeiasDeBloqueio({ cadeias, contexto, aoAbrir }: CadeiasDeBloqu
     <Painel aria-labelledby="titulo-cadeias-bloqueio">
       <CabecalhoPainel
         titulo={<span id="titulo-cadeias-bloqueio">Cadeias de bloqueio</span>}
-        descricao={`${formatarNumero(esperando)} ${pluralizar(esperando, 'sessão espera', 'sessões esperam')} por ${cadeias.length === 1 ? 'uma sessão' : `${formatarNumero(cadeias.length)} sessões`}. Resolver a sessão do topo libera as de baixo.`}
+        descricao={`${formatarNumero(esperando)} ${pluralizar(esperando, 'sessão espera', 'sessões esperam')} por ${cadeias.length === 1 ? 'uma sessão' : `${formatarNumero(cadeias.length)} sessões`}. ${cadeias.length === 1 ? 'Enquanto ela não terminar' : 'Enquanto as do topo não terminarem'}, nenhuma das de baixo anda.`}
       />
       <ul className={estilos.cadeias}>
         {cadeias.map((cadeia) => (

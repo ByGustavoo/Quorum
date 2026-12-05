@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   formatarDataHoraCompleta,
   formatarDataOpcional,
+  formatarDiaComData,
+  formatarDiaSemana,
   formatarDuracaoExtensa,
   formatarDuracaoMs,
   formatarMedia,
@@ -9,6 +11,7 @@ import {
   formatarPercentual,
   formatarPontosPercentuais,
   formatarTamanho,
+  formatarTempoAte,
   formatarTempoRelativo,
   formatarVersao,
   iniciarComMaiuscula,
@@ -93,9 +96,31 @@ describe('formatarTempoRelativo', () => {
   it('descreve minutos, horas e dias', () => {
     expect(formatarTempoRelativo('2026-10-10T14:59:40.000Z', agora)).toBe('agora há pouco');
     expect(formatarTempoRelativo('2026-10-10T14:48:00.000Z', agora)).toBe('há 12 min');
-    expect(formatarTempoRelativo('2026-10-10T12:00:00.000Z', agora)).toBe('há 3 h');
+    expect(formatarTempoRelativo('2026-10-10T12:00:00.000Z', agora)).toBe('há 3h');
     expect(formatarTempoRelativo('2026-10-09T12:00:00.000Z', agora)).toBe('há 1 dia');
     expect(formatarTempoRelativo('2026-10-07T12:00:00.000Z', agora)).toBe('há 3 dias');
+  });
+});
+
+describe('formatarTempoAte', () => {
+  const agora = new Date('2026-10-10T15:00:00.000Z');
+
+  it('descreve minutos, horas com o h colado e dias', () => {
+    expect(formatarTempoAte('2026-10-10T15:00:20.000Z', agora)).toBe('em 1 min');
+    expect(formatarTempoAte('2026-10-10T15:12:00.000Z', agora)).toBe('em 12 min');
+    expect(formatarTempoAte('2026-10-10T17:20:00.000Z', agora)).toBe('em 2h');
+    expect(formatarTempoAte('2026-10-12T15:00:00.000Z', agora)).toBe('em 2 dias');
+  });
+});
+
+describe('formatarDiaComData', () => {
+  it('escreve o dia da semana com inicial maiúscula, um travessão e a data', () => {
+    expect(formatarDiaComData('2026-11-23T15:00:00')).toBe('Seg — 23/11');
+    expect(formatarDiaComData('2026-11-28T15:00:00')).toBe('Sáb — 28/11');
+  });
+
+  it('usa a mesma inicial maiúscula no dia sozinho', () => {
+    expect(formatarDiaSemana('2026-11-24T15:00:00')).toBe('Ter');
   });
 });
 

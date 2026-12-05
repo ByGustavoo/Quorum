@@ -1,7 +1,7 @@
 import type { BloqueioDTO, EsperaDTO, EstadoSessao, ListaPapeisDTO, ListaSessoesDTO, SessaoDTO, TipoProcesso } from '@/types';
 
 import { consultasFicticias, consultasSecundarias } from '@/mocks/dashboard/consultasFicticias';
-import { PAPEL_DO_RESTO_DAS_SESSOES, gerarPapeis } from './papeis';
+import { PAPEL_DA_REPLICACAO, PAPEL_DO_RESTO_DAS_SESSOES, gerarPapeis } from './papeis';
 import { LIMITE_CONEXOES, sorteio } from '@/mocks/dashboard/series';
 
 export const BANCO_DE_MANUTENCAO = 'postgres';
@@ -154,7 +154,7 @@ function episodioDeBloqueio(agora: Date): Record<'raiz' | 'primeira' | 'segunda'
   const esperaDaSegunda = antes(agora, ciclo(agora, 20, 6));
   const esperaDaLoja = antes(agora, ciclo(agora, 30, 13));
   const atualizacao = sqlDe('q-pedido-status');
-  const linha = 'pedidos (linha 4.812.077)';
+  const linha = 'pedidos na linha (48120,77)';
 
   return {
     raiz: {
@@ -375,7 +375,7 @@ function sessaoDaReplicacao(agora: Date): SessaoEsbocada {
     chave: 'replicacao',
     tipo: 'REPLICACAO',
     processo: 'walsender',
-    papel: 'replicador',
+    papel: PAPEL_DA_REPLICACAO,
     banco: null,
     aplicacao: 'walreceiver',
     endereco: '10.0.9.2',
@@ -421,7 +421,7 @@ function sessoesFixas(papel: string, agora: Date): SessaoEsbocada[] {
       },
     ];
   }
-  if (papel === 'replicador') return [sessaoDaReplicacao(agora)];
+  if (papel === PAPEL_DA_REPLICACAO) return [sessaoDaReplicacao(agora)];
   if (papel === PAPEL_DO_RESTO_DAS_SESSOES) return [bloqueio.raiz, bloqueio.daLoja];
   return [];
 }

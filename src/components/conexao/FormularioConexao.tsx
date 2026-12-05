@@ -99,7 +99,7 @@ export function FormularioConexao({
 
         <CampoTexto
           {...propriedadesDoCampo('nome')}
-          rotulo="Nome da conexão (opcional)"
+          rotulo="Nome da conexão"
           dica={erros.nome ? undefined : 'Um apelido para reconhecer esta conexão nas listas.'}
           placeholder="Loja — produção"
           autoComplete="off"
@@ -116,7 +116,7 @@ export function FormularioConexao({
             autoCorrect="off"
             spellCheck={false}
             inputMode="url"
-            aria-required="true"
+            required
           />
           <CampoTexto
             {...propriedadesDoCampo('porta')}
@@ -124,7 +124,7 @@ export function FormularioConexao({
             autoComplete="off"
             inputMode="numeric"
             maxLength={5}
-            aria-required="true"
+            required
           />
         </div>
 
@@ -136,7 +136,7 @@ export function FormularioConexao({
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          aria-required="true"
+          required
         />
 
         <div className={estilos.linhaAcesso}>
@@ -148,13 +148,13 @@ export function FormularioConexao({
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
-            aria-required="true"
+            required
           />
           <CampoSenha
             {...propriedadesDoCampo('senha')}
-            rotulo={senhaOpcional ? 'Senha (opcional)' : 'Senha'}
+            rotulo="Senha"
             dica={erros.senha ? undefined : senhaOpcional ? 'Em branco, a senha guardada continua valendo.' : 'Não fica salva no navegador.'}
-            aria-required={senhaOpcional ? undefined : 'true'}
+            required={!senhaOpcional}
           />
         </div>
       </div>

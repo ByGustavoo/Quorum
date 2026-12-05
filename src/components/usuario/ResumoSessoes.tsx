@@ -6,6 +6,7 @@ import type { EstadoExibido, ListaSessoesDTO } from '@/types';
 import {
   SEGUNDOS_ENTRE_ATUALIZACOES,
   contarConexoes,
+  contarReplicacoes,
   contarPorEstado,
   distribuirSessoes,
   formatarHorarioComSegundos,
@@ -129,6 +130,7 @@ function Distribuicao({ criterio, fatias }: { criterio: CriterioDaDistribuicao; 
 
 export function ResumoSessoes({ lista, ...controles }: ResumoSessoesProps) {
   const conexoes = contarConexoes(lista.sessoes);
+  const replicacoes = contarReplicacoes(lista.sessoes);
   const porEstado = contarPorEstado(lista.sessoes);
   const clientes = ESTADOS_DA_BARRA.reduce((soma, estado) => soma + porEstado[estado], 0);
   const ocupacao = lista.limiteConexoes > 0 ? conexoes / lista.limiteConexoes : 0;
@@ -144,6 +146,11 @@ export function ResumoSessoes({ lista, ...controles }: ResumoSessoesProps) {
             <span className={`${estilos.valor} numeros`}>{formatarNumero(conexoes)}</span>
             <span className={estilos.limite}>
               de {formatarNumero(lista.limiteConexoes)} permitidas pelo <span className="codigo">max_connections</span>
+              {replicacoes > 0 ? (
+                <>
+                  , <span className={estilos.replicacao}>fora {formatarNumero(replicacoes)} de replicação</span>
+                </>
+              ) : null}
             </span>
           </p>
           <span className={estilos.ocupacao} aria-hidden="true">

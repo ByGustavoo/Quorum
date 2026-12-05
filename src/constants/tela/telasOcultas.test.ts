@@ -7,6 +7,7 @@ import {
   codigosTela,
   ehCodigoTela,
   gruposDeTelas,
+  itemOculto,
   listarRotulosDasTelas,
   navegacaoVisivel,
   normalizarTelas,
@@ -74,6 +75,24 @@ describe('normalizarTelas e listarRotulosDasTelas', () => {
     expect(listarRotulosDasTelas(['OBJETOS_FUNCOES', 'RELATORIOS_RESUMO', 'CONSULTAS_TODAS'])).toBe(
       'Relatórios › Resumo, Consultas SQL › Todas e Objetos do banco › Funções',
     );
+  });
+});
+
+describe('itemOculto', () => {
+  const itens = navegacaoPrincipal.flatMap((secao) => secao.itens);
+  const consultas = itens.find((item) => item.destino === caminhos.consultas);
+  const auditoria = itens.find((item) => item.destino === caminhos.administracaoAuditoria);
+
+  it('só oculta o grupo quando todas as telas dele saem do menu', () => {
+    if (!consultas) throw new Error('Consultas SQL não está no menu');
+    expect(itemOculto(consultas, ocultando('CONSULTAS_TODAS'))).toBe(false);
+    expect(itemOculto(consultas, ocultando('CONSULTAS_TODAS', 'CONSULTAS_HISTORICO', 'CONSULTAS_PLANOS'))).toBe(true);
+  });
+
+  it('oculta o item sem filhos quando a tela dele sai do menu', () => {
+    if (!auditoria) throw new Error('Auditoria não está no menu');
+    expect(itemOculto(auditoria, ocultando())).toBe(false);
+    expect(itemOculto(auditoria, () => true)).toBe(true);
   });
 });
 

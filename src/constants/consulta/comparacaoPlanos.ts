@@ -193,7 +193,7 @@ export function medidasDaComparacao(principal: LadoDaComparacao, base: LadoDaCom
     medida('Execuções nos 30 dias', principal.versao.quantidadeExecucoes, base.versao.quantidadeExecucoes, formatarNumero, null),
     medida('Tempo da execução registrada', principal.plano.tempoExecucaoMs, base.plano.tempoExecucaoMs, formatarDuracaoMs, 'QUEDA'),
     medida(
-      'Tempo de planejamento',
+      'Planejamento médio',
       principal.plano.tempoPlanejamentoMs,
       base.plano.tempoPlanejamentoMs,
       (valor) => (valor < 10 ? `${formatarDecimal(valor, 2)} ms` : formatarDuracaoMs(valor)),

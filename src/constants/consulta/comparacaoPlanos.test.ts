@@ -149,7 +149,7 @@ describe('medidasDaComparacao', () => {
       'Tempo médio nos 30 dias',
       'Execuções nos 30 dias',
       'Tempo da execução registrada',
-      'Tempo de planejamento',
+      'Planejamento médio',
       'Linhas lidas das tabelas',
       'Dados lidos',
       'Etapas',

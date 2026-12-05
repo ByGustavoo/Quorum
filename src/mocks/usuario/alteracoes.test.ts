@@ -153,12 +153,12 @@ describe('POST /usuarios/alteracoes', () => {
     expect(historico()[0]?.comandos).toEqual(["CREATE ROLE ana LOGIN PASSWORD '<verificador SCRAM omitido>';"]);
   });
 
-  it('mantém a soma das sessões igual às conexões ativas do Dashboard depois de excluir um papel com sessões', () => {
+  it('mantém a soma das sessões de cliente igual às conexões ativas do Dashboard depois de excluir um papel com sessões', () => {
     const resposta = aplicar([{ tipo: 'EXCLUIR_PAPEL', papel: 'auditoria_app', herdeiro: 'postgres', removerPermissoes: true, encerrarSessoes: true }]);
     expect(resposta.corpo).toMatchObject({ resultado: 'APLICADA' });
     const lista = papeis();
     expect(lista.papeis.some((papel) => papel.nome === 'auditoria_app')).toBe(false);
-    expect(lista.papeis.reduce((soma, papel) => soma + papel.sessoes, 0)).toBe(conexoesNoInstante(agora));
+    expect(lista.papeis.filter((papel) => papel.nome !== 'replicador').reduce((soma, papel) => soma + papel.sessoes, 0)).toBe(conexoesNoInstante(agora));
     expect(contarConexoes(sessoes().sessoes)).toBe(conexoesNoInstante(agora));
   });
 

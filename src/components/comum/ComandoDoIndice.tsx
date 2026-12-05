@@ -25,7 +25,7 @@ export function ComandoDoIndice({ comando, extensao }: ComandoDoIndiceProps) {
     <>
       <div className={estilos.comando}>
         <code>{comando}</code>
-        <Botao variante="secundario" tamanho="sm" icone={copiado ? Check : Copy} onClick={() => void copiarComando()}>
+        <Botao variante="secundario" tamanho="sm" className={estilos.copiar} icone={copiado ? Check : Copy} onClick={() => void copiarComando()}>
           {copiado ? 'Copiado' : 'Copiar'}
         </Botao>
       </div>

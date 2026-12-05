@@ -3,7 +3,7 @@ import type { ListaPapeisDTO, PapelDTO } from '@/types';
 import { estadoDoUsoDoPapel, papelDoSistema, situacoesDoPapel } from '@/constants/usuario/papeis';
 import type { ContextoDosPapeis } from '@/constants/usuario/papeis';
 import { gerarFuncoes } from '@/mocks/objeto/funcoes';
-import { gerarPapeis } from './papeis';
+import { PAPEL_DA_REPLICACAO, gerarPapeis } from './papeis';
 import { conexoesNoInstante } from '@/mocks/dashboard/series';
 import { gerarTabelas } from '@/mocks/objeto/tabelas';
 import { gerarVisoes } from '@/mocks/objeto/visoes';
@@ -25,17 +25,22 @@ function totalDeSessoes(origem: ListaPapeisDTO): number {
   return origem.papeis.reduce((soma, item) => soma + item.sessoes, 0);
 }
 
+function sessoesDeCliente(origem: ListaPapeisDTO): number {
+  return totalDeSessoes(origem) - papel(PAPEL_DA_REPLICACAO, origem).sessoes;
+}
+
 describe('gerarPapeis', () => {
-  it('soma nas sessões dos papéis as conexões ativas do Dashboard', () => {
-    expect(totalDeSessoes(lista)).toBe(conexoesNoInstante(agora));
+  it('soma nas sessões de cliente dos papéis as conexões ativas do Dashboard, com a de replicação à parte', () => {
+    expect(papel(PAPEL_DA_REPLICACAO).sessoes).toBe(1);
+    expect(sessoesDeCliente(lista)).toBe(conexoesNoInstante(agora));
     const madrugada = new Date(2026, 9, 19, 4, 0);
-    expect(totalDeSessoes(gerarPapeis(madrugada, 'loja_app'))).toBe(conexoesNoInstante(madrugada));
+    expect(sessoesDeCliente(gerarPapeis(madrugada, 'loja_app'))).toBe(conexoesNoInstante(madrugada));
   });
 
   it('acrescenta o papel da conexão quando ele não está entre os simulados, com a sessão do Quorum', () => {
     const outra = gerarPapeis(agora, 'ana_dev');
     expect(papel('ana_dev', outra)).toMatchObject({ login: true, sessoes: 1 });
-    expect(totalDeSessoes(outra)).toBe(conexoesNoInstante(agora));
+    expect(sessoesDeCliente(outra)).toBe(conexoesNoInstante(agora));
     expect(gerarPapeis(agora, 'migracao').papeis).toHaveLength(lista.papeis.length);
     expect(papel('migracao', gerarPapeis(agora, 'migracao')).sessoes).toBe(1);
   });

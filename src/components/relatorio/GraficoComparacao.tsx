@@ -7,6 +7,7 @@ import { variacaoEntre } from '@/constants/relatorio/comparacaoRelatorio';
 import type { PontoComparado, RotulosDaComparacao } from '@/constants/relatorio/comparacaoRelatorio';
 import { nomeDoDia } from '@/constants/relatorio/periodoRelatorio';
 import {
+  formatarDiaComData,
   formatarDiaMes,
   formatarDiaSemana,
   formatarDuracaoMs,
@@ -96,7 +97,7 @@ const formatos: Record<GranularidadeRelatorio, FormatoGranularidade> = {
   MES: {
     eixo: (ponto) => String(ponto.posicao + 1),
     completo: (ponto) => `Dia ${ponto.posicao + 1} do mês`,
-    data: (instante) => formatarDiaSemana(instante) + ' ' + formatarDiaMes(instante),
+    data: formatarDiaComData,
     cabecalhoTabela: 'Dia do mês',
   },
 };

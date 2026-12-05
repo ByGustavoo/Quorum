@@ -55,9 +55,10 @@
 .etapa::before {
   content: '';
   position: absolute;
-  inset-block: 0;
-  left: 0;
-  width: 2px;
+  inset-block: var(--espaco-2);
+  left: var(--espaco-1);
+  width: 3px;
+  border-radius: var(--raio-pilula);
   background-color: var(--destaque);
   opacity: 0;
   transition: opacity var(--duracao-rapida) var(--curva-saida);

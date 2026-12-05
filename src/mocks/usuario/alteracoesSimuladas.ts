@@ -1,7 +1,7 @@
 import { PREFIXO_ARMAZENAMENTO } from '@/constants/aplicacao';
 import type { AlteracaoDTO, ListaPapeisDTO, ListaPermissoesDTO, OperacaoDTO } from '@/types';
 import { aplicarAosPapeis, aplicarAsPermissoes, donoDepois } from '@/constants/usuario/aplicacaoAlteracoes';
-import { PAPEL_DO_RESTO_DAS_SESSOES } from './papeis';
+import { PAPEL_DA_REPLICACAO, PAPEL_DO_RESTO_DAS_SESSOES } from './papeis';
 import { conexoesNoInstante } from '@/mocks/dashboard/series';
 
 const CHAVE_ALTERACOES = `${PREFIXO_ARMAZENAMENTO}simulacao:alteracoes`;
@@ -96,7 +96,7 @@ function equilibrarSessoes(lista: ListaPapeisDTO, agora: Date): ListaPapeisDTO {
   const resto = lista.papeis.find((papel) => papel.nome === PAPEL_DO_RESTO_DAS_SESSOES);
   if (!resto) return lista;
   const outras = lista.papeis
-    .filter((papel) => papel !== resto)
+    .filter((papel) => papel !== resto && papel.nome !== PAPEL_DA_REPLICACAO)
     .reduce((soma, papel) => soma + papel.sessoes, 0);
   const sessoes = Math.max(0, conexoesNoInstante(agora) - outras);
   return {

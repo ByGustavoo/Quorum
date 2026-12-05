@@ -5,8 +5,8 @@ import type { TooltipProps } from 'recharts';
 import type { PeriodoDashboard, PontoAtividadeDTO } from '@/types';
 import { descricaoPeriodo } from '@/constants/dashboard/dashboard';
 import {
+  formatarDiaComData,
   formatarDiaMes,
-  formatarDiaSemana,
   formatarDuracaoMs,
   formatarHorario,
   formatarNumero,
@@ -59,15 +59,15 @@ const formatos: Record<PeriodoDashboard, FormatoPeriodo> = {
     cabecalhoTabela: 'Hora',
   },
   ULTIMOS_7_DIAS: {
-    eixo: (instante) => `${formatarDiaSemana(instante)} ${formatarDiaMes(instante)}`,
+    eixo: formatarDiaComData,
     completo: (instante) =>
-      `${formatarDiaSemana(instante)}, ${formatarDiaMes(instante)}, a partir de ${formatarHorario(instante)}, por 6 horas`,
+      `${formatarDiaComData(instante)}, a partir de ${formatarHorario(instante)}, por 6 horas`,
     cabecalhoTabela: 'Intervalo de 6 horas',
     marcas: inicioDeCadaDia,
   },
   ULTIMOS_30_DIAS: {
     eixo: formatarDiaMes,
-    completo: (instante) => `${formatarDiaSemana(instante)}, ${formatarDiaMes(instante)}`,
+    completo: formatarDiaComData,
     cabecalhoTabela: 'Dia',
   },
 };
@@ -154,7 +154,7 @@ export function GraficoAtividade({ pontos, periodo }: GraficoAtividadeProps) {
               tickLine={false}
               tickFormatter={formato.eixo}
               ticks={marcasDoTempo}
-              interval={marcasDoTempo ? 'preserveStartEnd' : 'equidistantPreserveStart'}
+              interval="equidistantPreserveStart"
               tickMargin={10}
               height={30}
               minTickGap={28}
