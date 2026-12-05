@@ -440,7 +440,7 @@ export function avisosDaTabela(tabela: TabelaDTO, contexto: ContextoDasTabelas):
   if (autovacuumDesligado(tabela) && !situacoesDaTabela(tabela).includes('PRECISA_VACUUM')) {
     avisos.push({
       tom: 'aviso',
-      texto: 'O autovacuum está desligado nesta tabela: nem o VACUUM nem o ANALYZE automáticos rodam nela.',
+      texto: 'O autovacuum está desligado nesta tabela: nem o VACUUM nem o ANALYZE automáticos rodam nela, a não ser o VACUUM que o PostgreSQL força perto do limite de congelamento.',
     });
   }
   return avisos;
@@ -463,8 +463,8 @@ export function comandoDaTabela(tabela: TabelaDTO): ComandoDaTabela | null {
       rotulo: 'Comando que limpa a tabela',
       comando: `VACUUM (ANALYZE) ${tabela.id};`,
       explicacao: autovacuumDesligado(tabela)
-        ? 'Libera o espaço das linhas mortas para novas gravações e atualiza as estatísticas, sem bloquear leituras nem gravações. Não devolve espaço ao disco. Para o autovacuum voltar a cuidar da tabela, rode também ALTER TABLE com RESET (autovacuum_enabled). O Quorum não executa nada no banco.'
-        : 'Libera o espaço das linhas mortas para novas gravações e atualiza as estatísticas, sem bloquear leituras nem gravações. Não devolve espaço ao disco. O Quorum não executa nada no banco.',
+        ? 'Libera o espaço das linhas mortas para novas gravações e atualiza as estatísticas, sem bloquear leituras nem gravações. Em geral, não devolve espaço ao disco. Para o autovacuum voltar a cuidar da tabela, rode também ALTER TABLE com RESET (autovacuum_enabled). O Quorum não executa nada no banco.'
+        : 'Libera o espaço das linhas mortas para novas gravações e atualiza as estatísticas, sem bloquear leituras nem gravações. Em geral, não devolve espaço ao disco. O Quorum não executa nada no banco.',
     };
   }
   if (situacoes.includes('ESTATISTICAS_DESATUALIZADAS')) {
@@ -543,7 +543,7 @@ export function fraseDoCrescimento(tabela: TabelaDTO): string {
       : `com ${formatarQuantidade(Math.abs(resumo.variacaoLinhas))} ${pluralizar(Math.abs(resumo.variacaoLinhas), 'linha', 'linhas')} a ${resumo.variacaoLinhas > 0 ? 'mais' : 'menos'}`;
   const inchaco =
     resumo.variacaoBytes > 0 && resumo.variacaoLinhas <= 0
-      ? ' O espaço cresceu sem novas linhas: são linhas mortas que nenhum VACUUM limpou.'
+      ? ' O espaço cresceu sem novas linhas, o que costuma ser linhas mortas que o VACUUM ainda não limpou.'
       : '';
   return `A tabela ${tamanho} ${periodo}, ${linhasDaVariacao}.${inchaco}`;
 }

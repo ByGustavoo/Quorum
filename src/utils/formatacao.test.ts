@@ -11,6 +11,7 @@ import {
   formatarPercentual,
   formatarPontosPercentuais,
   formatarTamanho,
+  formatarTempoAte,
   formatarTempoRelativo,
   formatarVersao,
   iniciarComMaiuscula,
@@ -95,9 +96,20 @@ describe('formatarTempoRelativo', () => {
   it('descreve minutos, horas e dias', () => {
     expect(formatarTempoRelativo('2026-10-10T14:59:40.000Z', agora)).toBe('agora há pouco');
     expect(formatarTempoRelativo('2026-10-10T14:48:00.000Z', agora)).toBe('há 12 min');
-    expect(formatarTempoRelativo('2026-10-10T12:00:00.000Z', agora)).toBe('há 3 h');
+    expect(formatarTempoRelativo('2026-10-10T12:00:00.000Z', agora)).toBe('há 3h');
     expect(formatarTempoRelativo('2026-10-09T12:00:00.000Z', agora)).toBe('há 1 dia');
     expect(formatarTempoRelativo('2026-10-07T12:00:00.000Z', agora)).toBe('há 3 dias');
+  });
+});
+
+describe('formatarTempoAte', () => {
+  const agora = new Date('2026-10-10T15:00:00.000Z');
+
+  it('descreve minutos, horas com o h colado e dias', () => {
+    expect(formatarTempoAte('2026-10-10T15:00:20.000Z', agora)).toBe('em 1 min');
+    expect(formatarTempoAte('2026-10-10T15:12:00.000Z', agora)).toBe('em 12 min');
+    expect(formatarTempoAte('2026-10-10T17:20:00.000Z', agora)).toBe('em 2h');
+    expect(formatarTempoAte('2026-10-12T15:00:00.000Z', agora)).toBe('em 2 dias');
   });
 });
 

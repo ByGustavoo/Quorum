@@ -555,7 +555,7 @@ export function comandosDaFuncao(funcao: FuncaoDTO, contexto: ContextoDasFuncoes
       situacao: 'RISCO_DE_SEGURANCA',
       rotulo: 'Comando que fixa o caminho de busca',
       comando: comandoDoSearchPath(funcao),
-      explicacao: `Faz ${artigo} ${substantivo} procurar os objetos só no esquema ${funcao.esquema} e, por último, nos temporários. Se o código usa objetos de outro esquema sem o nome do esquema, inclua esse esquema no caminho antes de rodar. O Quorum não executa nada no banco.`,
+      explicacao: `Faz ${artigo} ${substantivo} procurar os objetos no esquema ${funcao.esquema} e, por último, nos temporários (antes de todos, o PostgreSQL sempre procura no pg_catalog, das funções do sistema). Se o código usa objetos de outro esquema sem o nome do esquema, inclua esse esquema no caminho antes de rodar. O Quorum não executa nada no banco.`,
     });
   }
   if (situacoes.includes('SEM_CHAMADAS')) {

@@ -59,9 +59,16 @@ export function Permissoes() {
     >
       <Cartao estilo={{ width: 860, padding: 0, fontFamily: fontes.interface, overflow: 'hidden' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', padding: '28px 32px 0' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <span style={{ fontSize: 27, fontWeight: 600, color: cores.texto, letterSpacing: '-0.02em' }}>Conceder ou revogar acesso</span>
-            <span style={{ fontSize: 17, color: cores.textoSecundario }}>GRANT ou REVOKE num objeto ou em todos de um esquema.</span>
+          <div style={{ display: 'grid' }}>
+            {[
+              { titulo: 'Conceder ou revogar acesso', descricao: 'GRANT ou REVOKE num objeto ou em todos de um esquema.', visivel: 1 - revisao },
+              { titulo: 'Revisar a alteração', descricao: 'Confira os comandos e o que muda antes de executar.', visivel: revisao },
+            ].map(({ titulo, descricao, visivel }) => (
+              <div key={titulo} style={{ gridArea: '1 / 1', display: 'flex', flexDirection: 'column', gap: 6, opacity: visivel }}>
+                <span style={{ fontSize: 27, fontWeight: 600, color: cores.texto, letterSpacing: '-0.02em' }}>{titulo}</span>
+                <span style={{ fontSize: 17, color: cores.textoSecundario }}>{descricao}</span>
+              </div>
+            ))}
           </div>
           <X size={22} color={cores.textoSecundario} />
         </div>

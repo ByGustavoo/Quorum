@@ -13,8 +13,8 @@ import { cores, fontes } from '../tema';
 
 const ATIVIDADE_24H = [11358, 9882, 8965, 9331, 8761, 8808, 10019, 10199, 10483, 11961, 14354, 19438, 22482, 32041, 37779, 38767, 38687, 42031, 34221, 29349, 24200, 17823, 14350, 11726];
 const ATIVIDADE_7D = [
-  91839, 52332, 109470, 232119, 95140, 30152, 62862, 117788, 52736, 28457, 58930, 130420, 53484, 54155, 106920, 212163, 89515, 51899, 111640, 229648, 87072, 57703,
-  118281, 226178, 85208, 55096, 109570, 234815,
+  91839, 48648, 101764, 215778, 88443, 29970, 62482, 117077, 52417, 25932, 53701, 118847, 48738, 54155, 106920, 212163, 89515, 51899, 111640, 229648, 87072, 57703,
+  118281, 226178, 85208, 56083, 110759, 220834,
 ];
 const HORAS = ['22:00', '00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00'];
 const DIAS = [
@@ -143,7 +143,7 @@ const indicadores: Indicador[] = [
         depois={<Numero tamanho={38} unidade="mi">2,9</Numero>}
       />
     ),
-    rodape: (_, t) => <Troca t={t} antes={<Variacao percentual={-1.2} favoravel={false} tamanho={15} legenda={legenda} />} depois={<Variacao percentual={0.1} favoravel tamanho={15} legenda={legenda} />} />,
+    rodape: (_, t) => <Troca t={t} antes={<Variacao percentual={-1.2} favoravel={false} tamanho={15} legenda={legenda} />} depois={<Variacao percentual={-3.9} favoravel={false} tamanho={15} legenda={legenda} />} />,
   },
   {
     rotulo: 'Tempo médio de execução',

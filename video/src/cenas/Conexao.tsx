@@ -97,7 +97,7 @@ export function Conexao() {
               {colada ? (
                 <span style={{ padding: '2px 3px', margin: '0 -3px', borderRadius: 4, background: `rgba(91, 156, 255, ${0.35 * realce})`, opacity: entradaUrl, transform: `translateX(${misturar(-6, 0, entradaUrl)}px)` }}>{URL_CONEXAO}</span>
               ) : (
-                'postgres://usuario@servidor:5432/banco'
+                'postgresql://usuario:senha@servidor:5432/banco'
               )}
             </div>
           </div>

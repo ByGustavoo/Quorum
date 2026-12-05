@@ -7,7 +7,7 @@ import { alteracoes, cenas } from '../linhaDoTempo';
 import { cores, fontes } from '../tema';
 
 const itens = [
-  { hora: '20:41', titulo: 'Concedeu SELECT em public.pedidos a relatorio_bi', comando: 'GRANT SELECT ON TABLE public.pedidos TO relatorio_bi;', desfeita: false },
+  { hora: '22:09', titulo: 'Concedeu SELECT em public.pedidos a relatorio_bi', comando: 'GRANT SELECT ON TABLE public.pedidos TO relatorio_bi;', desfeita: false },
   { hora: '20:38', titulo: 'Revogou UPDATE em public.categorias de relatorio_bi', comando: 'REVOKE UPDATE ON TABLE public.categorias FROM relatorio_bi;', desfeita: false },
   { hora: '20:38', titulo: 'Concedeu UPDATE em public.categorias a relatorio_bi', comando: 'GRANT UPDATE ON TABLE public.categorias TO relatorio_bi;', desfeita: true },
   { hora: '20:37', titulo: 'Excluiu teste_varredura', comando: 'DROP OWNED BY teste_varredura; e mais 1 comando', desfeita: false },

@@ -56,7 +56,7 @@ function validarPorta(valor: string): string | undefined {
 function validarIdentificador(valor: string, vazio: string, longo: string): string | undefined {
   const texto = valor.trim();
   if (!texto) return vazio;
-  if (texto.length > TAMANHO_MAXIMO_IDENTIFICADOR) return longo;
+  if (new TextEncoder().encode(texto).length > TAMANHO_MAXIMO_IDENTIFICADOR) return longo;
   return undefined;
 }
 
@@ -72,13 +72,13 @@ export function validarCampo(campo: CampoConexao, valor: string): string | undef
       return validarIdentificador(
         valor,
         'Informe o nome do banco de dados.',
-        `O nome do banco pode ter até ${TAMANHO_MAXIMO_IDENTIFICADOR} caracteres.`,
+        `O nome do banco pode ter até ${TAMANHO_MAXIMO_IDENTIFICADOR} caracteres, contando cada letra acentuada como 2.`,
       );
     case 'usuario':
       return validarIdentificador(
         valor,
         'Informe o usuário do banco.',
-        `O usuário pode ter até ${TAMANHO_MAXIMO_IDENTIFICADOR} caracteres.`,
+        `O usuário pode ter até ${TAMANHO_MAXIMO_IDENTIFICADOR} caracteres, contando cada letra acentuada como 2.`,
       );
     case 'senha':
       return valor ? undefined : 'Informe a senha.';

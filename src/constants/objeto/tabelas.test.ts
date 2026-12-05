@@ -242,7 +242,7 @@ describe('crescimento', () => {
     });
     expect(resumirCrescimento(inchada)).toMatchObject({ dias: 1, variacaoBytes: 8 * MB, variacaoLinhas: 0 });
     expect(fraseDoCrescimento(inchada)).toBe(
-      'A tabela cresceu 8,0 MB nos últimos 1 dias, com o mesmo número de linhas. O espaço cresceu sem novas linhas: são linhas mortas que nenhum VACUUM limpou.',
+      'A tabela cresceu 8,0 MB nos últimos 1 dias, com o mesmo número de linhas. O espaço cresceu sem novas linhas, o que costuma ser linhas mortas que o VACUUM ainda não limpou.',
     );
     expect(resumirCrescimento(criarTabela('vazia'))).toBeNull();
   });

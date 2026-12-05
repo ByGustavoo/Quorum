@@ -9,11 +9,11 @@ import { cores, fontes } from '../tema';
 
 const LARGURA_GRAFICO = 640;
 const ALTURA_GRAFICO = 210;
-const TETO = 115;
+const TETO = 285;
 const ESQUERDA_GRAFICO = 230;
 const TOPO_GRAFICO = 470;
 
-const LINHAS_ORIGEM = ['SELECT c.nome, count(p.id)', 'FROM clientes c', 'JOIN pedidos p ON p.cliente_id = c.id', 'GROUP BY c.nome'];
+const LINHAS_ORIGEM = ['SELECT c.id, c.nome,', 'count(p.id) AS total_pedidos', 'FROM clientes c LEFT JOIN pedidos p', 'ON p.cliente_id = c.id GROUP BY c.id', 'ORDER BY total_pedidos DESC LIMIT $1'];
 
 const PONTOS = SERIE_GANCHO.map((valor, indice) => ({
   x: (indice / (SERIE_GANCHO.length - 1)) * LARGURA_GRAFICO,
@@ -128,7 +128,7 @@ export function Gancho() {
             <circle cx={PICO.x} cy={PICO.y} r={8 + 10 * ((passo - gancho.alerta) % 30) / 30} fill="none" stroke={cores.erro} strokeWidth={2} opacity={1 - ((passo - gancho.alerta) % 30) / 30} />
             <circle cx={PICO.x} cy={PICO.y} r={7} fill={cores.superficie} stroke={cores.erro} strokeWidth={3} />
             <text x={PICO.x - 16} y={PICO.y + 6} textAnchor="end" fill={cores.texto} style={{ fontFamily: fontes.numero, fontSize: 19, fontWeight: 600 }}>
-              101
+              254
               <tspan dx={19 * 0.25}>ms</tspan>
             </text>
           </g>
@@ -180,7 +180,7 @@ export function Gancho() {
           {[
             { valor: '62%', rotulo: 'do tempo total do banco', barra: true },
             { valor: <ComUnidade valor="1,84" unidade="s" />, rotulo: 'tempo médio', barra: false },
-            { valor: '212', rotulo: 'execuções', barra: false },
+            { valor: '402', rotulo: 'execuções', barra: false },
           ].map(({ valor, rotulo, barra }, indice) => {
             const t = progresso(passo, gancho.metricas[indice] ?? 0, 12);
             return (

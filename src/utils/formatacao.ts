@@ -157,7 +157,7 @@ export function formatarTempoRelativo(instante: string, agora: Date = new Date()
   if (minutos < 1) return 'agora há pouco';
   if (minutos < MINUTOS_POR_HORA) return `há ${minutos} min`;
   const horas = Math.floor(minutos / MINUTOS_POR_HORA);
-  if (horas < HORAS_POR_DIA) return `há ${horas} h`;
+  if (horas < HORAS_POR_DIA) return `há ${horas}h`;
   const dias = Math.floor(horas / HORAS_POR_DIA);
   return `há ${dias} ${pluralizar(dias, 'dia', 'dias')}`;
 }
@@ -167,7 +167,7 @@ export function formatarTempoAte(instante: string, agora: Date = new Date()): st
   if (minutos < 1) return 'agora';
   if (minutos < MINUTOS_POR_HORA) return `em ${minutos} min`;
   const horas = Math.floor(minutos / MINUTOS_POR_HORA);
-  if (horas < HORAS_POR_DIA) return `em ${horas} h`;
+  if (horas < HORAS_POR_DIA) return `em ${horas}h`;
   const dias = Math.floor(horas / HORAS_POR_DIA);
   return `em ${dias} ${pluralizar(dias, 'dia', 'dias')}`;
 }

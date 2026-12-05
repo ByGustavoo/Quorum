@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, FileChartColumn, LayoutDashboard, SquareTerminal } from 'lucide-react';
+import { ChevronDown, ChevronUp, DatabaseBackup, FileChartColumn, LayoutDashboard, SquareTerminal } from 'lucide-react';
 import { Easing } from 'remotion';
 import { curvaEntradaSaida, entradaItem, misturar, mola, progresso, usePasso } from '../animacao';
 import { Cartao } from '../componentes/Cartao';
@@ -54,7 +54,6 @@ export function Telas() {
     >
       <Cartao estilo={{ width: 960, padding: 0, display: 'flex', fontFamily: fontes.interface, overflow: 'hidden' }}>
         <div style={{ width: 330, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 4, padding: '26px 16px', background: cores.superficie, borderRight: `1.5px solid ${cores.borda}` }}>
-          <span style={{ padding: '0 12px 12px', fontSize: 14, color: cores.textoSecundario }}>Menu</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 13, height: 42, padding: '0 12px', borderRadius: 9, fontSize: 16, color: cores.texto }}>
             <LayoutDashboard size={18} color={cores.textoSecundario} /> Dashboard
           </span>
@@ -94,8 +93,10 @@ export function Telas() {
               </div>
             </div>
           ))}
-          <span style={{ display: 'flex', alignItems: 'center', gap: 13, height: 42, padding: '0 12px', marginTop: 10, fontSize: 16, color: cores.texto }}>
-            Backup <ChevronDown size={16} style={{ marginLeft: 'auto', color: cores.textoSecundario }} />
+          <span style={{ padding: '14px 12px 8px', fontSize: 14, color: cores.textoSecundario }}>Gerenciamento</span>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 13, height: 42, padding: '0 12px', fontSize: 16, color: cores.texto }}>
+            <DatabaseBackup size={18} color={cores.textoSecundario} /> Backup
+            <ChevronDown size={16} style={{ marginLeft: 'auto', color: cores.textoSecundario }} />
           </span>
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 18, padding: '28px 32px' }}>

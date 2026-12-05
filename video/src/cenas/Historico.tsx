@@ -8,6 +8,18 @@ import { cenas, historico } from '../linhaDoTempo';
 import { cores, fontes } from '../tema';
 
 const horas = [
+  { hora: '22:00', execucoes: 520, medio: 236 },
+  { hora: '23:00', execucoes: 420, medio: 235 },
+  { hora: '00:00', execucoes: 330, medio: 231 },
+  { hora: '01:00', execucoes: 260, medio: 227 },
+  { hora: '02:00', execucoes: 220, medio: 225 },
+  { hora: '03:00', execucoes: 210, medio: 224 },
+  { hora: '04:00', execucoes: 260, medio: 226 },
+  { hora: '05:00', execucoes: 420, medio: 229 },
+  { hora: '06:00', execucoes: 700, medio: 233 },
+  { hora: '07:00', execucoes: 1050, medio: 236 },
+  { hora: '08:00', execucoes: 1300, medio: 238 },
+  { hora: '09:00', execucoes: 1317, medio: 240 },
   { hora: '10:00', execucoes: 1515, medio: 260 },
   { hora: '11:00', execucoes: 1276, medio: 285 },
   { hora: '12:00', execucoes: 1497, medio: 310 },
@@ -56,7 +68,7 @@ export function Historico() {
   const passo = usePasso();
   const linha = progresso(passo, historico.linha, historico.duracaoLinha, (t) => t);
   const marcas = progresso(passo, historico.pico, 12);
-  const lento = PONTOS[3] ?? { x: 0, y: 0 };
+  const lento = PONTOS[15] ?? { x: 0, y: 0 };
 
   return (
     <CenaDividida
@@ -110,7 +122,7 @@ export function Historico() {
           <div style={{ position: 'relative', width: LARGURA, height: ALTURA, borderBottom: `1.5px solid ${cores.borda}` }}>
             {horas.map(({ hora, execucoes }, indice) => {
               const t = progresso(passo, historico.barras + indice * historico.intervaloBarras, historico.duracaoBarra);
-              const maior = indice === 5;
+              const maior = indice === 17;
               return (
                 <div
                   key={hora}
@@ -145,13 +157,13 @@ export function Historico() {
                 </text>
               </g>
             </svg>
-            <span style={{ position: 'absolute', left: PASSO_X * 5.5, bottom: (2513 / TETO_EXECUCOES) * ALTURA + 10, transform: `translate(-50%, ${misturar(8, 0, marcas)}px)`, opacity: marcas }}>
+            <span style={{ position: 'absolute', left: PASSO_X * 17.5, bottom: (2513 / TETO_EXECUCOES) * ALTURA + 10, transform: `translate(-50%, ${misturar(8, 0, marcas)}px)`, opacity: marcas }}>
               <Selo tom="destaque" tamanho={13}>Mais execuções</Selo>
             </span>
           </div>
           <div style={{ display: 'flex', width: LARGURA, fontFamily: fontes.numero, fontSize: 13, color: cores.textoTerciario }}>
-            {horas.map(({ hora }) => (
-              <span key={hora} style={{ width: PASSO_X, textAlign: 'center' }}>{hora}</span>
+            {horas.map(({ hora }, indice) => (
+              <span key={hora} style={{ width: PASSO_X, textAlign: 'center', whiteSpace: 'nowrap', overflow: 'visible', display: 'flex', justifyContent: 'center' }}>{indice % 2 === 0 ? hora : ''}</span>
             ))}
           </div>
         </div>

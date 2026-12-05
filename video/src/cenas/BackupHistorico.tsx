@@ -8,11 +8,11 @@ import { cores, fontes } from '../tema';
 
 const linhas = [
   { nome: 'Auditoria toda madrugada', conexao: 'Loja — produção', banco: 'loja', data: '03/12/2026', hora: '22:10', duracao: '36,91 s', tamanho: '301,7 MB', tipo: 'Completo', falhou: false },
-  { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '03/12/2026', hora: '18:30', duracao: '21,29 s', tamanho: '382,8 MB', tipo: 'Só dados', falhou: false },
-  { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '03/12/2026', hora: '12:30', duracao: '21,79 s', tamanho: '387,3 MB', tipo: 'Só dados', falhou: false },
-  { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '03/12/2026', hora: '06:30', duracao: '22,02 s', tamanho: '389,3 MB', tipo: 'Só dados', falhou: false },
+  { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '03/12/2026', hora: '18:30', duracao: '22,03 s', tamanho: '389,4 MB', tipo: 'Só dados', falhou: false },
+  { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '03/12/2026', hora: '12:30', duracao: '22,02 s', tamanho: '389,3 MB', tipo: 'Só dados', falhou: false },
+  { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '03/12/2026', hora: '06:30', duracao: '21,79 s', tamanho: '387,3 MB', tipo: 'Só dados', falhou: false },
   { nome: 'Banco inteiro todo dia', conexao: 'Loja — produção', banco: 'loja', data: '03/12/2026', hora: '02:00', duracao: '1 min 23 s', tamanho: '1,5 GB', tipo: 'Completo', falhou: false },
-  { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '03/12/2026', hora: '00:30', duracao: '22,03 s', tamanho: '389,4 MB', tipo: 'Só dados', falhou: false },
+  { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '03/12/2026', hora: '00:30', duracao: '21,29 s', tamanho: '382,8 MB', tipo: 'Só dados', falhou: false },
   { nome: 'Pedidos a cada 6 horas', conexao: 'Loja — homologação', banco: 'loja_hml', data: '02/12/2026', hora: '18:30', duracao: '20,75 s', tamanho: '378,0 MB', tipo: 'Só dados', falhou: false },
 ];
 

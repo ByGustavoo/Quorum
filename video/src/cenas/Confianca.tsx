@@ -10,7 +10,7 @@ const selos = [
   { icone: KeyRound, rotulo: 'A senha do banco nunca fica no navegador' },
   { icone: HardDriveDownload, rotulo: 'Backup só no seu computador' },
   { icone: ListChecks, rotulo: 'Toda alteração passa por revisão' },
-  { icone: ScrollText, rotulo: 'Auditoria que ninguém apaga' },
+  { icone: ScrollText, rotulo: 'Auditoria que nenhuma conta apaga' },
   { icone: ShieldCheck, rotulo: 'Permissões por conta' },
 ];
 

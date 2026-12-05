@@ -43,7 +43,7 @@ export function Visoes() {
       <div style={{ position: 'relative', width: 930 }}>
         <Cartao estilo={{ padding: '30px 34px', display: 'flex', flexDirection: 'column', gap: 18, fontFamily: fontes.interface }}>
           <CabecalhoCartao titulo="Atualização e leitura" descricao="Há quanto tempo cada view materializada foi atualizada e quantas vezes cada view foi lida em 30 dias" tamanho={22} />
-          <span style={{ fontSize: 15, color: cores.textoTerciario }}>Dados guardados das views materializadas</span>
+          <span style={{ fontSize: 15, color: cores.textoTerciario }}>Dados guardados das materializadas</span>
           {materializadas.map(({ nome, frescor, rotulo, cor }, indice) => {
             const t = progresso(passo, visoes.frescor[indice] ?? 0, visoes.duracaoBarra);
             return (

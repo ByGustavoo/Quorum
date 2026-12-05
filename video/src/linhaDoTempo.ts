@@ -61,8 +61,8 @@ export const abertura = {
   legenda: 70,
 } as const;
 
-export const SERIE_GANCHO = [39.6, 40.2, 39.4, 40.5, 39.9, 39.2, 40.3, 40.9, 39.8, 40, 40.6, 39.8, 40.1, 39.5, 40.4, 41, 43.1, 50.4, 71.5, 101] as const;
-export const INDICE_PICO_GANCHO = 19;
+export const SERIE_GANCHO = [39.6, 40.2, 39.4, 40.5, 39.9, 39.2, 40.3, 77.4, 130.6, 196.7, 235.5, 253.5] as const;
+export const INDICE_PICO_GANCHO = 11;
 
 export const gancho = {
   titulo: 4,

@@ -511,9 +511,9 @@ function fraseDaValidade(papel: PapelDTO, contexto: ContextoDosPapeis): string {
   const data = papel.validadeSenha ? formatarDia(papel.validadeSenha) : '';
   if (estadoDaSenha(papel, contexto) === 'VENCIDA') {
     const visto = papel.vistoPorUltimo ? ` O Quorum o viu conectado pela última vez em ${formatarDia(papel.vistoPorUltimo)}.` : '';
-    return `A senha venceu ${haQuantoVenceu(dias)}, em ${data}: o PostgreSQL recusa o login deste usuário até a validade ser renovada.${visto}`;
+    return `A senha venceu ${haQuantoVenceu(dias)}, em ${data}: o PostgreSQL recusa o login com senha deste usuário até a validade ser renovada.${visto}`;
   }
-  return `A senha vence ${quandoVence(dias)}, em ${data}. Depois disso, o PostgreSQL recusa o login de ${papel.nome}, e os serviços que usam este papel deixam de conectar.`;
+  return `A senha vence ${quandoVence(dias)}, em ${data}. Depois disso, o PostgreSQL recusa o login com senha de ${papel.nome}, e os serviços que usam este papel deixam de conectar.`;
 }
 
 function fraseDoMd5(): string {
@@ -580,7 +580,7 @@ function fraseDoGrupo(situacao: SituacaoPapel, papeis: PapelDTO[]): string {
     return `${nomes} fazem login como superusuários: quem obtiver a senha de um deles tem o servidor inteiro.`;
   }
   if (situacao === 'VALIDADE_DA_SENHA') {
-    return `As senhas de ${nomes} venceram ou vencem em até ${DIAS_ATE_VENCER} dias: o PostgreSQL recusa o login depois da validade.`;
+    return `As senhas de ${nomes} venceram ou vencem em até ${DIAS_ATE_VENCER} dias: o PostgreSQL recusa o login com senha depois da validade.`;
   }
   if (situacao === 'SENHA_MD5') {
     return `${nomes} guardam a senha em MD5, que o PostgreSQL 18 marca como obsoleto: quem obtiver o hash entra sem saber a senha.`;

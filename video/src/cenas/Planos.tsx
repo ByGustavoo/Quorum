@@ -125,8 +125,8 @@ export function Planos() {
           }}
         >
           <span style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 18, fontWeight: 600, color: cores.texto }}>
-            <Lightbulb size={19} color={cores.sucesso} /> Índice sugerido
-            <span style={{ fontWeight: 400, fontSize: 15, color: cores.textoSecundario }}>para avaliar e executar por conta própria</span>
+            <Lightbulb size={19} color={cores.sucesso} /> Índices sugeridos
+            <span style={{ fontWeight: 400, fontSize: 15, color: cores.textoSecundario }}>Comandos para avaliar e executar por conta própria</span>
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 14px', borderRadius: 10, background: cores.fundo, border: `1.5px solid ${cores.borda}` }}>
             <span style={{ flex: 1, minWidth: 0 }}>

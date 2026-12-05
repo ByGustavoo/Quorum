@@ -1,4 +1,4 @@
-import { AppWindow, CalendarClock, ChevronDown, ChevronRight, DatabaseBackup, LogIn, RefreshCw, Search, UserCog } from 'lucide-react';
+import { AppWindow, CalendarClock, ChevronDown, ChevronRight, DatabaseBackup, RefreshCw, Search } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { mola, misturar, pressao, usePasso } from '../animacao';
 import { Cartao } from '../componentes/Cartao';
@@ -18,12 +18,12 @@ interface Evento {
 const NOVO: Evento = { hora: '22:13', icone: AppWindow, titulo: 'Abriu Administração › Auditoria', modulo: 'Administração' };
 
 const eventos: Evento[] = [
-  { hora: '22:12', icone: UserCog, titulo: 'Mudou as permissões de Renan Quaresma Vilhena', modulo: 'Administração' },
-  { hora: '22:11', icone: CalendarClock, titulo: 'Editou o agendamento Fechamento do mês', modulo: 'Backup' },
+  { hora: '22:12', icone: AppWindow, titulo: 'Abriu Administração › Usuários', modulo: 'Administração' },
+  { hora: '22:11', icone: CalendarClock, titulo: 'Ativou o agendamento Fechamento do mês', modulo: 'Backup' },
+  { hora: '22:11', icone: AppWindow, titulo: 'Abriu Backup › Agendamentos', modulo: 'Backup' },
+  { hora: '22:11', icone: AppWindow, titulo: 'Abriu Backup › Histórico', modulo: 'Backup' },
   { hora: '22:10', icone: DatabaseBackup, titulo: 'Iniciou o backup Auditoria toda madrugada', modulo: 'Backup' },
-  { hora: '22:08', icone: AppWindow, titulo: 'Abriu Usuários e permissões › Permissões', modulo: 'Usuários e permissões' },
-  { hora: '22:06', icone: AppWindow, titulo: 'Abriu Consultas SQL › Planos de execução', modulo: 'Consultas SQL' },
-  { hora: '22:04', icone: LogIn, titulo: 'Entrou no Quorum', modulo: 'Acesso' },
+  { hora: '22:10', icone: AppWindow, titulo: 'Abriu Backup › Resumo', modulo: 'Backup' },
 ];
 
 const ALTURA_EVENTO = 76;
